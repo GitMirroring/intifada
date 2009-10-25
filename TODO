@@ -1,0 +1,20 @@
+* prendre en compte l'architecture mémoire de la station
+* coder le transfert d'un type numerique -> flux
+
+* supprimer les erreurs de construction de paquets
+W: intifada source: dh-make-template-in-source debian/intifada.doc-base.EX
+W: intifada source: bad-homepage hell
+W: intifada: binary-without-manpage usr/bin/edasterix
+E: intifada: FSSTND-dir-in-usr usr/etc/
+W: intifada: file-in-unusual-dir usr/etc/intifada/asterix.xml
+W: intifada: non-dev-pkg-with-shlib-symlink usr/lib/libintifada.so.0.0.0 usr/lib/libintifada.so
+W: intifada: non-dev-pkg-with-shlib-symlink usr/lib/libxmlintifada.so.0.0.0 usr/lib/libxmlintifada.so
+E: intifada: no-shlibs-control-file usr/lib/libintifada.so.0.0.0
+E: intifada: no-shlibs-control-file usr/lib/libxmlintifada.so.0.0.0
+E: intifada: postinst-must-call-ldconfig usr/lib/libxmlintifada.so.0.0.0
+W: intifada: copyright-lists-upstream-authors-with-dh_make-boilerplate
+W: intifada: copyright-has-url-from-dh_make-boilerplate
+W: intifada: copyright-contains-dh_make-todo-boilerplate
+W: intifada: package-name-doesnt-match-sonames libintifada0 libxmlintifada0
+W: intifada: bad-homepage hell
+

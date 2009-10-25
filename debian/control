@@ -1,0 +1,26 @@
+Source: intifada
+Priority: extra
+Maintainer: Stephane Pion <stephane.pion@free.fr>
+Build-Depends: debhelper (>= 7), autotools-dev
+Standards-Version: 3.8.1
+Section: libs
+Homepage: http://savannah.nongnu.org/intifada
+
+Package: intifada-dev
+Section: libdevel
+Architecture: any
+Depends: intifada (= ${binary:Version}), libltdl-dev, libxml2-dev
+Description: developpement package for intifada
+ use intifada if you work on Eurocontrol format Asterix
+ intifada could handle any category as it described
+ 
+
+Package: intifada
+Section: libs
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libltdl7, libxml2
+Description: runing time package for intifada
+ use intifada if you work on Eurocontrol format Asterix
+ intifada could handle any category
+
+

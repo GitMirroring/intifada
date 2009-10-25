@@ -1,0 +1,71 @@
+<?xml encoding="ISO-8859-1"?>
+
+<!-- @version:  -->
+
+<!ELEMENT properties (property)*>
+<!ELEMENT property (#PCDATA)>
+
+<!ELEMENT intifada (types|families|record)+>
+
+<!ELEMENT types EMPTY>
+<!ATTLIST types
+from CDATA #REQUIRED
+>
+
+<!ELEMENT families (family)+>
+<!ELEMENT family (id)+>
+<!ATTLIST family
+name CDATA #REQUIRED
+>
+<!ELEMENT id EMPTY>
+<!ATTLIST id
+name CDATA #REQUIRED
+>
+
+<!ELEMENT record (properties?,uap+,item+)>
+<!ATTLIST record
+name CDATA #REQUIRED
+cat CDATA #REQUIRED
+id ID #REQUIRED
+>
+
+<!ELEMENT uap (frn)+>
+<!ATTLIST uap
+if CDATA ""
+value CDATA ""
+>
+<!ELEMENT frn EMPTY>
+<!ATTLIST frn
+num CDATA #REQUIRED
+reference CDATA #REQUIRED
+>
+
+<!ELEMENT item (fixed|extended|explicit|repetitive|compound)>
+<!ATTLIST item
+name CDATA #REQUIRED
+reference CDATA #REQUIRED
+forcepresence CDATA "false"
+>
+
+<!ELEMENT fixed (properties?,part)+>
+
+<!ELEMENT extended (properties?,part)+>
+
+<!ELEMENT explicit (uap+,item+)>
+<!-- ATTLIST explicit length CDATA #REQUIRED -->
+
+<!ELEMENT repetitive (properties?,part+)>
+
+<!ELEMENT compound (properties?,uap+,item+)>
+<!ATTLIST compound
+length CDATA #REQUIRED
+>
+
+<!ELEMENT part (properties?)>
+<!ATTLIST part
+type CDATA "data"
+name CDATA ""
+start CDATA #REQUIRED
+size CDATA #REQUIRED
+byte CDATA "-1"
+>

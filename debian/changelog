@@ -1,0 +1,9 @@
+intifada (1.0.0) unstable; urgency=low
+
+  [ Stephane Pion ]
+  * Initial Release.
+
+  [ Stéphane Pion ]
+  * Change to intifada.changelog
+
+ -- Stéphane Pion <spion@ploup>  Sun, 19 Jul 2009 21:48:28 +0200
