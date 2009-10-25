@@ -1,0 +1,65 @@
+#! /bin/sh
+
+#
+#  Copyright (C) 2009  Stephane Pion
+#  This file is part of Intifada.
+#
+#   Intifada is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation, either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   Intifada is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+start_comment=$2
+line_comment=$3
+end_comment=$4
+
+input_file=$1
+license_file=`mktemp`
+target_file=`mktemp`
+if test "x$input_file" = x; then
+	echo "You must specify a file to insert license"
+	exit 1
+fi
+if test -f $input_file; then
+    cat >> $license_file << _EOF_
+$start_comment
+$line_comment	This file is part of intifada
+$line_comment
+$line_comment	intifada is free software; you can redistribute it and/or
+$line_comment	modify it under the terms of the GNU General Public License
+$line_comment	as published by the Free Software Foundation; either version 2,
+$line_comment	or (at your option) any later version.
+$line_comment
+$line_comment	intifada is distributed in the hope that it will be useful,
+$line_comment	but WITHOUT ANY WARRANTY; without even the implied warranty of
+$line_comment	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+$line_comment	See the GNU General Public License for more details.
+$line_comment
+$line_comment	You should have received a copy of the GNU General Public License
+$line_comment	along with program; see the file COPYING. If not, write to the
+$line_comment	Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+$line_comment	Boston, MA 02110-1301 USA.
+$end_comment
+
+_EOF_
+
+cat $license_file $input_file > $target_file
+cp $target_file $input_file
+rm $license_file $target_file
+
+else
+	echo "$input_file doesn't exist"
+	exit 1
+fi
+
+
+

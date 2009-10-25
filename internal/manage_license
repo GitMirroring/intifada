@@ -1,0 +1,35 @@
+#! /bin/sh
+
+#
+#  Copyright (C) 2009  Stephane Pion
+#  This file is part of Intifada.
+#
+#   Intifada is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation, either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   Intifada is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+stripped_license_file=`mktemp`
+
+awk '
+BEGIN {license="no";comment="no"}
+/^\/\*/ {if(NR <= 3) {comment="yes";license="no";}}
+/Copyright \(C\)/ {if (NR <= 4){license="yes";}  }
+/\*\// {if ( license == "yes" && comment == "yes") {license="no";comment="no";next;}}
+/.*/ {if(license == "no" && comment == "no") print;}
+' $1 > ${stripped_license_file}
+
+# strip first blank line if exist
+awk '
+{if(NF==0 && NR==1){p++;next;}}{print}
+' ${stripped_license_file}
+rm ${stripped_license_file}
