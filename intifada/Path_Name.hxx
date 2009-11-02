@@ -21,7 +21,7 @@
 
 # include <list>
 # include <string>
-
+# include <intifada/Map.hxx> // Required to define hash function
 class Logger;
 
 namespace intifada
@@ -98,6 +98,9 @@ namespace intifada
 
         /// Update string path with vector computed path
         void update()const;
+      private:
+        /// Do not use
+        operator const std::string&()const;
 
       private:
         char separator_;
@@ -111,16 +114,22 @@ namespace intifada
   }
 
 inline intifada::Path_Name operator+(const intifada::Path_Name& lhs, const intifada::Path_Name& rhs)
-    {
-      intifada::Path_Name tmp(lhs);
-      tmp += rhs;
-      return tmp;
-    }
+  {
+    intifada::Path_Name tmp(lhs);
+    tmp += rhs;
+    return tmp;
+  }
 
 
 std::ostream& operator<<(std::ostream& lhs, const intifada::Path_Name& rhs);
 
 Logger& operator<<(Logger& lhs, const intifada::Path_Name& rhs);
 
-
+# if INTIFADA_HAVE_UNORDERED_MAP==1
+namespace std{
+  /// Explicit specialization of member operator for Path_Name type.
+  template<>
+  size_t hash<intifada::Path_Name>::operator()(intifada::Path_Name pn) const;
+}
+# endif // INTIFADA_HAVE_UNORDERED_MAP==1
 #endif // INTIFADA_PATH_NAME_HXX

@@ -53,7 +53,7 @@ namespace intifada
           };
 
       private:
-        typedef Map<Path_Name,Data_Field_Characteristics *> map;
+        typedef Unordered_Map<Path_Name,Data_Field_Characteristics *> map;
         typedef map::iterator map_iterator;
         typedef map::const_iterator map_const_iterator;
         typedef map::pair map_pair;
@@ -63,7 +63,7 @@ namespace intifada
         typedef vector_map_type::iterator vector_map_iterator_type;
         typedef vector_map_type::const_iterator vector_map_const_iterator_type;
 
-        typedef Map<Path_Name,part_size_type> name_part_map_type;
+        typedef Unordered_Map<Path_Name,part_size_type> name_part_map_type;
         typedef name_part_map_type::const_iterator name_part_map_const_iterator_type;
 
         typedef std::vector<std::pair<Path_Name,part_size_type> > vector_name_part_type;

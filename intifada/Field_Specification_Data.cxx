@@ -178,7 +178,6 @@ DATA_GET_STREAM_THROW
 
     // update FX information
     update();
-    //clog("Field_Specification_Data") << "get_stream:" << byte_stream_.size() << " bytes" << cendl;
     for(write_size=0;write_size<byte_stream_.size();++write_size){
       if((m-o)<=write_size)
         throw Parsing_Output_Length_Exception(write_size,m);

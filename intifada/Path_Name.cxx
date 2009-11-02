@@ -18,7 +18,7 @@
 
 #include <intifada/Path_Name.hxx>
 #include <intifada/Logger.hxx>
-
+#include <cassert>
 intifada::Path_Name::Path_Name(const char* name, const char& sep) :
   separator_(sep), string_full_name_(), string_partial_path_(), updated_(true),
   path_(),name_size_(2){
@@ -161,14 +161,14 @@ bool intifada::Path_Name::operator<(const Path_Name& rhs) const
 }
 
 intifada::Path_Name& intifada::Path_Name::operator+=(const Path_Name& rhs)
-    {
-      this->updated_=false;
-      for (path_const_iterator_type it = rhs.path_.begin(); it != rhs.path_.end(); ++it){
-        path_.push_back((*it));
+      {
+        this->updated_=false;
+        for (path_const_iterator_type it = rhs.path_.begin(); it != rhs.path_.end(); ++it){
+          path_.push_back((*it));
+        }
+        this->name_size_=rhs.name_size_;
+        return *this;
       }
-      this->name_size_=rhs.name_size_;
-      return *this;
-    }
 
 void intifada::Path_Name::split_path(const std::string& rhs)
   {
@@ -196,59 +196,53 @@ void intifada::Path_Name::split_path(const std::string& rhs)
       }
     }
   }
-#if 0
-void intifada::Path_Name::update()const
-{
-  if(updated_==false)
-    {
-      updated_=true;
 
-      string_full_name_.clear();
-      path_const_iterator_type eit=path_.end();
-      path_const_iterator_type bit=path_.begin();
-      path_const_iterator_type it=bit;
-      while(it!=eit)
-        {
-          if(it!=bit)
-            {
-              string_full_name_+=separator_;
-            }
-          string_full_name_+=(*it);
-          ++it;
-        }
-    }
-}
-#else
 void intifada::Path_Name::update() const
 {
   if (updated_ == false){
     updated_ = true;
 
+#if 0
+    std::cout << "update:";
+    for(path_const_iterator_type i=path_.begin();i!=path_.end();++i)
+      {
+        std::cout << (*i) << " ";
+      }
+    std::cout << std::endl;
+#endif
     string_full_name_.clear();
     string_partial_path_.clear();
+    if(path_.empty()!=true){
 
-    path_size_type eit = path_.size();
-    path_size_type epit = eit;
-    path_const_iterator_type bit=path_.begin();
-    if (epit >= name_size_){
-      epit-=name_size_;
-    }
-    path_size_type it = 0;
+      path_size_type eit = path_.size();
+      path_size_type epit = eit;
+      path_const_iterator_type bit=path_.begin();
+      if (epit >= name_size_){
+        epit-=name_size_;
+      }
+      path_size_type it = 0;
 
-    while (it < eit){
-      if (it != 0){
-        string_full_name_ += separator_;
+      while (it < eit){
+        if (it != 0){
+          string_full_name_ += separator_;
+        }
+        string_full_name_ += (*bit);
+        if (it == epit){
+          string_partial_path_ = string_full_name_;
+        }
+        ++it;
+        ++bit;
       }
-      string_full_name_ += (*bit);
-      if (it == epit){
-        string_partial_path_ = string_full_name_;
-      }
-      ++it;
-      ++bit;
     }
   }
 }
-#endif
+
+intifada::Path_Name::operator const std::string&()const
+{
+  return this->get_full_name();
+}
+
+
 std::ostream& operator<<(std::ostream& lhs, const intifada::Path_Name& rhs)
   {
     lhs << rhs.get_full_name();
@@ -261,3 +255,11 @@ Logger& operator<<(Logger& lhs, const intifada::Path_Name& rhs)
     return lhs;
   }
 
+#if INTIFADA_HAVE_UNORDERED_MAP==1
+template<>
+std::size_t
+std::hash<intifada::Path_Name>::operator()(intifada::Path_Name pn) const
+{
+  return (*this)(pn.get_full_name());
+}
+#endif // INTIFADA_HAVE_UNORDERED_MAP==1
