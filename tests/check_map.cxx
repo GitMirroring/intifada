@@ -18,13 +18,14 @@
 
 // Checking std::map and unordered_map
 
-#include <unordered_map>
-#include <map>
+#include <intifada/Map.hxx>
+
 #include <string>
 #include <sstream>
 #include <iostream>
+#include <stdlib.h>
 
-typedef std::unordered_map<std::string,std::string> string_map;
+typedef intifada::Unordered_Map<std::string,std::string> string_map;
 typedef string_map::iterator string_iterator_map;
 
 int main()

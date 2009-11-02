@@ -25,11 +25,25 @@ stamp-inttypes: $(top_builddir)/config.status
 		$(SHELL) ./config.status
 	echo timestamp > $@
 
+# Regenerate map.hxx with config.status whenever config.status changes.
+map.hxx: stamp-map
+
+stamp-map: $(top_builddir)/config.status
+	cd $(top_builddir) \
+		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/map.hxx \
+		$(SHELL) ./config.status
+	echo timestamp > $@
+
+
 intifada_platform_os_wrappers_includedir=@INTIFADA_PLATFORM_INCLUDEDIR@/os_wrappers
 
 intifada_platform_os_wrappers_include_HEADERS = \
-	inttypes.h
+	inttypes.h \
+	map.hxx
 
 DISTCLEANFILES=\
 	inttypes.h \
-	stamp-inttypes
+	map.hxx \
+	stamp-inttypes \
+	stamp-map
+	

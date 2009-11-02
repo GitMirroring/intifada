@@ -19,8 +19,6 @@
 noinst_LTLIBRARIES=libcheck_datas_utils.la
 
 libcheck_datas_utils_la_SOURCES= check_datas_utils.cxx
-libcheck_datas_utils_la_CPPFLAGS=-I$(top_srcdir)
-libcheck_datas_utils_la_LDFLAGS= -static
 
 PROGRAM_LIST= \
 	check_map \
@@ -58,65 +56,55 @@ check_map_SOURCES=check_map.cxx
 check_map_CXXFLAGS=-std=c++0x
 
 check_Properties_SOURCES=check_Properties.cxx
-check_Properties_CPPFLAGS=-I$(top_srcdir)
 check_Properties_LDADD=$(LIBS_LDADD)
 
 check_Compound_Data_Field_SOURCES=check_Compound_Data_Field.cxx
-check_Compound_Data_Field_CPPFLAGS=-I$(top_srcdir)
 check_Compound_Data_Field_LDADD=$(LIBS_LDADD)
 
 check_Fixed_Length_Data_SOURCES=check_Fixed_Length_Data.cxx
-check_Fixed_Length_Data_CPPFLAGS=-I$(top_srcdir)
 check_Fixed_Length_Data_LDADD=$(LIBS_LDADD)
 
 check_Extended_Length_Data_SOURCES=check_Extended_Length_Data.cxx
-check_Extended_Length_Data_CPPFLAGS=-I$(top_srcdir)
 check_Extended_Length_Data_LDADD=$(LIBS_LDADD)
 
 #check_Explicit_Length_Data_SOURCES=check_Explicit_Length_Data.cxx
-#check_Explicit_Length_Data_CPPFLAGS=-I$(top_srcdir)
 #check_Explicit_Length_Data_LDADD=$(LIBS_LDADD)
 
 check_Repetitive_Length_Data_SOURCES=check_Repetitive_Length_Data.cxx
-check_Repetitive_Length_Data_CPPFLAGS=-I$(top_srcdir)
 check_Repetitive_Length_Data_LDADD=$(LIBS_LDADD)
 
 check_Byte_Manipulation_SOURCES= check_Byte_Manipulation.cxx
-check_Byte_Manipulation_CPPFLAGS=-I$(top_srcdir)
 check_Byte_Manipulation_LDADD=$(LIBS_LDADD)
 
 check_Type_SOURCES= check_Type.cxx
-check_Type_CPPFLAGS=-I$(top_srcdir)
 check_Type_LDADD=$(LIBS_LDADD)
 
 check_Record_SOURCES= check_Record.cxx
-check_Record_CPPFLAGS=-I$(top_srcdir) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
+check_Record_CPPFLAGS=$(AM_CPPFLAGS) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
 check_Record_LDADD=$(LIBS_XMLLDADD)
 
 check_Block_SOURCES= check_Block.cxx
-check_Block_CPPFLAGS=-I$(top_srcdir) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
+check_Block_CPPFLAGS=$(AM_CPPFLAGS) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
 check_Block_LDADD=$(LIBS_XMLLDADD)
 
 check_Message_SOURCES= check_Message.cxx
-check_Message_CPPFLAGS=-I$(top_srcdir) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
+check_Message_CPPFLAGS=$(AM_CPPFLAGS) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
 check_Message_LDADD=$(LIBS_XMLLDADD)
 
 check_Record_Iterator_SOURCES= check_Record_Iterator.cxx
-check_Record_Iterator_CPPFLAGS=-I$(top_srcdir)
 check_Record_Iterator_LDADD=$(LIBS_LDADD)
 
 check_Path_Name_SOURCES= check_Path_Name.cxx
-check_Path_Name_CPPFLAGS=-I$(top_srcdir)
 check_Path_Name_LDADD=$(LIBS_LDADD)
 
 check_Logger_SOURCES= check_Logger.cxx
-check_Logger_CPPFLAGS=-I$(top_srcdir)
 check_Logger_LDADD=$(LIBS_XMLLDADD)
 
 check_Data_Field_Characteristics_List_SOURCES= check_Data_Field_Characteristics_List.cxx
-check_Data_Field_Characteristics_List_CPPFLAGS=-I$(top_srcdir)
 check_Data_Field_Characteristics_List_LDADD=$(LIBS_LDADD)
 
 dist_noinst_HEADERS=check_datas_utils.hxx
 
 EXTRA_DIST=check_Explicit_Length_Data.cxx
+
+AM_CPPFLAGS=-I$(top_srcdir) -I$(top_builddir)/intifada

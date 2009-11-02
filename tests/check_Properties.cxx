@@ -17,6 +17,7 @@
  */
 
 #include <intifada/Properties.hxx>
+#include <intifada/Path_Name.hxx>
 #include <iostream>
 #include <cstdlib>
 
