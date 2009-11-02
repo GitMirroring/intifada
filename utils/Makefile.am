@@ -23,30 +23,20 @@ noinst_PROGRAMS= \
 	configuration
 
 asterix_SOURCES= Asterix.cxx
-asterix_CPPFLAGS= \
-	@INTIFADA_XML_CFLAGS@ \
-	-DINTIFADA_TOP_SRCDIR="\"@abs_top_srcdir@\"" \
-	-I$(top_srcdir) -I$(top_builddir) 
-asterix_LDADD=../intifada/libintifada.la ../intifada/libxmlintifada.la
 
 configuration_SOURCES= Configuration.cxx
-configuration_CPPFLAGS= \
-	@INTIFADA_XML_CFLAGS@ \
-	-DINTIFADA_TOP_SRCDIR="\"@abs_top_srcdir@\"" \
-	-I$(top_srcdir) -I$(top_builddir) 
-configuration_LDADD=../intifada/libintifada.la ../intifada/libxmlintifada.la
 
 edasterix_SOURCES= \
 	EDasterix.cxx \
 	Message_Database.cxx
 
-edasterix_CPPFLAGS= \
-	@INTIFADA_XML_CFLAGS@ \
-	-DINTIFADA_TOP_SRCDIR="\"@abs_top_srcdir@\"" \
-	-I$(top_srcdir) -I$(top_builddir)
- edasterix_LDFLAGS=-static
-edasterix_LDADD=../intifada/libintifada.la  ../intifada/libxmlintifada.la
-
 dist_noinst_HEADERS=\
 	Message_Database.hxx \
 	Configuration.hxx
+
+AM_CPPFLAGS= \
+	@INTIFADA_XML_CFLAGS@ \
+	-DINTIFADA_TOP_SRCDIR="\"@abs_top_srcdir@\"" \
+	-I$(top_srcdir) -I$(top_builddir)/intifada
+
+AM_LDFLAGS=../intifada/libintifada.la ../intifada/libxmlintifada.la
