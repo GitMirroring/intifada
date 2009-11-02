@@ -23,4 +23,4 @@ Description: ASTERIX encoding/decoding library xml description
 Requires: libxml-2.0, intifada-uninstalled
 Version: @VERSION@
 Libs: @abs_top_builddir@/intifada/libintifada.la
-Cflags: -I@abs_top_builddir@ -I@abs_top_srcdir@
+Cflags: -I@abs_top_builddir@/intifada -I@abs_top_srcdir@

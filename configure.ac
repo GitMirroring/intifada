@@ -90,6 +90,9 @@ AC_LIBTOOL_DLOPEN
 AC_PROG_LIBTOOL
 AC_SUBST(LIBTOOL_DEPS)
 
+# Initialize C++ language
+AC_LANG([C++])
+
 # Check for compilers options
 INTIFADA_COMPILER_CONFIGURATION
 
@@ -97,6 +100,7 @@ INTIFADA_COMPILER_CONFIGURATION
 AM_CONDITIONAL([SYNC_CHECK_BUILD],[test x"$intifada_check_build" = xyes])
 
 INTIFADA_BUILD_CONFIGURATION_H
+INTIFADA_MAP
 
 # Checks for libraries.
 AC_PATH_PROG([XML2_CONFIG], [xml2-config], [no])

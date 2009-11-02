@@ -24,4 +24,4 @@ Description: ASTERIX encoding/decoding library
 Requires:
 Version: @VERSION@
 Libs: @abs_top_builddir@/intifada/libintifada.la
-Cflags: -I@abs_top_builddir@ -I@abs_top_srcdir@
+Cflags: @EXPORTED_CXXFLAGS@ -I@abs_top_builddir@/intifada -I@abs_top_srcdir@
