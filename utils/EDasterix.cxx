@@ -215,7 +215,7 @@ class Check_Item_Iterator : public intifada::Data_Field::Functor
 
     try{
       record_->set_value(full_name,t);
-      //record_->set_presence(path_name,true);
+      record_->set_presence(path_name,true);
     }catch(intifada::Description_Field_Unknow_Exception& ex){
       std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
       std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
