@@ -18,6 +18,7 @@
 
 EXTRA_DIST= \
 	os_inttypes.m4 \
+	os_map.m4 \
 	build_configuration.m4 \
 	compiler_features.m4
 
