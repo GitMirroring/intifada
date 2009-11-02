@@ -101,4 +101,26 @@ test x$intifada_profile = xyes &&LDFLAGS="$LDFLAGS -pg"
 # Check inline feature
 AM_CONDITIONAL([INTIFADA_USE_INLINE],[test x"$intifada_inline" = xyes])
 
+# Check if unordered_map is known
+AC_LANG_PUSH([C++])
+SAVED_CXXFLAGS=$CXXFLAGS
+case $CXX in
+	g++*)
+		# setting c++0x flag
+		CXXFLAGS=-std=c++0x
+	;;
+esac
+
+AC_MSG_CHECKING([if hash map are supported by libstdc++])
+AC_TRY_COMPILE([#include<unordered_map>],[std::unordered_map<int,int> foo;],[intifada_have_unordered=yes],[intifada_have_unordered=no])
+AC_MSG_RESULT([$intifada_have_unordered])
+
+CXXFLAGS=$SAVED_CXXFLAGS
+test x$intifada_have_unordered = xyes && CXXFLAGS="$CXXFLAGS -std=c++0x"
+test x$intifada_have_unordered = xyes && EXPORTED_CXXFLAGS="$EXPORTED_CXXFLAGS -std=c++0x"
+
+AC_SUBST([EXPORTED_CXXFLAGS])
+
+AC_LANG_POP
+
 ])
