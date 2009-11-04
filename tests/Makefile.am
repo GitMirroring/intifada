@@ -53,7 +53,7 @@ LIBS_LDADD=$(top_builddir)/intifada/libintifada.la libcheck_datas_utils.la
 LIBS_XMLLDADD=$(top_builddir)/intifada/libintifada.la $(top_builddir)/intifada/libxmlintifada.la libcheck_datas_utils.la
 
 check_map_SOURCES=check_map.cxx
-check_map_CXXFLAGS=-std=c++0x
+check_map_LDADD=$(LIBS_LDADD)
 
 check_Properties_SOURCES=check_Properties.cxx
 check_Properties_LDADD=$(LIBS_LDADD)

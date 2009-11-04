@@ -19,13 +19,15 @@
 // Checking std::map and unordered_map
 
 #include <intifada/Map.hxx>
-
+#include <intifada/Path_Name.hxx>
 #include <string>
 #include <sstream>
 #include <iostream>
 #include <stdlib.h>
 
-typedef intifada::Unordered_Map<std::string,std::string> string_map;
+typedef intifada::Path_Name key_type;
+//typedef std::string key_type;
+typedef intifada::Unordered_Map<key_type,std::string> string_map;
 typedef string_map::iterator string_iterator_map;
 
 int main()
@@ -33,13 +35,16 @@ int main()
     std::string key;
     int imax=100000;
     string_map m;
-    std::string prefix="a map item ";
+    std::string prefix="a map item .";
     for(int i=0;i<imax;++i)
       {
         std::ostringstream os;
         os << prefix;
         os << i;
-        m.insert(std::make_pair(os.str(),os.str()));
+        key_type key=os.str();
+
+        //std::cout << "insert:" << key << std::endl;
+        m.insert(std::make_pair(key,os.str()));
 
       }
     for(int i=0;i<imax;++i)
