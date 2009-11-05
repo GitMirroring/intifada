@@ -91,12 +91,12 @@ public:
     typedef id_family_repository_t::pair id_family_repository_pair_t;
 
     /// Families repository
-    typedef Map<std::string,cat_id_repository_t> family_id_repository_t;
+    typedef Unordered_Map<std::string,cat_id_repository_t> family_id_repository_t;
     typedef family_id_repository_t::iterator family_id_repository_iterator_t;
     typedef family_id_repository_t::const_iterator family_id_repository_const_iterator_t;
     typedef family_id_repository_t::pair family_id_repository_pair_t;
 
-    typedef Map<std::string,Record_Node> record_repository_t;
+    typedef Unordered_Map<std::string,Record_Node> record_repository_t;
     typedef record_repository_t::iterator record_repository_iterator_t;
     typedef record_repository_t::const_iterator record_repository_const_iterator_t;
     typedef record_repository_t::pair record_repository_pair_t;

@@ -28,6 +28,7 @@
 typedef intifada::Path_Name key_type;
 //typedef std::string key_type;
 typedef intifada::Unordered_Map<key_type,std::string> string_map;
+//typedef intifada::Map<key_type,std::string> string_map;
 typedef string_map::iterator string_iterator_map;
 
 int main()
