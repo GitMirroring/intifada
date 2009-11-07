@@ -51,6 +51,8 @@ AC_CANONICAL_HOST
 AC_CANONICAL_TARGET
 AM_INIT_AUTOMAKE
 
+PKG_PROG_PKG_CONFIG
+
 # installation path definitions
 INTIFADA_INCLUDEDIR=${includedir}/intifada
 INTIFADA_INCLUDEPREDIR=${includedir}

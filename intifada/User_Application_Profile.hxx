@@ -21,7 +21,6 @@
 
 # include <string>
 # include <intifada/Map.hxx>
-# include <set>
 # include <vector>
 # include <intifada/Condition_List.hxx>
 # include <intifada/Path_Name.hxx>
@@ -78,12 +77,12 @@ namespace intifada
       typedef std::vector<string_conditional_t > string_conditionals_t;
       typedef string_conditionals_t::const_iterator string_conditionals_const_iterator_t;
 
-      typedef Map<Path_Name,int_conditionals_t *> string_uap_t;
+      typedef Unordered_Map<Path_Name,int_conditionals_t *> string_uap_t;
       typedef string_uap_t::iterator string_uap_iterator_t;
       typedef string_uap_t::const_iterator string_uap_const_iterator_t;
       typedef string_uap_t::pair string_uap_pair_t;
 
-      typedef Map<int,string_conditionals_t *> int_uap_t;
+      typedef Unordered_Map<int,string_conditionals_t *> int_uap_t;
       typedef int_uap_t::iterator int_uap_iterator_t;
       typedef int_uap_t::const_iterator int_uap_const_iterator_t;
       typedef int_uap_t::pair int_uap_pair_t;
