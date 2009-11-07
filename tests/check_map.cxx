@@ -44,7 +44,6 @@ int main()
         os << i;
         key_type key=os.str();
 
-        //std::cout << "insert:" << key << std::endl;
         m.insert(std::make_pair(key,os.str()));
 
       }

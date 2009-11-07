@@ -47,7 +47,7 @@ namespace intifada
       typedef Data_Field inherited;
 
     private:
-      typedef Map<Path_Name,Data_Field *> data_field_map_t;
+      typedef Unordered_Map<Path_Name,Data_Field *> data_field_map_t;
       typedef data_field_map_t::iterator data_field_map_iterator_t;
       typedef data_field_map_t::const_iterator data_field_map_const_iterator_t;
       typedef data_field_map_t::pair data_field_map_pair_t;

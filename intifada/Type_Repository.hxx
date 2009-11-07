@@ -47,7 +47,7 @@ namespace intifada
       virtual int operator()(const std::string& t,const Type&);
     };
   private:
-    typedef Map<std::string,Type*> type_map_t;
+    typedef Unordered_Map<std::string,Type*> type_map_t;
     typedef type_map_t::iterator type_map_iterator_t;
     typedef type_map_t::const_iterator type_map_const_iterator_t;
     typedef type_map_t::pair type_map_pair_t;

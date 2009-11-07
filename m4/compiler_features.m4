@@ -60,6 +60,14 @@ AC_ARG_ENABLE(
 	[intifada_profile=no]
 )
 
+# enable hash map detection
+AC_ARG_ENABLE(
+	[hashmap],
+	AS_HELP_STRING([--enable-hashmap],[enable hashmap check [[default=yes]]]),
+	[intifada_have_unordered=$enableval],
+	[intifada_have_unordered=yes]
+)
+
 # enable inline funcs
 AC_ARG_ENABLE(
 	[inline],
@@ -67,7 +75,6 @@ AC_ARG_ENABLE(
 	[intifada_inline=$enableval],
 	[intifada_inline=no]
 )
-
 
 ])
 
@@ -101,26 +108,28 @@ test x$intifada_profile = xyes &&LDFLAGS="$LDFLAGS -pg"
 # Check inline feature
 AM_CONDITIONAL([INTIFADA_USE_INLINE],[test x"$intifada_inline" = xyes])
 
-# Check if unordered_map is known
-AC_LANG_PUSH([C++])
-SAVED_CXXFLAGS=$CXXFLAGS
-case $CXX in
-	g++*)
-		# setting c++0x flag
-		CXXFLAGS=-std=c++0x
-	;;
-esac
-
-AC_MSG_CHECKING([if hash map are supported by libstdc++])
-AC_TRY_COMPILE([#include<unordered_map>],[std::unordered_map<int,int> foo;],[intifada_have_unordered=yes],[intifada_have_unordered=no])
-AC_MSG_RESULT([$intifada_have_unordered])
-
-CXXFLAGS=$SAVED_CXXFLAGS
-test x$intifada_have_unordered = xyes && CXXFLAGS="$CXXFLAGS -std=c++0x"
-test x$intifada_have_unordered = xyes && EXPORTED_CXXFLAGS="$EXPORTED_CXXFLAGS -std=c++0x"
-
-AC_SUBST([EXPORTED_CXXFLAGS])
-
-AC_LANG_POP
-
+if test x$intifada_have_unordered = xyes; then
+	# Check if unordered_map is known
+	AC_LANG_PUSH([C++])
+	SAVED_CXXFLAGS=$CXXFLAGS
+	UNORDERED_CXXFLAGS=
+	case $CXX in
+		g++*)
+			# setting c++0x flag
+			UNORDERED_CXXFLAGS=-std=c++0x
+		;;
+	esac
+	CXXFLAGS="$CXXFLAGS $UNORDERED_CXXFLAGS"
+	AC_MSG_CHECKING([if hash map are supported by libstdc++])
+	AC_TRY_COMPILE([#include<unordered_map>],[std::unordered_map<int,int> foo;],[intifada_have_unordered=yes],[intifada_have_unordered=no])
+	AC_MSG_RESULT([$intifada_have_unordered])
+	
+	CXXFLAGS=$SAVED_CXXFLAGS
+	test x$intifada_have_unordered = xyes && CXXFLAGS="$CXXFLAGS $UNORDERED_CXXFLAGS"
+	test x$intifada_have_unordered = xyes && EXPORTED_CXXFLAGS="$EXPORTED_CXXFLAGS $UNORDERED_CXXFLAGS"
+	
+	AC_SUBST([EXPORTED_CXXFLAGS])
+	
+	AC_LANG_POP
+fi
 ])
