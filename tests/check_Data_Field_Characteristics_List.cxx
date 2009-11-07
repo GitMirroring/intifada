@@ -28,7 +28,7 @@ class Extended_Structure_Functor : public intifada::Data_Field_Characteristics_L
   };
 
 
-int Repetitive_Structure_Functor::operator()(const intifada::Path_Name &n,const intifada::Data_Field_Characteristics &t,const intifada::Data_Field_Characteristics_List::part_size_type& part)
+int Repetitive_Structure_Functor::operator()(const intifada::Path_Name &n,const intifada::Data_Field_Characteristics &,const intifada::Data_Field_Characteristics_List::part_size_type& part)
   {
     if(part!=intifada::Data_Field_Characteristics_List::npos)
       {
@@ -44,9 +44,10 @@ int Repetitive_Structure_Functor::operator()(const intifada::Path_Name &n,const 
         exit(EXIT_FAILURE);
       }
     ++this->current_;
+    return 0;
   }
 
-int Extended_Structure_Functor::operator()(const intifada::Path_Name &n,const intifada::Data_Field_Characteristics &t,const intifada::Data_Field_Characteristics_List::part_size_type& part)
+int Extended_Structure_Functor::operator()(const intifada::Path_Name &n,const intifada::Data_Field_Characteristics &,const intifada::Data_Field_Characteristics_List::part_size_type& part)
   {
     if(part!=part_)
       {
