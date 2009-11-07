@@ -210,7 +210,7 @@ private:
   /// handle a property and decide if it must be freed
   typedef std::pair<Property_Type*,bool> prop_pair;
 
-  typedef intifada::Map<std::string, prop_pair> prop_list_type;
+  typedef intifada::Unordered_Map<std::string, prop_pair> prop_list_type;
   typedef prop_list_type::iterator prop_list_iterator_type;
   typedef prop_list_type::const_iterator prop_list_const_iterator_type;
 

@@ -61,10 +61,7 @@ namespace intifada
         };
     public:
       typedef Properties inherited;
-    public:
-      /*typedef enum {
-    REVERSEFRNORDER=0x00000001, // reverse frn count (only used if a max size is specified)
-  } flag;*/
+
     private:
 
       typedef Condition_Pair<int> int_conditional_t;
