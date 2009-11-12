@@ -415,6 +415,7 @@ std::string XML_Generator::pop_field()
           {
             std::ostringstream &os=*records_.back();
             os << "pop_record:"<< std::endl;
+            os << "end_compound:" << std::endl;
             return;
           }
 
@@ -471,8 +472,8 @@ std::string XML_Generator::pop_field()
 
         handle_options(argc,argv);
 
-        //intifada::Configuration_XML_Reader p(options.get_asterix_description());
-        intifada::Configuration_Internal_Reader p("/home/spion/compils/intifada/test.kv");
+        intifada::Configuration_XML_Reader p(options.get_asterix_description());
+        //intifada::Configuration_Internal_Reader p("/home/spion/compils/intifada/test.kv");
         p.open();
 
 
