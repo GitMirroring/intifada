@@ -17,7 +17,7 @@
 #
 
 bin_PROGRAMS= \
-	edasterix
+	ichecker
 noinst_PROGRAMS= \
 	asterix \
 	configuration
@@ -26,11 +26,12 @@ asterix_SOURCES= Asterix.cxx
 
 configuration_SOURCES= Configuration.cxx
 
-edasterix_SOURCES= \
-	EDasterix.cxx \
+ichecker_SOURCES= \
+	ichecker.cxx \
 	Message_Database.cxx
 
 dist_noinst_HEADERS=\
+	ichecker.hxx \
 	Message_Database.hxx \
 	Configuration.hxx
 
