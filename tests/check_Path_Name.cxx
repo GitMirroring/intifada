@@ -72,24 +72,29 @@ int main(int,char**)
     pn=path;
     if(pn.get_path()!="1.2.3"){
       std::cerr << "Error getting path name, got " << pn.get_path()<< std::endl;
+      exit_status=EXIT_FAILURE;
     }
     pn="";
     if(pn.get_path()!=""){
       std::cerr << "Error getting path name, got " << pn.get_path()<< std::endl;
+      exit_status=EXIT_FAILURE;
     }
 
     pn="1";
     if(pn.get_path()!=""){
       std::cerr << "Error getting path name, got " << pn.get_path()<< std::endl;
+      exit_status=EXIT_FAILURE;
     }
     pn="1.2";
     if(pn.get_path()!="1"){
       std::cerr << "Error getting path name, got " << pn.get_path()<< std::endl;
+      exit_status=EXIT_FAILURE;
     }
     pn="1.2.3";
     pn.set_name_size(2);
     if(pn.get_path()!="1"){
       std::cerr << "Error getting path name (name size=2), got " << pn.get_path()<< std::endl;
+      exit_status=EXIT_FAILURE;
     }
     pn="1";
     pn.set_name_size(1);
@@ -99,6 +104,7 @@ int main(int,char**)
     intifada::Path_Name pna=pn1+pn2;
     if(pna.get_path()!="1"){
       std::cerr << "Error getting path name (copy name size=2), got " << pna.get_path()<< std::endl;
+      exit_status=EXIT_FAILURE;
     }
     exit(exit_status);
   }

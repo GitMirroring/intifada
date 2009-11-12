@@ -381,8 +381,7 @@ void check_from_scratch(intifada::Record* cat_001)
       << " wanted " << static_cast<uint16_t>(track_size)
       << std::endl;
     }
-    intifada::uint8_T sic;
-    cat_001->get_value(intifada::Path_Name("010.SIC"),sic);
+    intifada::uint8_T sic=(*cat_001)("010.SIC");
     if(sic != (uint8_t)0x80){
       std::cerr << "Error Record::get_value()" << std::endl;
       exit(1);
@@ -428,9 +427,9 @@ void check()
     check_from_scratch(rc);
 
     // Check if pointers are different pointer sense
-    intifada::Type *rsic=r->get_value("010.SIC");
-    intifada::Type *rcsic=rc->get_value("010.SIC");
-    if(rsic==rcsic)
+    intifada::Type &rsic=r->get_value("010.SIC");
+    intifada::Type &rcsic=rc->get_value("010.SIC");
+    if(&rsic==&rcsic)
       {
         std::cerr << "Error Rewrite code, data pointers are same between records" << std::endl;
         exit(EXIT_FAILURE);

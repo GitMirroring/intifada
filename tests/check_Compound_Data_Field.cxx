@@ -98,7 +98,7 @@ void check_compound_from_values()
 
     // Setting SRR value
     intifada::uint8_T d=0x1;
-    record->set_value("130.SRR.SRR",d);
+    (*record)("130.SRR.SRR")=d;
     bool presence=record->get_presence("130.SRR");
     if(presence!=false){
       std::cerr << "130.SRR" << !presence << " expected" << std::endl;
@@ -115,7 +115,7 @@ void check_compound_from_values()
 
     // Setting SAM value
     intifada::int8_T sd=-80;
-    record->set_value("130.SAM.SAM",sd);
+    (*record)("130.SAM.SAM")=sd;
     record->set_presence("130.SAM",true);
     uint8_t expectedStream[]={0x1,0x80,0x60, 0x01,0xB0};
     intifada::Stream::size_type expectedStreamSize=5;
@@ -170,7 +170,7 @@ void check_compound_from_stream()
       }
     }
     intifada::uint8_T d=0x16;
-    record->set_value("130.SRR.SRR",d);
+    (*record)("130.SRR.SRR")=d;
     // clog.insert_mask("Field_Specification_Data");
     //record->set_presence("130.SRR",false);
     record->set_presence("130",false);

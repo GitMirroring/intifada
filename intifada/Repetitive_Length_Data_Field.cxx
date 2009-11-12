@@ -199,7 +199,7 @@ intifada::Repetitive_Length_Data_Field::insert(const std::string& name,const std
     return f;
   }
 
-const intifada::Type* intifada::Repetitive_Length_Data_Field::get_value(const Path_Name& n)const
+const intifada::Type& intifada::Repetitive_Length_Data_Field::get_value(const Path_Name& n)const
 {
   uint8_t part=0;
   std::string spart=n.get_back();
@@ -223,10 +223,10 @@ const intifada::Type* intifada::Repetitive_Length_Data_Field::get_value(const Pa
       c.set_cached();
       t->reset_changed_state();
     }
-  return t;
+  return *t;
 }
 
-intifada::Type* intifada::Repetitive_Length_Data_Field::get_value(const Path_Name& n)
+intifada::Type& intifada::Repetitive_Length_Data_Field::get_value(const Path_Name& n)
 {
   uint8_t part=0;
   std::string spart=n.get_back();
@@ -250,10 +250,10 @@ intifada::Type* intifada::Repetitive_Length_Data_Field::get_value(const Path_Nam
       c.set_cached();
       t->reset_changed_state();
     }
-  return t;
+  return *t;
 }
 
-
+#if 0
 /// get value from asterix message
 void intifada::Repetitive_Length_Data_Field::get_value(const Path_Name& n,intifada::Type& ret)const
 {
@@ -269,6 +269,7 @@ void intifada::Repetitive_Length_Data_Field::set_value(const Path_Name& n,const 
     *v=ret;
     return;
   }
+#endif
 
 intifada::Data_Field *
 intifada::Repetitive_Length_Data_Field::clone()const

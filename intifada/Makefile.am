@@ -179,6 +179,12 @@ intifada_include_HEADERS = \
 intifada_platform_include_HEADERS = \
 	build_configuration.h
 
+Map.hxx: os_wrappers/map.hxx
+	cd $(top_builddir) \
+		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/map.hxx \
+		$(SHELL) ./config.status
+	echo timestamp > os_wrappers/stamp-map
+
 #if INTIFADA_USE_INLINE
 intifada_include_HEADERS += $(inline_SOURCES)
 #else

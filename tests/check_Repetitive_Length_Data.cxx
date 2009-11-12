@@ -73,9 +73,8 @@ check_advanced()
   intifada::uint8_T wsui=10;
 
   // Create sui part 9
-  field.set_value(intifada::Path_Name("sui.9"),wsui);
-  intifada::uint8_T rsui;
-  field.get_value(intifada::Path_Name("sui.9"),rsui);
+  field("sui.9")=wsui;
+  intifada::uint8_T rsui=field("sui.9");
 
   if(rsui != wsui){
     std::cerr << "Error computing repetitive field" << std::endl;

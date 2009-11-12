@@ -102,30 +102,29 @@ check_cat_62_080()
   intifada::bool_T true_value=true;
   intifada::bool_T false_value=false;
   intifada::uint8_T md5v=1;
-  trd.set_value(intifada::Path_Name("MON"),true_value);
-  trd.set_value(intifada::Path_Name("FPC"),true_value);
-  trd.set_value(intifada::Path_Name("MD5"),md5v);
-  trd.set_value(intifada::Path_Name("PSR"),true_value);
-  trd.set_value(intifada::Path_Name("SSR"),true_value);
-  trd.set_value(intifada::Path_Name("AAC"),true_value);
+  trd("MON")=true_value;
+  trd("FPC")=true_value;
+  trd("MD5")=md5v;
+  trd("PSR")=true_value;
+  trd("SSR")=true_value;
+  trd("AAC")=true_value;
   // inserted values verification
-  intifada::bool_T field_value;
-  trd.get_value(intifada::Path_Name("MON"),field_value);
+  intifada::bool_T field_value=trd("MON");
   if(field_value != true){
     std::cerr << "Error getting MON value" << std::endl;
     exit(1);
   }
-  trd.get_value(intifada::Path_Name("CNF"),field_value);
+  field_value=trd("CNF");
   if(field_value != false){
     std::cerr << "Error getting CNF value" << std::endl;
     exit(1);
   }
-  trd.get_value(intifada::Path_Name("SSR"),field_value);
+  field_value=trd("SSR");
   if(field_value != true){
     std::cerr << "Error getting SSR value" << std::endl;
     exit(1);
   }
-  trd.get_value(intifada::Path_Name("SUC"),field_value);
+  field_value=trd("SUC");
   if(field_value != false){
     std::cerr << "Error getting SUC value" << std::endl;
     exit(1);
@@ -138,15 +137,15 @@ check_cat_62_080()
   }
   // Setting to false all before last byte (setting MD5 to false)
   md5v=0;
-  trd.set_value(intifada::Path_Name("MD5"),md5v);
+  trd("MD5")=md5v;
   if(trd.size()!=4){
     std::cerr << "Error computing trd size after MD5 reset" << std::endl;
     exit(1);
   }
   // Setting to false all last byte (setting PSR,SSR and AAC to false)
-  trd.set_value(intifada::Path_Name("PSR"),false_value);
-  trd.set_value(intifada::Path_Name("SSR"),false_value);
-  trd.set_value(intifada::Path_Name("AAC"),false_value);
+  trd("PSR")=false_value;
+  trd("SSR")=false_value;
+  trd("AAC")=false_value;
   if(trd.size()!=2){
     std::cerr << "Error computing trd size after PSR/SSR/AAC reset (size="
 	      << trd.size()
@@ -180,8 +179,7 @@ check_cat_01_010()
 
   extend->set_stream(stream,0,2);
 
-  intifada::bool_T typ;
-  extend->get_value(intifada::Path_Name("TYP"),typ);
+  intifada::bool_T typ=(*extend)("TYP");
   if(typ!=true){
     exit(1);
   }
@@ -205,9 +203,8 @@ void check_repetitive()
   intifada::uint8_T wsui=10;
 
   // Create sui main part
-  field.set_value(intifada::Path_Name("sui.9"),wsui);
-  intifada::uint8_T rsui;
-  field.get_value(intifada::Path_Name("sui.9"),rsui);
+  field("sui.9")=wsui;
+  intifada::uint8_T rsui=field("sui.9");
 
   if(rsui.get_name()!="uint8_T"){
     std::cerr << "Error getting type string" << std::endl;
@@ -219,9 +216,7 @@ void check_repetitive()
       std::cerr << "Error computing repetitive field" << std::endl;
       exit(1);
     }
-  /*intifada::Type *t=*/field.get_value(intifada::Path_Name("sui.9"));
-  intifada::uint8_T tn;
-  field.get_value(intifada::Path_Name("sui.9"),tn);
+  intifada::uint8_T tn=field("sui.9");
   uint8_t tn2=tn;
   if(wsui != tn2)
     {

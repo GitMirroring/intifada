@@ -84,29 +84,27 @@ check_advanced()
 
   modea_field.set_stream(modea,0,2);
 
-  intifada::bool_T v;
-  modea_field.get_value(intifada::Path_Name("v"),v);
+  intifada::bool_T v=modea_field("v");
 
   if(v!=true){
     std::cerr << "error 0" << std::endl;
   }
-  modea_field.get_value(intifada::Path_Name("g"),v);
+  v=modea_field("g");
   if(v!=true){
     std::cerr << "error 1" << std::endl;
   }
-  modea_field.get_value(intifada::Path_Name("l"),v);
+  v=modea_field("l");
   if(v!=false){
     std::cerr << "error 2" << std::endl;
   }
 
-  intifada::oct_T val;
-  modea_field.get_value(intifada::Path_Name("val"),val);
+  intifada::oct_T val=modea_field("val");
   if(2671!=val){
     std::cerr << "error 3 (" << val << ")" << std::endl;
   }
   val=0x5c9;
-  modea_field.set_value(intifada::Path_Name("val"),val);
-  modea_field.get_value(intifada::Path_Name("val"),val);
+  modea_field("val")=val;
+  val=modea_field("val");
   if(0x5c9!=val){
     std::cerr << "error 4" << std::endl;
   }

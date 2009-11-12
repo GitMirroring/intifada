@@ -187,7 +187,7 @@ namespace intifada
       /// get item presence
       /**
        * \param item item name
-       * \param msg concerned message
+       * \param msg concerned message (needed if conditional frn)
        * \return true if the associated bit is present
        * \return false if the associated bit isn't present
        */
@@ -197,7 +197,7 @@ namespace intifada
       /// set (or reset) item presence
       /**
        * \param item item name
-       * \param msg concerned message
+       * \param msg concerned message (needed if conditional frn)
        * \return -1 if item doesn't exist
        * \return 0 if nothing bad
        */

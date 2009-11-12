@@ -76,11 +76,11 @@ intifada::Current::Current_Iterator::Current_Iterator():
 intifada::Current::Current_Iterator::~Current_Iterator(){}
 
 void intifada::Current::Current_Iterator::set_property(const std::string& prop,const std::string& val)throw(std::domain_error)
-  {
-    if(current_field_!=NULL){
-      current_field_->set_property(prop,val);
+    {
+      if(current_field_!=NULL){
+        current_field_->set_property(prop,val);
+      }
     }
-  }
 
 void intifada::Current::Current_Iterator::set(
     const std::string& name,
@@ -116,7 +116,7 @@ intifada::Current::Current():
   compound_(NULL),
   handler_(NULL),
   current_(NONE)
-                                    {}
+                                      {}
 
 void
 intifada::Current::set_fixed(Fixed_Length_Data_Field* fixed)
@@ -161,7 +161,7 @@ int intifada::Current::apply(
   {
     int status=-1;
     if(handler_==NULL) return status;
-   handler_->set(name,type,start,size,byte);
+    handler_->set(name,type,start,size,byte);
 
     if(current_==FIXED){
       status=(*handler_)(fixed_);
@@ -176,32 +176,32 @@ int intifada::Current::apply(
   }
 
 void intifada::Current::set_property(const std::string& n, const std::string& v)throw(std::domain_error)
-              {
-                try{
-                  if(current_==FIXED){
-                    fixed_->set_property(n,v);
-                  }else if(current_==EXTENDED){
-                    extended_->set_property(n,v);
-                  }else if(current_==REPETITIVE){
-                    repetitive_->set_property(n,v);
-                  }else if(current_==COMPOUND){
-                    compound_->set_property(n,v);
-                  }
-                }catch(std::domain_error&){
+                {
+                  try{
+                    if(current_==FIXED){
+                      fixed_->set_property(n,v);
+                    }else if(current_==EXTENDED){
+                      extended_->set_property(n,v);
+                    }else if(current_==REPETITIVE){
+                      repetitive_->set_property(n,v);
+                    }else if(current_==COMPOUND){
+                      compound_->set_property(n,v);
+                    }
+                  }catch(std::domain_error&){
 
+                  }
                 }
-              }
 
 void intifada::Current::set_type_property(const std::string& n, const std::string& v)throw(std::domain_error)
-              {
-                try{
-                  if(handler_!=0){
-                    handler_->set_property(n,v);
-                  }
-                }catch(std::domain_error&){
+                {
+                  try{
+                    if(handler_!=0){
+                      handler_->set_property(n,v);
+                    }
+                  }catch(std::domain_error&){
 
+                  }
                 }
-              }
 
 
 intifada::Configuration_Reader::Configuration_Reader():
@@ -213,11 +213,12 @@ intifada::Configuration_Reader::Configuration_Reader():
   current_family_(),
   rep_(NULL),
   current_(),
-  handler_(NULL)
-                          {
-                            handler_=new Part_Configuration;
-                            current_.register_handler(handler_);
-                          }
+  handler_(NULL),
+  node_stack_()
+                            {
+                              handler_=new Part_Configuration;
+                              current_.register_handler(handler_);
+                            }
 
 intifada::Configuration_Reader::~Configuration_Reader()
   {
@@ -406,13 +407,30 @@ int intifada::Configuration_Reader::handle_parts(
   }
 
 void intifada::Configuration_Reader::set_type_property(const std::string& prop,const std::string& val)throw(std::domain_error)
-              {
-                current_.set_type_property(prop,val);
-              }
+                {
+                  current_.set_type_property(prop,val);
+                }
 
 void intifada::Configuration_Reader::set_item_property(
     const std::string& name,
     const std::string& value)throw(std::domain_error)
-              {
-                current_.set_property(name,value);
-              }
+                {
+                  current_.set_property(name,value);
+                }
+
+void intifada::Configuration_Reader::push_element(const std::string& e)
+  {
+    node_stack_.push(e);
+  }
+void intifada::Configuration_Reader::pop_element()
+  {
+    node_stack_.pop();
+  }
+bool intifada::Configuration_Reader::empty_element()const
+{
+  return node_stack_.empty();
+}
+const std::string& intifada::Configuration_Reader::top_element()const
+{
+  return node_stack_.top();
+}

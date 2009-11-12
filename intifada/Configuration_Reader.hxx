@@ -24,6 +24,7 @@
 # include <string>
 # include <sstream>
 # include <stdexcept>
+# include <stack>
 
 namespace intifada
   {
@@ -123,6 +124,8 @@ namespace intifada
 
     class Configuration_Reader
       {
+    private:
+      typedef std::stack<std::string> string_stack_type;
 
     protected:
       Configuration_Reader();
@@ -200,6 +203,13 @@ namespace intifada
 
       void set_type_property(const std::string& prop,const std::string& val)throw(std::domain_error);
       void set_item_property(const std::string& name,const std::string& value)throw(std::domain_error);
+
+    protected:
+      void push_element(const std::string& e);
+      void pop_element();
+      bool empty_element()const;
+      const std::string& top_element()const;
+
     private:
 
       Condition* current_condition_;
@@ -214,6 +224,8 @@ namespace intifada
       Current current_;
 
       Current::Current_Iterator *handler_;
+
+      string_stack_type node_stack_;
       };
   }
 #endif  // INTIFADA_CONFIGURATION_READER_HXX

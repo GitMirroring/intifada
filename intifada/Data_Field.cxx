@@ -67,6 +67,16 @@ throw(Description_Field_Unknow_Exception)
           throw Description_Field_Unknow_Exception(name);
         }
 
+const intifada::Type& intifada::Data_Field::operator()(const Path_Name& name)const
+{
+  return this->get_value(name);
+}
+
+intifada::Type& intifada::Data_Field::operator()(const Path_Name& name)
+{
+  return this->get_value(name);
+}
+
 intifada::Data_Field::~Data_Field(){}
 
 int

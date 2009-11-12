@@ -254,7 +254,7 @@ intifada::Extended_Length_Data_Field::Update_Stream_Functor::Update_Stream_Funct
       return write_size;
     }
 
-    const intifada::Type* intifada::Extended_Length_Data_Field::get_value(const Path_Name& n)const
+    const intifada::Type& intifada::Extended_Length_Data_Field::get_value(const Path_Name& n)const
     {
       Data_Field_Characteristics_List::part_size_type part=Data_Field_Characteristics_List::npos;
       const Data_Field_Characteristics *pt_c;
@@ -293,10 +293,10 @@ intifada::Extended_Length_Data_Field::Update_Stream_Functor::Update_Stream_Funct
         }
 
 
-      return type;
+      return *type;
     }
 
-    intifada::Type* intifada::Extended_Length_Data_Field::get_value(const Path_Name& n)
+    intifada::Type& intifada::Extended_Length_Data_Field::get_value(const Path_Name& n)
         {
           Data_Field_Characteristics_List::part_size_type part=Data_Field_Characteristics_List::npos;
           const Data_Field_Characteristics *pt_c;
@@ -335,9 +335,10 @@ intifada::Extended_Length_Data_Field::Update_Stream_Functor::Update_Stream_Funct
             }
 
 
-          return type;
+          return *type;
         }
 
+#if 0
     void intifada::Extended_Length_Data_Field::get_value(const Path_Name& n,intifada::Type& ret)const
     {
       const Type *t=this->get_value(n);
@@ -351,7 +352,7 @@ intifada::Extended_Length_Data_Field::Update_Stream_Functor::Update_Stream_Funct
         *v=ret;
         return;
       }
-
+#endif
     intifada::Data_Field * intifada::Extended_Length_Data_Field::clone()const
     {
       return new Extended_Length_Data_Field(*this);

@@ -28,15 +28,17 @@ intifada::Configuration_Internal_Reader::Configuration_Internal_Reader(const std
   ,cmds_()
   ,args_()
   ,last_call_status_(true)
-{}
+  {}
 intifada::Configuration_Internal_Reader::~Configuration_Internal_Reader()
   {this->release();}
 
 int intifada::Configuration_Internal_Reader::open()
   {
     std::ifstream file(ifile_.c_str());
+    int opened=-1;
     while(file)
       {
+        opened=0;
         char line[255];
         file.getline(line,255);
         std::string l=line;
@@ -44,18 +46,18 @@ int intifada::Configuration_Internal_Reader::open()
 
         if(seppos!=std::string::npos)
           {
-          std::string cmd=l.substr(0,seppos);
-          std::string arg;
-          if(seppos < l.size())
-            {
-              arg=l.substr(seppos+1);
-            }
-          cmds_.push_back(std::make_pair(cmd,arg));
-        }
+            std::string cmd=l.substr(0,seppos);
+            std::string arg;
+            if(seppos < l.size())
+              {
+                arg=l.substr(seppos+1);
+              }
+            cmds_.push_back(std::make_pair(cmd,arg));
+          }
 
 
-    }
-    return 0;
+      }
+    return opened;
   }
 
 int intifada::Configuration_Internal_Reader::parse(Record_Repository*rep)
@@ -98,6 +100,10 @@ int intifada::Configuration_Internal_Reader::parse(Record_Repository*rep)
               s_.pop();
             }
           }
+        else if((*it).first=="end_compound")
+          {
+            end_record();
+          }
         else if((*it).first=="create_uap_id")
           {
             call_status=this->create_uap_call(ID,(*it).second);
@@ -128,18 +134,23 @@ int intifada::Configuration_Internal_Reader::parse(Record_Repository*rep)
           }
         else if((*it).first=="create_fixed")
           {
+            this->push_element("datatype");
             this->create_fixed(r);
           }
         else if((*it).first=="create_extended")
           {
+            this->push_element("datatype");
             this->create_extended(r);
           }
         else if((*it).first=="create_repetitive")
           {
+            this->push_element("datatype");
             this->create_repetitive(r);
           }
         else if((*it).first=="create_compound_size")
           {
+
+            this->push_element("datatype");
             std::istringstream is((*it).second);
             int csize;
             is >> csize;
@@ -155,6 +166,7 @@ int intifada::Configuration_Internal_Reader::parse(Record_Repository*rep)
           }
         else if((*it).first=="handle_parts_full_name")
           {
+            this->push_element("part");
             call_status=this->create_handle_parts_call(LONGNAME,(*it).second);
           }
         else if((*it).first=="handle_parts_type")

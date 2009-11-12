@@ -183,23 +183,24 @@ namespace intifada
         /// get value from asterix message
         /**
          * \param name name of data item to get
-         * \return a pointer on filled value type
+         * \return a reference on filled value type
          * \remarks use it when you dont't know the type.
          * See Type for details
          *
          */
-        virtual const Type* get_value(const Path_Name& name)const;
+        virtual const Type& get_value(const Path_Name& name)const;
 
         /// get value from asterix message
         /**
          * \param name name of data item to get
-         * \return a pointer on filled value type
+         * \return a reference on filled value type
          * \remarks use it when you dont't know the type.
          * See Type for details
          *
          */
-        virtual Type* get_value(const Path_Name& name);
+        virtual Type& get_value(const Path_Name& name);
 
+#if 0
         /// get value from asterix message
         /**
          * \param name name of data item to get
@@ -214,7 +215,7 @@ namespace intifada
          * \param ret source variable
          */
         virtual void set_value(const Path_Name& name,const intifada::Type& ret);
-
+#endif
         /// Clone the data field
         /**
          * Cloning is meaning only structure copy

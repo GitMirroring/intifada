@@ -22,7 +22,6 @@
 # include <intifada/Configuration_Reader.hxx>
 # include <intifada/Path_Configuration.hxx>
 # include <libxml/xmlreader.h>
-# include <stack>
 
 namespace intifada
   {
@@ -32,8 +31,6 @@ namespace intifada
 
     class Configuration_XML_Reader:public Configuration_Reader
       {
-    private:
-      typedef std::stack<std::string> string_stack_type;
     public:
 
       Configuration_XML_Reader(
@@ -71,7 +68,6 @@ namespace intifada
     private:
       std::string xml_file_;
       std::string dtd_file_;
-      string_stack_type node_stack_;
       Path_Name reference_;
       xmlDocPtr parser_;
       //xmlNodePtr current_node_;

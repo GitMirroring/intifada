@@ -139,7 +139,7 @@ throw(Parsing_Output_Length_Exception)
       return write_size;
     }
 
-const intifada::Type* intifada::Fixed_Length_Data_Field::get_value(const Path_Name& name)const
+const intifada::Type& intifada::Fixed_Length_Data_Field::get_value(const Path_Name& name)const
 {
   Data_Field_Characteristics &c=get_structure_characteristics(name);
   Type* t=c.get_type();
@@ -150,10 +150,10 @@ const intifada::Type* intifada::Fixed_Length_Data_Field::get_value(const Path_Na
       c.set_cached();
       t->reset_changed_state();
     }
-  return t;
+  return *t;
 }
 
-intifada::Type* intifada::Fixed_Length_Data_Field::get_value(const Path_Name& name)
+intifada::Type& intifada::Fixed_Length_Data_Field::get_value(const Path_Name& name)
 {
   Data_Field_Characteristics &c=get_structure_characteristics(name);
   Type* t=c.get_type();
@@ -164,9 +164,10 @@ intifada::Type* intifada::Fixed_Length_Data_Field::get_value(const Path_Name& na
       c.set_cached();
       t->reset_changed_state();
     }
-  return t;
+  return *t;
 }
 
+#if 0
 void intifada::Fixed_Length_Data_Field::get_value(const Path_Name& name,intifada::Type& ret)const
 {
   const Type *t=this->get_value(name);
@@ -180,6 +181,7 @@ void intifada::Fixed_Length_Data_Field::set_value(const Path_Name& name,const in
     *t=ret;
     return;
   }
+#endif
 
 intifada::Data_Field *
 intifada::Fixed_Length_Data_Field::clone()const

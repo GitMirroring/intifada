@@ -105,8 +105,7 @@ int fill_record(
   intifada::uint8_T sac=sacp;
 
   // check direct setting throught operator()
-  r->set_value("010.SIC",sic);
-  //(*r)("010.SIC")=sic;
+  (*r)("010.SIC")=sic;
   intifada::uint8_T vsic=(*r)("010.SIC");
   if(vsic!=sicp)
     {
@@ -114,36 +113,36 @@ int fill_record(
       exit(EXIT_FAILURE);
     }
 
-  r->set_value(intifada::Path_Name("010.SIC"),sic);
-  r->set_value(intifada::Path_Name("010.SAC"),sac);
+  (*r)("010.SIC")=sic;
+  (*r)("010.SAC")=sac;
   r->set_presence(intifada::Path_Name("010"),true);
 
-  r->set_value(intifada::Path_Name("020.TYP"),typ);
+  (*r)("020.TYP")=typ;
   intifada::bool_T tst=true;
-  r->set_value(intifada::Path_Name("020.TST"),tst);
+  (*r)("020.TST")=tst;
   r->set_presence(intifada::Path_Name("020"),true);
 
 
   intifada::uint8_T wer=7;
-  r->set_value(intifada::Path_Name("030.W/E.0"),wer);
+  (*r)("030.W/E.0")=wer;
   wer=6;
-  r->set_value(intifada::Path_Name("030.W/E.1"),wer);
+  (*r)("030.W/E.1")=wer;
   r->set_presence(intifada::Path_Name("030"),true);
 
-  r->set_value(intifada::Path_Name("040.RHO"),rho);
-  r->set_value(intifada::Path_Name("040.THETA"),theta);
+  (*r)("040.RHO")=rho;
+  (*r)("040.THETA")=theta;
   r->set_presence(intifada::Path_Name("040"),true);
 
   if(typ==true)
     {
       intifada::oct_T o=7541;
       intifada::bool_T l=true;
-      r->set_value(intifada::Path_Name("070.Mode-3/A"),o);
-      r->set_value(intifada::Path_Name("070.L"),l);
+      (*r)("070.Mode-3/A")=o;
+      (*r)("070.L")=l;
       r->set_presence(intifada::Path_Name("070"),true);
       intifada::int16_T f;
-      r->set_value(intifada::Path_Name("090.Flight Level"),f);
-      r->set_value(intifada::Path_Name("090.G"),l);
+      (*r)("090.Flight Level")=f;
+      (*r)("090.G")=l;
       r->set_presence(intifada::Path_Name("090"),true);
     }
   return 0;

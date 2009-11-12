@@ -23,7 +23,6 @@
 intifada::Configuration_XML_Reader::Configuration_XML_Reader(const std::string& xmlfile,const std::string& dtdfile):
   xml_file_(xmlfile)
   ,dtd_file_(dtdfile)
-  ,node_stack_()
   ,reference_()
   ,parser_(NULL)
   {
@@ -43,8 +42,6 @@ int intifada::Configuration_XML_Reader::open()
   //    XML_PARSE_NOENT |        /* substitute entities */
     //  XML_PARSE_DTDVALID;
 
-    std::string dtdfile=Path_Configuration::instance()->get_factory_validation();
-    dtdfile="/home/spion/workspace/intifada/asterix.dtd";
     parser_ = xmlReadFile(xml_file_.c_str(), NULL,options);
     int valid=-1;
     if (parser_ != NULL) {
@@ -171,55 +168,55 @@ int intifada::Configuration_XML_Reader::process_node(intifada::Record*&r,xmlNode
       }
     }else if(name=="fixed"){
       if(type==XML_READER_TYPE_ELEMENT){
-        node_stack_.push("datatype");
+        this->push_element("datatype");
         this->create_fixed(r);
       }else if(type==XML_READER_TYPE_END_ELEMENT){
-        node_stack_.pop();
+        this->pop_element();
       }
     }else if(name=="extended"){
       if(type==XML_READER_TYPE_ELEMENT){
-        node_stack_.push("datatype");
+        this->push_element("datatype");
         this->create_extended(r);
       }else if(type==XML_READER_TYPE_END_ELEMENT){
-        node_stack_.pop();
+        this->pop_element();
       }
     }
 #if 0
     else if(name=="explicit"){
       // D:MISE AU POINT
       if(type==XML_READER_TYPE_ELEMENT){
-        node_stack_.push("datatype");
+        this->push_element("datatype");
         Record *c=this->create_explicit(r);
         this->process_node(c,cur_node->children);//this->parse(c);
       }else if(type==XML_READER_TYPE_END_ELEMENT){
-        node_stack_.pop();
+        this->pop_element();
       }
       // F:MISE AU POINT
     }
 #endif
     else if(name=="repetitive"){
       if(type==XML_READER_TYPE_ELEMENT){
-        node_stack_.push("datatype");
+        this->push_element("datatype");
 
         this->create_repetitive(r);
       }else if(type==XML_READER_TYPE_END_ELEMENT){
-        node_stack_.pop();
+        this->pop_element();
       }
     }else if(name=="compound"){
       if(type==XML_READER_TYPE_ELEMENT){
-        node_stack_.push("datatype");
+        this->push_element("datatype");
         std::string l=get_attribute(cur_node,"length");
         uint8_t length=to_integer<uint8_t>(l);
         Record *c=this->create_compound(r,length);
         this->process_node(c,cur_node->children);
       }else if(type==XML_READER_TYPE_END_ELEMENT) {
-        node_stack_.pop();
+        this->pop_element();
         end_record();
         return /*type*/0;
       }
     }else if(name=="part"){
       if(type==XML_READER_TYPE_ELEMENT){
-        node_stack_.push("part");
+        this->push_element("part");
         // name = element reference
         std::string name=get_attribute(cur_node,"name");
 
@@ -241,7 +238,7 @@ int intifada::Configuration_XML_Reader::process_node(intifada::Record*&r,xmlNode
           exit(EXIT_FAILURE);
         }
       }else if(type==XML_READER_TYPE_END_ELEMENT){
-        node_stack_.pop();
+        this->pop_element();
         //reference_.pop_back();
       }
     } else if(name=="property"){
@@ -254,10 +251,10 @@ int intifada::Configuration_XML_Reader::process_node(intifada::Record*&r,xmlNode
           prop=p.substr(0,eqpos);
           val=p.substr(eqpos+1);
         }
-        if(node_stack_.empty()!=true){
-          if(node_stack_.top()=="part"){
+        if(this->empty_element()!=true){
+          if(this->top_element()=="part"){
             this->set_type_property(prop,val);
-          }else if(node_stack_.top()=="datatype"){
+          }else if(this->top_element()=="datatype"){
             this->set_item_property(prop,val);
           }
         }
