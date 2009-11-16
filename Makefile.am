@@ -58,3 +58,10 @@ install-data-hook:
 	$(LN_S) intifada-@VERSION@.pc intifada.pc && \
 	$(LN_S) xmlintifada-@VERSION@.pc xmlintifada.pc
 endif
+
+
+sign: dist-gzip
+	gpg -sb $(distdir).tar.gz
+
+sign-bzip2: dist-bzip2
+	gpg -sb $(distdir).tar.bz2
