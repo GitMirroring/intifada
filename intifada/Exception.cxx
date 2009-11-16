@@ -103,3 +103,9 @@ std::string intifada::Parsing_XML_Family_Duplicate_Exception::get_family()const
   return family_;
 }
 
+intifada::Parsing_XML_Dynamic_Type_Exception::Parsing_XML_Dynamic_Type_Exception(const std::string& type_error):type_error_(type_error){}
+
+std::string intifada::Parsing_XML_Dynamic_Type_Exception::what()const
+{
+  return "Parsing_XML_Dynamic_Type_Exception:"+type_error_;
+}

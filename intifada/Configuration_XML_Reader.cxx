@@ -107,7 +107,11 @@ int intifada::Configuration_XML_Reader::process_node(intifada::Record*&r,xmlNode
     }else if(name=="types"){
       if(type==XML_READER_TYPE_ELEMENT){
         std::string from=get_attribute(cur_node,"from");
-        this->register_types(from);
+        int status=this->register_types(from);
+        if(status!=0)
+          {
+            throw intifada::Parsing_XML_Dynamic_Type_Exception("Disabled functionality");
+          }
       }
     }else if(name=="family"){
       if(type==XML_READER_TYPE_ELEMENT){

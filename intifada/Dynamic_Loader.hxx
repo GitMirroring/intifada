@@ -19,6 +19,8 @@
 #ifndef INTIFADA_DYNAMIC_LOADER_HXX
 # define INTIFADA_DYNAMIC_LOADER_HXX
 
+// Disabled because no used today
+# if 0
 # include <ltdl.h>
 # include <string>
 
@@ -43,5 +45,6 @@ namespace intifada
     lt_ptr symbols_;
   };
 }
+# endif
 
 #endif // INTIFADA_DYNAMIC_LOADER_HXX

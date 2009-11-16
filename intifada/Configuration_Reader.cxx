@@ -234,10 +234,14 @@ intifada::Configuration_Reader::set_repository(Record_Repository*r)
 int
 intifada::Configuration_Reader::register_types(const std::string& name)
   {
+#if 0
     Dynamic_Loader load;
     int ret=load.open(name);
 
     return ret;
+#else
+    return -1;
+#endif
   }
 
 void

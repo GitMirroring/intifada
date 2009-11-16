@@ -124,6 +124,7 @@ libintifada_la_SOURCES= \
 	$(exceptions_SOURCES) \
 	Configuration_Reader.cxx \
 	Path_Configuration.cxx \
+	Configuration_Internal_Parser.cxx \
 	Configuration_Internal_Reader.cxx \
 	User_Application_Profile.cxx \
 	Structure_Functor.cxx \
@@ -141,7 +142,7 @@ templates_SOURCES = \
 	Stream.txx \
 	Type_Repository.txx
 
-inline_SOURCES = Byte_Manipulation.ixx
+inline_SOURCES =
 
 intifada_include_HEADERS = \
 	$(basic_manipulation_INCLUDES) \
@@ -154,6 +155,7 @@ intifada_include_HEADERS = \
 	$(exception_INCLUDES) \
 	Configuration_Reader.hxx \
 	Path_Configuration.hxx \
+	Configuration_Internal_Parser.hxx \
 	Configuration_Internal_Reader.hxx \
 	Configuration_XML_Reader.hxx \
 	User_Application_Profile.hxx \
@@ -179,7 +181,7 @@ intifada_include_HEADERS = \
 intifada_platform_include_HEADERS = \
 	build_configuration.h
 
-Map.hxx: os_wrappers/map.hxx
+Map.hxx: @abs_top_builddir@/intifada/os_wrappers/map.hxx
 	cd $(top_builddir) \
 		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/map.hxx \
 		$(SHELL) ./config.status

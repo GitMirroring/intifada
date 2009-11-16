@@ -211,5 +211,16 @@ namespace intifada
         std::string family_;
       };
 
+    class Parsing_XML_Dynamic_Type_Exception : public virtual Parsing_XML_Exception
+      {
+      public:
+        Parsing_XML_Dynamic_Type_Exception(const std::string& type_error);
+
+        virtual std::string what()const;
+
+      private:
+        std::string type_error_;
+      };
+
   }
 #endif // EXCEPTION_HXX
