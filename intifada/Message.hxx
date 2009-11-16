@@ -124,7 +124,7 @@ namespace intifada
      * \attention memory isn't released, it's user responsibility to freeing
      * the memory
      */
-    Block* remove(block_list_size_t i);
+    Block* erase(block_list_size_t i);
 
     /// Insert a block
     /**

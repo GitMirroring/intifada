@@ -121,7 +121,7 @@ public:
      * \attention memory isn't released, it's user responsibility to freeing
      * the memory
      */
-    Record* remove(record_list_size_t i);
+    Record* erase(record_list_size_t i);
 
     /// Insert a record
     /**

@@ -191,7 +191,7 @@ intifada::Block::get(record_list_size_t i)
 }
 
 intifada::Record*
-intifada::Block::remove(record_list_size_t i)
+intifada::Block::erase(record_list_size_t i)
 {
   Record*ret=NULL;
   record_list_size_t idx=0;

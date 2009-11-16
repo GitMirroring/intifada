@@ -156,7 +156,7 @@ intifada::Message::get(block_list_size_t i)
 }
 
 intifada::Block*
-intifada::Message::remove(block_list_size_t i)
+intifada::Message::erase(block_list_size_t i)
 {
   Block*ret=NULL;
   block_list_size_t idx=0;
