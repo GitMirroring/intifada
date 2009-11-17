@@ -20,7 +20,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
-AC_INIT(intifada, 1.0.2, stephane.pion@free.fr)
+AC_INIT(intifada, 1.0.3, stephane.pion@free.fr)
 
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([asterix.dtd])
@@ -110,11 +110,13 @@ AC_PATH_PROG([XML2_CONFIG], [xml2-config], [no])
 PKG_CHECK_MODULES([INTIFADA_XML],[libxml-2.0])
 dnl PKG_CHECK_MODULES([INTIFADA_GLIB],[glib-2.0])
 
-SAVE_LIBS=$LIBS
-AC_CHECK_LIB([ltdl],[main],,[exit])
-LIBLTDL=$LIBS
+dnl SAVE_LIBS=$LIBS
+dnl AC_CHECK_LIB([ltdl],[main],,[exit])
+dnl LIBLTDL=$LIBS
+LIBLTDL=
 AC_SUBST([LIBLTDL])
-LIBS=$SAVE_LIBS
+dnl LIBS=$SAVE_LIBS
+
 # Checks for header files.
 
 # Check stdint.h and inttypes.h
