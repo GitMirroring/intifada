@@ -84,6 +84,8 @@ AC_SUBST([INTIFADA_DTDDIR])
 # Checks for programs.
 AC_PROG_CXX
 AC_PROG_CXXCPP
+AC_PROG_CC
+AC_PROG_CPP
 AC_PROG_INSTALL
 
 dnl Check for dlopen support

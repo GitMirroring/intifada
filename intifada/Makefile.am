@@ -22,7 +22,7 @@ intifada_includedir=@INTIFADA_INCLUDEDIR@
 intifada_libdir=@INTIFADA_LIBDIR@
 intifada_platform_includedir=@INTIFADA_PLATFORM_INCLUDEDIR@
 
-intifada_lib_LTLIBRARIES=libintifada.la libxmlintifada.la
+intifada_lib_LTLIBRARIES=libintifada.la libxmlintifada.la libcintifada.la
 
 libintifada_la_CPPFLAGS=-I$(top_srcdir) -I$(top_builddir) \
 						-DDATADIR=\"@INTIFADA_DATADIR@\" -DSYSCONFDIR=\"@INTIFADA_SYSCONFDIR@\"
@@ -144,6 +144,15 @@ templates_SOURCES = \
 
 inline_SOURCES =
 
+libcintifada_la_SOURCES = \
+	cintifada.cxx
+libcintifada_la_CPPFLAGS= \
+	-I$(top_srcdir) -I$(top_builddir) \
+	-DDATADIR=\"@INTIFADA_DATADIR@\" -DSYSCONFDIR=\"@INTIFADA_SYSCONFDIR@\" \
+	@INTIFADA_XML_CFLAGS@ -DDTDDIR=\"@INTIFADA_DTDDIR@\"
+libcintifada_la_LDFLAGS= \
+	@INTIFADA_XML_LIBS@ libxmlintifada.la
+	
 intifada_include_HEADERS = \
 	$(basic_manipulation_INCLUDES) \
 	$(basic_manipulation_INLINES) \
@@ -176,7 +185,8 @@ intifada_include_HEADERS = \
 	Dynamic_Loader.hxx \
 	$(templates_SOURCES) \
 	$(builtintypes_la_INCLUDES) \
-	$(basic_manipulation_INLINES)
+	$(basic_manipulation_INLINES) \
+	cintifada.h
 
 intifada_platform_include_HEADERS = \
 	build_configuration.h
