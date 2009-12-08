@@ -20,7 +20,8 @@ bin_PROGRAMS= \
 	ichecker
 noinst_PROGRAMS= \
 	asterix \
-	configuration
+	configuration \
+	icchecker
 
 asterix_SOURCES= Asterix.cxx
 
@@ -29,6 +30,16 @@ configuration_SOURCES= Configuration.cxx
 ichecker_SOURCES= \
 	ichecker.cxx \
 	Message_Database.cxx
+
+icchecker_SOURCES= \
+	icchecker.c
+icchecker_CPPFLAGS= \
+	@INTIFADA_XML_CFLAGS@ \
+	-DINTIFADA_DTD_FILE="\"@abs_top_srcdir@/asterix.dtd\"" \
+	-DINTIFADA_XML_FILE="\"@abs_top_srcdir@/asterix.xml\"" \
+	-I$(top_srcdir) -I$(top_builddir)/intifada
+icchecker_LDFLAGS= \
+	../intifada/libcintifada.la
 
 dist_noinst_HEADERS=\
 	ichecker.hxx \
