@@ -19,7 +19,7 @@
 #ifndef MAP_HXX_
 # define MAP_HXX_
 
-# include <os_wrappers/map.hxx>
+# include <intifada/os_wrappers/map.hxx>
 
 namespace intifada
   {
