@@ -213,6 +213,7 @@ if test "x$intifada_minstall" = xyes; then
     ])
 else
     AC_CONFIG_FILES([
+    	intifada.spec
         intifada.pc
         intifada-uninstalled.pc
         xmlintifada.pc
