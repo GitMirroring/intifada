@@ -28,8 +28,7 @@ asterix_SOURCES= Asterix.cxx
 configuration_SOURCES= Configuration.cxx
 
 ichecker_SOURCES= \
-	ichecker.cxx \
-	Message_Database.cxx
+	ichecker.cxx
 
 icchecker_SOURCES= \
 	icchecker.c
@@ -43,7 +42,6 @@ icchecker_LDFLAGS= \
 
 dist_noinst_HEADERS=\
 	ichecker.hxx \
-	Message_Database.hxx \
 	Configuration.hxx
 
 AM_CPPFLAGS= \

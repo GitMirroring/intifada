@@ -21,27 +21,26 @@
 #include <cstring>
 #include <intifada/Configuration_XML_Reader.hxx>
 #include <intifada/Configuration_Internal_Reader.hxx>
-
+#include <intifada/Configuration_Internal_Parser.hxx>
 #include <intifada/Record_Repository.hxx>
 #include <intifada/Message.hxx>
 
 
 #include <fstream>
-#include <Message_Database.hxx>
 #include <intifada/Logger.hxx>
 
 Options::Options():
-  asterixDescription_()
-  ,asterixValidation_()
-  ,checks_()
-  ,idx_(-1)
-  ,source_()
-  ,source_type_("INTERNAL")
-  ,dump_(false)
-  ,dump_type_()
-  ,family_("eurocontrol")
-  ,internal_description_(false)
-  {}
+asterixDescription_()
+,asterixValidation_()
+,checks_()
+,idx_(-1)
+,source_()
+,source_type_("INTERNAL")
+,dump_(false)
+,dump_type_()
+,family_("eurocontrol")
+,internal_description_(false)
+            {}
 
 void Options::set_asterix_description(const char* f){asterixDescription_=f;}
 const std::string& Options::get_asterix_description()const{return asterixDescription_;}
@@ -54,32 +53,32 @@ void Options::add_check(const char* c)
     checks_.insert(c);
   }
 bool Options::check_exist(const std::string& c)const
-{
-  bool found=false;
-  desc_const_iterator_type it=checks_.find(c);
-  if(it!=checks_.end()){
-    found=true;
-  }
-  return found;
-}
+    {
+    bool found=false;
+    desc_const_iterator_type it=checks_.find(c);
+    if(it!=checks_.end()){
+      found=true;
+    }
+    return found;
+    }
 void Options::set_idx(const char* i)
   {
     std::istringstream is(i);
     is >> idx_;
   }
 int Options::get_idx()const
-{
-  if(checks_.size()>1){idx_=-1;}
-  return idx_;
-}
+    {
+    if(checks_.size()>1){idx_=-1;}
+    return idx_;
+    }
 void Options::set_source(const char* s)
   {
     source_=s;
   }
 const std::string& Options::get_source()const
-{
-  return source_;
-}
+    {
+    return source_;
+    }
 
 void Options::set_type(const std::string& t)
   {
@@ -87,26 +86,26 @@ void Options::set_type(const std::string& t)
   }
 
 const std::string& Options::get_type()const
-{
-  return source_type_;
-}
+    {
+    return source_type_;
+    }
 void Options::set_dump(const bool&d)
   {
     dump_=d;
   }
 bool Options::get_dump()const
-{
-  return dump_;
-}
+    {
+    return dump_;
+    }
 void Options::set_dump_type(const std::string& t)
   {
     dump_type_=t;
   }
 
 const std::string& Options::get_dump_type()const
-{
-  return dump_type_;
-}
+    {
+    return dump_type_;
+    }
 
 void Options::set_family(const std::string& t)
   {
@@ -114,14 +113,14 @@ void Options::set_family(const std::string& t)
   }
 
 const std::string& Options::get_family()const
-{
-  return family_;
-}
+    {
+    return family_;
+    }
 
 bool Options::get_internal_description()const
-{
-  return internal_description_;
-}
+    {
+    return internal_description_;
+    }
 void Options::set_internal_description(const bool& t)
   {
     internal_description_=t;
@@ -202,25 +201,25 @@ Check_Item_Iterator::Check_Item_Iterator():record_(NULL){
 
 
 int Check_Item_Iterator::operator()(const intifada::Stream::size_type&,const intifada::Stream::size_type&,const intifada::Path_Name& full_name,intifada::Type& t)
-    {
-      clog("Check_Item_Iterator") << "-->" << cendl;
-      intifada::Path_Name path_name=full_name.get_path();
+                                  {
+    clog("Check_Item_Iterator") << "-->" << cendl;
+    intifada::Path_Name path_name=full_name.get_path();
 
-      try{
-        (*record_)(full_name)=t;
-        //record_->set_value(full_name,t);
-        record_->set_presence(path_name,true);
-      }catch(intifada::Description_Field_Unknow_Exception& ex){
-        std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
-        std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
-        exit(EXIT_FAILURE);
-      }
-      clog("Check_Item_Iterator") << full_name << "=" << t.get_to_string() << cendl;
-      clog("Check_Item_Iterator") << path_name << " presence=true" << cendl;
-
-      clog("Check_Item_Iterator") << "<--" << cendl;
-      return 0;
+    try{
+      (*record_)(full_name)=t;
+      //record_->set_value(full_name,t);
+      record_->set_presence(path_name,true);
+    }catch(intifada::Description_Field_Unknow_Exception& ex){
+      std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
+      std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
+      exit(EXIT_FAILURE);
     }
+    clog("Check_Item_Iterator") << full_name << "=" << t.get_to_string() << cendl;
+    clog("Check_Item_Iterator") << path_name << " presence=true" << cendl;
+
+    clog("Check_Item_Iterator") << "<--" << cendl;
+    return 0;
+                                  }
 
 void Check_Item_Iterator::set_record(intifada::Record* r){record_=r;}
 
@@ -238,58 +237,58 @@ int Dump_Item_Iterator::operator()(
     ,const intifada::Stream::size_type& stream_size
     ,const intifada::Path_Name& full_name
     ,intifada::Type& t)
-                  {
-                    clog("Check_Item_Iterator") << "-->" << cendl;
-                    intifada::Path_Name path_name=full_name.get_path();
+                            {
+    clog("Check_Item_Iterator") << "-->" << cendl;
+    intifada::Path_Name path_name=full_name.get_path();
 
-                    try{
-                      std::string value=t.get_to_string();
-                      // don't print if strip_null is true and value=0 s . (v-)
-                      // print if s- + v
-                      if(strip_null_!=true || (value != "0" && value !="")){
-                        std::cout << "\t\t("<< stream_pos << ","<< stream_size << "):"<<full_name << "=" << value << std::endl;
-                      }
-                    }catch(intifada::Description_Field_Unknow_Exception& ex){
-                      std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
-                      std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
-                      exit(EXIT_FAILURE);
-                    }
-                    return 0;
-                  }
+    try{
+      std::string value=t.get_to_string();
+      // don't print if strip_null is true and value=0 s . (v-)
+      // print if s- + v
+      if(strip_null_!=true || (value != "0" && value !="")){
+        std::cout << "\t\t("<< stream_pos << ","<< stream_size << "):"<<full_name << "=" << value << std::endl;
+      }
+    }catch(intifada::Description_Field_Unknow_Exception& ex){
+      std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
+      std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
+      exit(EXIT_FAILURE);
+    }
+    return 0;
+                            }
 
 Check_Iterator::Check_Iterator(intifada::Message& msg):it_(),msg_(msg),block_(NULL){}
 
 int Check_Iterator::operator()(uint8_t c)
-                  {
-                    // Get a new block to insert
-                    block_=msg_.get_new_block(c);
-                    // Push back it
-                    msg_.push_back(block_);
+                                                {
+    // Get a new block to insert
+    block_=msg_.get_new_block(c);
+    // Push back it
+    msg_.push_back(block_);
 
-                    // std::cout << block_ << " cat=" << (uint32_t) c << std::endl;
-                    return 0;
-                  }
+    // std::cout << block_ << " cat=" << (uint32_t) c << std::endl;
+    return 0;
+                                                }
 
 int Check_Iterator::operator()(
     intifada::Record_Iterator::record_type& i,
     const intifada::Message::block_list_size_t& /*b*/,
     const intifada::Block::record_list_size_t& /*r*/)
-                      {
-                        //->DEBUG
-                        //intifada::Type *t = i->get_value("380.ADR");
-                        //assert(t!=NULL);
-                        //std::cout << t->get_to_string() << std::endl;
-                        //exit(0);
-                        //<-DEBUG
-                        // std::cout << "block=" << b << " record=" << r << std::endl;
-                        // Handle all items record
-                        // Create a freshly record, fill it using functor and push it to the current block
-                        intifada::Record *new_rec=block_->get_new_record();
-                        it_.set_record(new_rec);
-                        i.foreach(it_,intifada::Path_Name());
-                        block_->push_back(new_rec);
-                        return 0;
-                      }
+                                {
+    //->DEBUG
+    //intifada::Type *t = i->get_value("380.ADR");
+    //assert(t!=NULL);
+    //std::cout << t->get_to_string() << std::endl;
+    //exit(0);
+    //<-DEBUG
+    // std::cout << "block=" << b << " record=" << r << std::endl;
+    // Handle all items record
+    // Create a freshly record, fill it using functor and push it to the current block
+    intifada::Record *new_rec=block_->get_new_record();
+    it_.set_record(new_rec);
+    i.foreach(it_,intifada::Path_Name());
+    block_->push_back(new_rec);
+    return 0;
+                                }
 
 Dump_Iterator::Dump_Iterator():it_(){}
 
@@ -299,20 +298,20 @@ void Dump_Iterator::dump_all()
   }
 /// Called when a block began
 int Dump_Iterator::operator()(uint8_t c)
-                  {
-                    std::cout << "cat=" << (uint32_t) c << std::endl;
-                    return 0;
-                  }
+                                                {
+    std::cout << "cat=" << (uint32_t) c << std::endl;
+    return 0;
+                                                }
 
 int Dump_Iterator::operator()(
     intifada::Record_Iterator::record_type& i,
     const intifada::Message::block_list_size_t& b,
     const intifada::Block::record_list_size_t& r)
-                      {
-                        std::cout << "\tblock=" << b << " record=" << r << std::endl;
-                        i.foreach(it_,intifada::Path_Name());
-                        return 0;
-                      }
+                                {
+    std::cout << "\tblock=" << b << " record=" << r << std::endl;
+    i.foreach(it_,intifada::Path_Name());
+    return 0;
+                                }
 
 Operation::Operation(intifada::Record_Repository* rep):rep_(rep){}
 Operation::~Operation(){}
@@ -321,147 +320,125 @@ Operation::~Operation(){}
 Check_Operation::Check_Operation(intifada::Record_Repository* rep):inherited(rep){}
 
 int Check_Operation::operator()(const std::string& family,int midx,const uint8_t*m, uint16_t msg_size)
-throw(intifada::Parsing_Input_Length_Exception)
-      {
+                    throw(intifada::Parsing_Input_Length_Exception)
+                {
 
-        intifada::Message msg(rep_,family);
-        intifada::Stream::size_type s = msg.set_stream(m,0,msg_size);
-        // Expected cloned message
-        intifada::Message ecmsg(rep_,family);
-        Check_Iterator cit(ecmsg);
+    intifada::Message msg(rep_,family);
+    intifada::Stream::size_type s = msg.set_stream(m,0,msg_size);
+    // Expected cloned message
+    intifada::Message ecmsg(rep_,family);
+    Check_Iterator cit(ecmsg);
 
-        intifada::Record_Iterator_List ril;
-        ril.register_iterator(cit);
-        msg.foreach(ril);
+    intifada::Record_Iterator_List ril;
+    ril.register_iterator(cit);
+    msg.foreach(ril);
 
-        intifada::Stream::size_type est=ecmsg.size();
-        uint8_t *t=new uint8_t[est];
+    intifada::Stream::size_type est=ecmsg.size();
+    uint8_t *t=new uint8_t[est];
 
-        intifada::Stream::size_type st=ecmsg.get_stream(t,0,est);
-        if(s!=est){
-          std::cerr << midx << " Error computing size src->dest (source size=" << s
+    intifada::Stream::size_type st=ecmsg.get_stream(t,0,est);
+    if(s!=est){
+      std::cerr << midx << " Error computing size src->dest (source size=" << s
           << " dest size=" << est << ")" << std::endl;
-        }
-        if(st!=est){
-          std::cerr << midx << " Error computing size calculated dest->real dest (calculated dest size=" << est
+    }
+    if(st!=est){
+      std::cerr << midx << " Error computing size calculated dest->real dest (calculated dest size=" << est
           << " real size=" << st << ")" << std::endl;
-        }
-        unsigned int minsize=std::min(s,st);
+    }
+    unsigned int minsize=std::min(s,st);
 
-        for(unsigned int i=0;i<minsize;++i){
-          if(m[i]!=t[i]){
-            std::cerr << std::dec << midx << ":Error ["<< i <<"], 0x" << std::hex
+    for(unsigned int i=0;i<minsize;++i){
+      if(m[i]!=t[i]){
+        std::cerr << std::dec << midx << ":Error ["<< i <<"], 0x" << std::hex
             << static_cast<uint16_t>(m[i]) << "->0x" << static_cast<uint16_t>(t[i])
             << std::endl;
-          }
-        }
-        delete[]t;
-
-        return 0;
       }
+    }
+    delete[]t;
+
+    return 0;
+                }
 
 
 Dump_Operation::Dump_Operation(intifada::Record_Repository* rep,const std::string& dump_type):inherited(rep),dump_type_(dump_type){}
 
 int Dump_Operation::operator()(const std::string& family,int,const uint8_t*m, uint16_t msg_size)
+                    throw(intifada::Parsing_Input_Length_Exception)
+                        {
+
+    intifada::Message msg(rep_,family);
+
+    intifada::Stream::size_type s;
+    s = msg.set_stream(m,0,msg_size);
+    Dump_Iterator cit;
+    if(dump_type_=="ALL"){
+      cit.dump_all();
+    }
+
+    intifada::Record_Iterator_List ril;
+    ril.register_iterator(cit);
+    msg.foreach(ril);
+    return 0;
+                        }
+
+void check_text_database(Operation& op_asterix)
 throw(intifada::Parsing_Input_Length_Exception)
-              {
+                  {
+    intifada::Configuration_Internal_Parser p;
+    p.add_key("id",intifada::Configuration_Internal_Parser::STRING);
+    p.add_key("family",intifada::Configuration_Internal_Parser::STRING);
+    p.add_key("message_count",intifada::Configuration_Internal_Parser::INTEGER);
+    p.add_key("message",intifada::Configuration_Internal_Parser::INTEGER_ARRAY);
 
-                intifada::Message msg(rep_,family);
+    std::string dbt=INTIFADA_TOP_SRCDIR;
+    dbt+="/utils/";
+    dbt+="Message_Database.dbt";
+    std::ifstream file(dbt.c_str());
 
-                intifada::Stream::size_type s;
-                s = msg.set_stream(m,0,msg_size);
-                Dump_Iterator cit;
-                if(dump_type_=="ALL"){
-                  cit.dump_all();
-                }
-
-                intifada::Record_Iterator_List ril;
-                ril.register_iterator(cit);
-                msg.foreach(ril);
-                return 0;
-              }
-
-void check_internal_database(Operation& op_asterix)
-throw(intifada::Parsing_Input_Length_Exception)
+    bool check=false;
+    int idx=options.get_idx();
+    int midx;
+    std::string family;
+    while(file)
+      {
+      p.parse(file);
+      if(file)
         {
-          if(options.check_exist("001-002")){
-            int idx=options.get_idx();
-            if(idx >=0){
-              const uint8_t*m=cat_001_002_message[idx];
-              uint16_t msg_size=cat_001_002_message_size[idx];
-              op_asterix("eurocontrol",idx,m,msg_size);
-              exit(0);
+        const std::string &key=p.get_key();
+        if(key=="family")
+            {
+                p.get_arg(family);
             }
-
-            for(unsigned int midx=0;midx<cat_001_002_total_messages;++midx){
-              // std::cerr << "message I001/I002:" << midx << std::endl;
-              op_asterix("eurocontrol",midx,cat_001_002_message[midx],cat_001_002_message_size[midx]);
-            }
+        if(key=="id")
+          {
+          std::string id;
+          p.get_arg(id);
+          check=options.check_exist(id);
+          }
+        if(key=="message_count")
+          {
+          p.get_arg(midx);
+          }
+        if(key=="message" && check==true && (idx==-1||(idx==midx)))
+          {
+          intifada::Configuration_Internal_Parser::int_array_type array;
+          p.get_arg(array);
+          uint8_t *m=new uint8_t[array.size()];
+          for(
+              intifada::Configuration_Internal_Parser::int_array_type::size_type i=0;
+              i<array.size();
+              ++i
+          ){
+            m[i]=array[i];
           }
 
-          if(options.check_exist("034-048")){
-            int idx=options.get_idx();
-            if(idx >=0){
-              const uint8_t*m=mode_s_message[idx];
-              uint16_t msg_size=mode_s_message_size[idx];
-              op_asterix("eurocontrol",idx,m,msg_size);
-              exit(0);
-            }
-            for(unsigned int midx=0;midx<mode_s_total_messages;++midx){
-              op_asterix("eurocontrol",midx,mode_s_message[midx],mode_s_message_size[midx]);
-            }
+          op_asterix(family,midx,m,array.size());
+          delete[]m;
+          //std::cout << family <<":"<<midx <<std::endl;
           }
-          if(options.check_exist("ARTAS")){
-            int idx=options.get_idx();
-            if(idx >=0){
-              const uint8_t*m=eurocontrol_30_message[idx];
-              uint16_t msg_size=eurocontrol_30_message_size[idx];
-              op_asterix("eurocontrol",idx,m,msg_size);
-              exit(0);
-            }
-            for(unsigned int midx=0;midx<eurocontrol_30_total_messages;++midx){
-              op_asterix("eurocontrol",midx,eurocontrol_30_message[midx],eurocontrol_30_message_size[midx]);
-            }
-          }
-          if(options.check_exist("STRODS")){
-            int idx=options.get_idx();
-            if(idx >=0){
-              const uint8_t*m=eurocontrol_30_message[idx];
-              uint16_t msg_size=eurocontrol_30_message_size[idx];
-              op_asterix("strods",idx,m,msg_size);
-              exit(0);
-            }
-            for(unsigned int midx=0;midx<eurocontrol_30_total_messages;++midx){
-              op_asterix("strods",midx,eurocontrol_30_message[midx],eurocontrol_30_message_size[midx]);
-            }
-          }
-          if(options.check_exist("MAESTRO")){
-            int idx=options.get_idx();
-            if(idx >=0){
-              const uint8_t*m=cat_030_252_approach_message[idx];
-              uint16_t msg_size=cat_030_252_approach_message_size[idx];
-              op_asterix("strods",idx,m,msg_size);
-              exit(0);
-            }
-            for(unsigned int midx=0;midx<cat_030_252_approach_total_messages;++midx){
-              op_asterix("strods",midx,cat_030_252_approach_message[midx],cat_030_252_approach_message_size[midx]);
-            }
-          }
-          if(options.check_exist("062-065")){
-            int idx=options.get_idx();
-            if(idx >=0){
-              const uint8_t*m=cat_062_065[idx];
-              uint16_t msg_size=cat_062_065_size[idx];
-              op_asterix("eurocontrol",idx,m,msg_size);
-              exit(0);
-            }
-            for(unsigned int midx=0;midx<cat_062_065_total_messages;++midx){
-              op_asterix("eurocontrol",midx,cat_062_065[midx],cat_062_065_size[midx]);
-            }
-          }
-
         }
+      }
+                  }
 
 int
 main(int argc, char**argv)
@@ -491,12 +468,12 @@ main(int argc, char**argv)
       std::string asterix_validation=INTIFADA_TOP_SRCDIR;
       if(options.get_internal_description()==true)
         {
-          asterix_description+="/test.kv";
+        asterix_description+="/test.kv";
         }
       else
         {
-          asterix_description +="/asterix.xml";
-          asterix_validation +="/asterix.dtd";
+        asterix_description +="/asterix.xml";
+        asterix_validation +="/asterix.dtd";
         }
       std::string alternate_asterix_description=options.get_asterix_description();
       std::string alternate_asterix_validation=options.get_asterix_validation();
@@ -512,11 +489,11 @@ main(int argc, char**argv)
       // Reading asterix description
       if(options.get_internal_description()==true)
         {
-          p= new intifada::Configuration_Internal_Reader(asterix_description);
+        p= new intifada::Configuration_Internal_Reader(asterix_description);
         }
       else
         {
-          p= new intifada::Configuration_XML_Reader(asterix_description,asterix_validation);
+        p= new intifada::Configuration_XML_Reader(asterix_description,asterix_validation);
         }
 
 
@@ -535,7 +512,9 @@ main(int argc, char**argv)
         op_asterix = new Dump_Operation(rep,options.get_dump_type());
       }
       if(options.get_type()=="INTERNAL"){
-        check_internal_database(*op_asterix);
+        // check_internal_database(*op_asterix);
+        check_text_database(*op_asterix);
+        // dump_internal_database();
       }else if(options.get_type()=="PURE"){
         std::ifstream ifile(options.get_source().c_str());
         idx=0;

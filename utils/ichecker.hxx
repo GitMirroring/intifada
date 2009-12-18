@@ -192,7 +192,7 @@ class Dump_Operation : public Operation
     std::string dump_type_;
   };
 
-void check_internal_database(Operation& op_asterix)
+void check_text_database(Operation& op_asterix)
 throw(intifada::Parsing_Input_Length_Exception);
 
 
