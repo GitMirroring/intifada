@@ -21,6 +21,8 @@
 
 /**
  * C interface to intifada
+ *
+ * It is actually just oriented for wireshark plugin
  */
 # include<intifada/os_wrappers/inttypes.h>
 
@@ -34,13 +36,18 @@ typedef void* intifada_ptr_Message;
 typedef void* intifada_ptr_Record_Iterator_List;
 typedef void* intifada_ptr_Record;
 typedef void* intifada_ptr_Record_Iterator;
-typedef uint16_t stream_size_type;
+typedef uint16_t stream_size_type; /* mapping of intifada::Stream::size_type */
 typedef uint16_t block_size_type;
 typedef uint16_t record_size_type;
+typedef char* intifada_path_name_type;
+typedef const char* intifada_path_name_const_type;
+typedef void* intifada_type;
 typedef void* user_data_type;
+typedef void* intifada_family_list_type;
 
 typedef int (*record_iterator_category)(uint8_t,user_data_type);
 typedef int (*record_iterator)(intifada_ptr_Record,block_size_type,record_size_type,user_data_type);
+typedef int (*data_field_iterator)(stream_size_type,stream_size_type,const intifada_path_name_const_type,intifada_type,user_data_type);
 
 /**
  * Return a pointer to a instance of xml reader file
@@ -53,6 +60,16 @@ typedef int (*record_iterator)(intifada_ptr_Record,block_size_type,record_size_t
   int intifada_open_XML_Configuration(intifada_ptr_Configuration_XML_Reader c);
 
   intifada_ptr_Record_Repository intifada_get_Record_Repository_instance();
+
+  intifada_family_list_type intifada_create_family_list_type();
+
+  void intifada_release_family_list_type(intifada_family_list_type);
+
+  void intifada_get_record_families(intifada_ptr_Record_Repository r,intifada_family_list_type f);
+
+  int intifada_get_families_size(intifada_family_list_type f);
+
+  const char* intifada_get_family(intifada_family_list_type f,int idx);
 
   int intifada_xml_parse(intifada_ptr_Configuration_XML_Reader l,intifada_ptr_Record_Repository r);
 
@@ -71,8 +88,9 @@ typedef int (*record_iterator)(intifada_ptr_Record,block_size_type,record_size_t
 
   void intifada_release_record_iterator(intifada_ptr_Record_Iterator ri);
 
-  void intifada_message_foreach(intifada_ptr_Message msg,intifada_ptr_Record_Iterator_List rl);
+  void intifada_message_foreach_record(intifada_ptr_Message msg,intifada_ptr_Record_Iterator_List rl);
 
+  void intifada_record_foreach_data_field(intifada_ptr_Record,data_field_iterator,user_data_type);
 #ifdef __cplusplus
 }
 #endif

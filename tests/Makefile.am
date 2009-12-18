@@ -35,7 +35,8 @@ PROGRAM_LIST= \
 	check_Record_Iterator \
 	check_Path_Name \
 	check_Logger \
-	check_Data_Field_Characteristics_List
+	check_Data_Field_Characteristics_List \
+	check_Internal_Parser
 
 #	
 #	check_Explicit_Length_Data
@@ -96,6 +97,9 @@ check_Record_Iterator_LDADD=$(LIBS_LDADD)
 
 check_Path_Name_SOURCES= check_Path_Name.cxx
 check_Path_Name_LDADD=$(LIBS_LDADD)
+
+check_Internal_Parser_SOURCES= check_Internal_Parser.cxx
+check_Internal_Parser_LDADD=$(LIBS_LDADD)
 
 check_Logger_SOURCES= check_Logger.cxx
 check_Logger_LDADD=$(LIBS_XMLLDADD)

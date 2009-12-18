@@ -21,7 +21,9 @@
 #include <intifada/Configuration_XML_Reader.hxx>
 #include <intifada/Record_Repository.hxx>
 #include <intifada/Message.hxx>
+#include <intifada/Record.hxx>
 #include <intifada/Record_Iterator_List.hxx>
+#include <intifada/Data_Field.hxx>
 
 class _C_Record_Iterator : public intifada::Record_Iterator
   {
@@ -49,6 +51,21 @@ class _C_Record_Iterator : public intifada::Record_Iterator
     user_data_type user_data_;
   };
 
+class _C_Data_Item_Iterator : public intifada::Data_Field::Functor
+  {
+  public:
+  _C_Data_Item_Iterator(data_field_iterator cb,user_data_type ud):data_item_function_(cb),user_data_(ud){}
+
+    virtual int operator()(const intifada::Stream::size_type&bs,const intifada::Stream::size_type&rs,const intifada::Path_Name& full_name,intifada::Type& t)
+      {
+        return (*data_item_function_)(bs,rs,full_name.get_full_name().c_str(),static_cast<void*>(&t),user_data_);
+      }
+
+  private:
+    data_field_iterator data_item_function_;
+    user_data_type user_data_;
+  };
+
 intifada_ptr_Configuration_XML_Reader intifada_create_XML_Configuration_Reader(const char*dtd,const char*xml)
   {
     return reinterpret_cast<intifada_ptr_Configuration_XML_Reader>(new intifada::Configuration_XML_Reader(dtd,xml));
@@ -68,6 +85,37 @@ intifada_ptr_Record_Repository intifada_get_Record_Repository_instance()
   {
     return reinterpret_cast<intifada_ptr_Configuration_XML_Reader>(intifada::Record_Repository::instance());
   }
+
+intifada_family_list_type intifada_create_family_list_type()
+  {
+    return reinterpret_cast<intifada_family_list_type>(new intifada::Record_Repository::family_list_t);
+  }
+
+  void intifada_release_family_list_type(intifada_family_list_type ft)
+    {
+      delete reinterpret_cast<intifada::Record_Repository::family_list_t *>(ft);
+    }
+
+
+void intifada_get_record_families(intifada_ptr_Record_Repository r,intifada_family_list_type f)
+  {
+    const intifada::Record_Repository *rep=reinterpret_cast<const intifada::Record_Repository *>(r);
+
+    intifada::Record_Repository::family_list_t *pt_f=reinterpret_cast<intifada::Record_Repository::family_list_t *>(f);
+    rep->get_families(*pt_f);
+  }
+
+int intifada_get_families_size(intifada_family_list_type f)
+  {
+    intifada::Record_Repository::family_list_t *pt_f=reinterpret_cast<intifada::Record_Repository::family_list_t *>(f);
+    return pt_f->size();
+  }
+
+const char* intifada_get_family(intifada_family_list_type f,int idx)
+      {
+    intifada::Record_Repository::family_list_t *pt_f=reinterpret_cast<intifada::Record_Repository::family_list_t *>(f);
+
+      }
 
 int intifada_xml_parse(intifada_ptr_Configuration_XML_Reader l,intifada_ptr_Record_Repository r)
   {
@@ -141,10 +189,17 @@ void intifada_release_record_iterator(intifada_ptr_Record_Iterator ri)
     delete ptr;
   }
 
-void intifada_message_foreach(intifada_ptr_Message msg,intifada_ptr_Record_Iterator_List rl)
+void intifada_message_foreach_record(intifada_ptr_Message msg,intifada_ptr_Record_Iterator_List rl)
   {
     intifada::Message *ast_msg=reinterpret_cast<intifada::Message *>(msg);
     intifada::Record_Iterator_List*ast_it_list=reinterpret_cast<intifada::Record_Iterator_List*>(rl);
     ast_msg->foreach(*ast_it_list);
+  }
+
+void intifada_record_foreach_data_field(intifada_ptr_Record rec,data_field_iterator cb,user_data_type ud)
+  {
+    intifada::Record *ast_record=reinterpret_cast<intifada::Record *>(rec);
+    _C_Data_Item_Iterator fct(cb,ud);
+    ast_record->foreach(fct,intifada::Path_Name());
   }
 
