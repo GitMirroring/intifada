@@ -66,22 +66,22 @@ class _C_Data_Item_Iterator : public intifada::Data_Field::Functor
     user_data_type user_data_;
   };
 
-intifada_ptr_Configuration_XML_Reader intifada_create_XML_Configuration_Reader(const char*dtd,const char*xml)
+intifada_ptr_Configuration_XML_Reader intifada_create_xml_configuration_reader(const char*dtd,const char*xml)
   {
     return reinterpret_cast<intifada_ptr_Configuration_XML_Reader>(new intifada::Configuration_XML_Reader(dtd,xml));
   }
 
-void intifada_release_XML_Configuration_Reader(intifada_ptr_Configuration_XML_Reader c)
+void intifada_release_xml_configuration_reader(intifada_ptr_Configuration_XML_Reader c)
   {
     delete reinterpret_cast<intifada::Configuration_XML_Reader*>(c);
   }
 
-int intifada_open_XML_Configuration(intifada_ptr_Configuration_XML_Reader c)
+int intifada_open_xml_configuration(intifada_ptr_Configuration_XML_Reader c)
   {
     return reinterpret_cast<intifada::Configuration_XML_Reader*>(c)->open();
   }
 
-intifada_ptr_Record_Repository intifada_get_Record_Repository_instance()
+intifada_ptr_Record_Repository intifada_get_record_repository_instance()
   {
     return reinterpret_cast<intifada_ptr_Configuration_XML_Reader>(intifada::Record_Repository::instance());
   }
@@ -203,3 +203,17 @@ void intifada_record_foreach_data_field(intifada_ptr_Record rec,data_field_itera
     ast_record->foreach(fct,intifada::Path_Name());
   }
 
+intifada_const_string_type intifada_get_string_value(intifada_type t)
+    {
+    const intifada::Type* type=reinterpret_cast<const intifada::Type*>(t);
+    std::string svalue = type->get_to_string();
+    intifada_string_type ret=new intifada_char_type[svalue.size()+1];
+    ret[svalue.size()]='\0';
+    svalue.copy(ret,svalue.size());
+    return ret;
+    }
+
+void intifada_release_string_value(intifada_const_string_type t)
+{
+  delete[]t;
+}

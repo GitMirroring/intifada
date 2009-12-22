@@ -71,6 +71,8 @@ namespace intifada
         void get_arg(int_array_type& array)const;
 
 private:
+        void remove_begin_spaces(std::string& num)const;
+        void remove_end_spaces(std::string& num)const;
         base_func_type get_base(const std::string& num)const;
 public:
 

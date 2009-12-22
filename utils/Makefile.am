@@ -34,8 +34,8 @@ icchecker_SOURCES= \
 	icchecker.c
 icchecker_CPPFLAGS= \
 	@INTIFADA_XML_CFLAGS@ \
-	-DINTIFADA_DTD_FILE="\"@abs_top_srcdir@/asterix.dtd\"" \
-	-DINTIFADA_XML_FILE="\"@abs_top_srcdir@/asterix.xml\"" \
+	-DINTIFADA_DTD_FILE="\"${abs_top_srcdir}/asterix.dtd\"" \
+	-DINTIFADA_XML_FILE="\"${abs_top_srcdir}/asterix.xml\"" \
 	-I$(top_srcdir) -I$(top_builddir)/intifada
 icchecker_LDFLAGS= \
 	../intifada/libcintifada.la
@@ -46,7 +46,7 @@ dist_noinst_HEADERS=\
 
 AM_CPPFLAGS= \
 	@INTIFADA_XML_CFLAGS@ \
-	-DINTIFADA_TOP_SRCDIR="\"@abs_top_srcdir@\"" \
+	-DINTIFADA_TOP_SRCDIR="\"${abs_top_srcdir}\"" \
 	-I$(top_srcdir) -I$(top_builddir)/intifada
 
 AM_LDFLAGS=../intifada/libintifada.la ../intifada/libxmlintifada.la

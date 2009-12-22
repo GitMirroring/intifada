@@ -37,14 +37,14 @@ int main(int argc, char **argv)
     const char asterix_validation[]=INTIFADA_DTD_FILE;
 
     intifada_ptr_Configuration_XML_Reader dloader=
-        intifada_create_XML_Configuration_Reader(asterix_validation,asterix_description);
+        intifada_create_xml_configuration_reader(asterix_validation,asterix_description);
 
-    int opened=intifada_open_XML_Configuration(dloader);
+    int opened=intifada_open_xml_configuration(dloader);
     if(opened!=0){
       printf("Error opening asterix description (%s)\n",asterix_description);
       exit(EXIT_FAILURE);
     }
-    intifada_ptr_Record_Repository rep=intifada_get_Record_Repository_instance();
+    intifada_ptr_Record_Repository rep=intifada_get_record_repository_instance();
 
     intifada_xml_parse(dloader,rep);
 

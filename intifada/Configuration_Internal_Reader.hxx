@@ -20,6 +20,8 @@
 # define INTIFADA_CONFIGURATION_INTERNAL_READER_HXX
 
 # include <intifada/Configuration_Reader.hxx>
+# include <intifada/Configuration_Internal_Parser.hxx>
+
 # include <stack>
 # include <vector>
 # include <intifada/Map.hxx>
@@ -75,6 +77,8 @@ private:
     cmds_list_type cmds_;
     arg_list_type args_;
     bool last_call_status_;
+
+    intifada::Configuration_Internal_Parser parser_;
 
 };
 }

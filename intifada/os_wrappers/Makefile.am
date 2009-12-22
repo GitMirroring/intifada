@@ -38,6 +38,7 @@ stamp-map: $(top_builddir)/config.status
 intifada_platform_os_wrappers_includedir=@INTIFADA_PLATFORM_INCLUDEDIR@/os_wrappers
 
 intifada_platform_os_wrappers_include_HEADERS = \
+	intifada-config.h \
 	inttypes.h \
 	map.hxx
 

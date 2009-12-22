@@ -20,12 +20,15 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
-AC_INIT(intifada, 1.0.3, stephane.pion@free.fr)
+AC_INIT(intifada, 1.0.4, stephane.pion@free.fr)
 
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([asterix.dtd])
 AC_CONFIG_AUX_DIR([config])
 AC_CONFIG_HEADER([config.h])
+AC_CONFIG_HEADER([intifada/os_wrappers/intifada-config.h])
+
+AC_DEFINE_UNQUOTED([INTIFADA_VERSION],["$PACKAGE_VERSION"],[intifada version])
 
 INTIFADA_COMPILER_OPTIONS
 
@@ -37,14 +40,6 @@ AC_ARG_ENABLE(
 	[intifada_check_build=yes]
 )
 
-# enable multi install
-AC_ARG_ENABLE(
-    [minstall],
-    AS_HELP_STRING([--enable-minstall],[enable multi installation(install librairy in versioned path) [[default=yes]]]),
-    [intifada_minstall=$enableval],
-    [intifada_minstall=no]
-)
-AM_CONDITIONAL([MULTI_PATH_INSTALLATION],[test "x$intifada_minstall" = xyes])
 
 AC_CANONICAL_BUILD
 AC_CANONICAL_HOST
@@ -62,16 +57,7 @@ INTIFADA_PLATFORM_INCLUDEPREDIR=${libdir}/include
 INTIFADA_SYSCONFDIR=${sysconfdir}/intifada
 INTIFADA_DATADIR=${datadir}/intifada
 INTIFADA_DTDDIR=${datadir}/intifada/dtd
-if test "x$intifada_minstall" = xyes; then
-INTIFADA_INCLUDEDIR=${includedir}/intifada-${VERSION}/intifada
-INTIFADA_INCLUDEPREDIR=${includedir}/intifada-${VERSION}
-INTIFADA_LIBDIR=${libdir}/intifada-${VERSION}
-INTIFADA_PLATFORM_INCLUDEDIR=${libdir}/intifada-${VERSION}/include/intifada
-INTIFADA_PLATFORM_INCLUDEPREDIR=${libdir}/intifada-${VERSION}/include
-INTIFADA_SYSCONFDIR=${sysconfdir}/intifada/${VERSION}
-INTIFADA_DATADIR=${datadir}/intifada/${VERSION}
-INTIFADA_DTDDIR=${datadir}/intifada/${VERSION}/dtd
-fi
+
 AC_SUBST([INTIFADA_INCLUDEDIR])
 AC_SUBST([INTIFADA_INCLUDEPREDIR])
 AC_SUBST([INTIFADA_LIBDIR])
@@ -90,7 +76,7 @@ AC_PROG_INSTALL
 AM_PROG_CC_C_O
 
 dnl Check for dlopen support
-AC_LIBTOOL_DLOPEN
+dnl AC_LIBTOOL_DLOPEN
 
 AC_PROG_LIBTOOL
 AC_SUBST(LIBTOOL_DEPS)
@@ -111,14 +97,6 @@ INTIFADA_MAP
 AC_PATH_PROG([XML2_CONFIG], [xml2-config], [no])
 
 PKG_CHECK_MODULES([INTIFADA_XML],[libxml-2.0])
-dnl PKG_CHECK_MODULES([INTIFADA_GLIB],[glib-2.0])
-
-dnl SAVE_LIBS=$LIBS
-dnl AC_CHECK_LIB([ltdl],[main],,[exit])
-dnl LIBLTDL=$LIBS
-LIBLTDL=
-AC_SUBST([LIBLTDL])
-dnl LIBS=$SAVE_LIBS
 
 # Checks for header files.
 
@@ -188,12 +166,7 @@ dnl AC_CHECK_TYPES([uint8_t,uint16_t,uint32_t,uint64_t,int8_t,int16_t,int32_t,in
 
 
 # Check byte order host
-AC_C_BIGENDIAN
-
-# Check where is *int*_t 
-
-
-# Checks for library functions.
+dnl AC_C_BIGENDIAN
 
 # Generate os dependants headers files
 INTIFADA_INTTYPES_H
@@ -206,21 +179,12 @@ AC_CONFIG_FILES([
 	intifada/os_wrappers/Makefile
 	tests/Makefile
 	utils/Makefile
+	intifada.spec
+    intifada.pc
+    intifada-uninstalled.pc
+    xmlintifada.pc
+    xmlintifada-uninstalled.pc
 ])
-if test "x$intifada_minstall" = xyes; then
-    AC_CONFIG_FILES([
-        intifada-$VERSION.pc:intifada.pc.in
-        xmlintifada-$VERSION.pc:xmlintifada.pc.in
-    ])
-else
-    AC_CONFIG_FILES([
-    	intifada.spec
-        intifada.pc
-        intifada-uninstalled.pc
-        xmlintifada.pc
-        xmlintifada-uninstalled.pc
-    ])
-fi
-
 
 AC_OUTPUT
+

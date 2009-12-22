@@ -30,15 +30,9 @@ EXTRA_DIST = \
 	intifada.pc.in \
 	xmlintifada.pc.in
 
-if MULTI_PATH_INSTALLATION
-intifada_pkgconfig_DATA = \
-    intifada-@VERSION@.pc \
-    xmlintifada-@VERSION@.pc
-else
 intifada_pkgconfig_DATA = \
     intifada.pc \
     xmlintifada.pc
-endif
 
 intifada_dtd_datadir= @INTIFADA_DTDDIR@
 intifada_asterix_sysconfdir= @INTIFADA_SYSCONFDIR@
@@ -50,15 +44,6 @@ intifada_asterix_sysconf_DATA= \
 	asterix.xml
 
 DISTCLEANFILES=$(intifada_pkgconfig_DATA)
-
-##Create new rule to create .pc files without version extension in multi version installation mode
-if MULTI_PATH_INSTALLATION
-install-data-hook:
-	cd $(DESTDIR)$(intifada_pkgconfigdir) && \
-	$(LN_S) intifada-@VERSION@.pc intifada.pc && \
-	$(LN_S) xmlintifada-@VERSION@.pc xmlintifada.pc
-endif
-
 
 sign: dist-gzip
 	gpg -sb $(distdir).tar.gz
