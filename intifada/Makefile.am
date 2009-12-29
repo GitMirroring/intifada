@@ -93,6 +93,7 @@ data_fields_TEMPLATES= \
 
 message_SOURCES= \
 	Record.cxx \
+	Record_Cast.cxx \
 	Block.cxx \
 	Message.cxx \
 	Record_Repository.cxx \
@@ -105,6 +106,7 @@ message_TEMPLATES= \
 
 message_INCLUDES= \
 	Record.hxx \
+	Record_Cast.hxx \
 	Block.hxx \
 	Message.hxx \
 	Record_Repository.hxx \

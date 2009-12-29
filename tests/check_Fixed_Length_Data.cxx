@@ -34,13 +34,13 @@ void check_basic()
     check_parsing_data(stream,4,fixed_data_good);
   }catch(intifada::Parsing_Input_Length_Exception&ex){
     std::cerr << "throw Erreur, invalid read size ("
-	      << uint16_t(ex.get_waited()) << " expected, "
+	      << uint16_t(ex.get_expected()) << " expected, "
 	      << uint16_t(ex.get_received()) << " got)"
 	      << std::endl;
     exit(1);
   }catch(intifada::Parsing_Output_Length_Exception&ex){
     std::cerr << "throw Erreur, invalid writed size ("
-	      << uint16_t(ex.get_waited()) << " expected, "
+	      << uint16_t(ex.get_expected()) << " expected, "
 	      << uint16_t(ex.get_received()) << " got)"
 	      << std::endl;
     exit(1);
@@ -55,7 +55,7 @@ void check_basic()
   }catch(intifada::Parsing_Input_Length_Exception&ex){
   }catch(intifada::Parsing_Output_Length_Exception&ex){
     std::cerr << "throw Erreur, invalid writed size ("
-	      << uint16_t(ex.get_waited()) << " expected, "
+	      << uint16_t(ex.get_expected()) << " expected, "
 	      << uint16_t(ex.get_received()) << " got)"
 	      << std::endl;
     exit(1);

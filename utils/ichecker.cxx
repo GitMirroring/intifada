@@ -33,7 +33,7 @@ Options::Options():
 asterixDescription_()
 ,asterixValidation_()
 ,checks_()
-,idx_(-1)
+,idx_()
 ,source_()
 ,source_type_("INTERNAL")
 ,dump_(false)
@@ -63,12 +63,11 @@ bool Options::check_exist(const std::string& c)const
     }
 void Options::set_idx(const char* i)
   {
-    std::istringstream is(i);
-    is >> idx_;
+    idx_=i;
   }
-int Options::get_idx()const
+const std::string& Options::get_idx()const
     {
-    if(checks_.size()>1){idx_=-1;}
+    if(checks_.size()>1){idx_.clear();}
     return idx_;
     }
 void Options::set_source(const char* s)
@@ -319,7 +318,7 @@ Operation::~Operation(){}
 
 Check_Operation::Check_Operation(intifada::Record_Repository* rep):inherited(rep){}
 
-int Check_Operation::operator()(const std::string& family,int midx,const uint8_t*m, uint16_t msg_size)
+int Check_Operation::operator()(const std::string& family,const std::string& midx,const uint8_t*m, uint16_t msg_size)
                     throw(intifada::Parsing_Input_Length_Exception)
                 {
 
@@ -349,7 +348,7 @@ int Check_Operation::operator()(const std::string& family,int midx,const uint8_t
 
     for(unsigned int i=0;i<minsize;++i){
       if(m[i]!=t[i]){
-        std::cerr << std::dec << midx << ":Error ["<< i <<"], 0x" << std::hex
+        std::cerr << midx << ":Error ["<< i <<"], 0x" << std::hex
             << static_cast<uint16_t>(m[i]) << "->0x" << static_cast<uint16_t>(t[i])
             << std::endl;
       }
@@ -362,7 +361,7 @@ int Check_Operation::operator()(const std::string& family,int midx,const uint8_t
 
 Dump_Operation::Dump_Operation(intifada::Record_Repository* rep,const std::string& dump_type):inherited(rep),dump_type_(dump_type){}
 
-int Dump_Operation::operator()(const std::string& family,int,const uint8_t*m, uint16_t msg_size)
+int Dump_Operation::operator()(const std::string& family,const std::string&,const uint8_t*m, uint16_t msg_size)
                     throw(intifada::Parsing_Input_Length_Exception)
                         {
 
@@ -387,7 +386,7 @@ throw(intifada::Parsing_Input_Length_Exception)
     intifada::Configuration_Internal_Parser p;
     p.add_key("id",intifada::Configuration_Internal_Parser::STRING);
     p.add_key("family",intifada::Configuration_Internal_Parser::STRING);
-    p.add_key("message_count",intifada::Configuration_Internal_Parser::INTEGER);
+    p.add_key("message_count",intifada::Configuration_Internal_Parser::STRING);
     p.add_key("message",intifada::Configuration_Internal_Parser::INTEGER_ARRAY);
 
     std::string dbt=INTIFADA_TOP_SRCDIR;
@@ -396,8 +395,8 @@ throw(intifada::Parsing_Input_Length_Exception)
     std::ifstream file(dbt.c_str());
 
     bool check=false;
-    int idx=options.get_idx();
-    int midx;
+    std::string idx=options.get_idx();
+    std::string midx;
     std::string family;
     while(file)
       {
@@ -419,7 +418,7 @@ throw(intifada::Parsing_Input_Length_Exception)
           {
           p.get_arg(midx);
           }
-        if(key=="message" && check==true && (idx==-1||(idx==midx)))
+        if(key=="message" && check==true && (idx.empty()!=false||(idx==midx)))
           {
           intifada::Configuration_Internal_Parser::int_array_type array;
           p.get_arg(array);
@@ -536,7 +535,9 @@ main(int argc, char**argv)
             //std::cout <<"/ handle asterix msg here\n";
             const uint8_t*m=reinterpret_cast<const uint8_t*>(astmsg);
             uint16_t msg_size=size;
-            (*op_asterix)(options.get_family(),idx,m,msg_size);
+            std::ostringstream os;
+            os << idx;
+            (*op_asterix)(options.get_family(),os.str(),m,msg_size);
           }
           if(astmsg!=NULL){
             delete[]astmsg;
@@ -552,7 +553,9 @@ main(int argc, char**argv)
       std::cerr << "Unknow field:"<<ex.get_name()<<std::endl;
       exit(EXIT_FAILURE);
     }catch(intifada::Parsing_Input_Length_Exception & ex){
-      std::cerr << "Invalid size:expected:"<<ex.get_waited() << " bytes, got:"<< ex.get_received() << " bytes for message:" << idx <<std::endl;
+      std::cerr << "Invalid size:expected:"<<ex.get_expected() << " bytes, got:"
+          << ex.get_received() << " bytes error pos:"<< ex.get_error_position()
+          << " for message:" << idx <<std::endl;
       exit(EXIT_FAILURE);
     }
   }

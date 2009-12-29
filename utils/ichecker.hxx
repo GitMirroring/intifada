@@ -44,7 +44,7 @@ public:
   void add_check(const char* c);
   bool check_exist(const std::string& c)const;
   void set_idx(const char* i);
-  int get_idx()const;
+  const std::string& get_idx()const;
   void set_source(const char* s);
   const std::string& get_source()const;
 
@@ -67,7 +67,7 @@ private:
   std::string asterixDescription_;
   std::string asterixValidation_;
   desc_type checks_;
-  mutable int idx_;
+  mutable std::string idx_;
   std::string source_;
   std::string source_type_;
   bool dump_;
@@ -164,7 +164,7 @@ public:
   Operation(intifada::Record_Repository* rep);
   virtual ~Operation();
 
-  virtual int operator()(const std::string& family,int midx,const uint8_t*m, uint16_t msg_size)
+  virtual int operator()(const std::string& family,const std::string& midx,const uint8_t*m, uint16_t msg_size)
   throw(intifada::Parsing_Input_Length_Exception)=0;
 protected:
   intifada::Record_Repository* rep_;
@@ -176,7 +176,7 @@ public:
   typedef Operation inherited;
 public:
   Check_Operation(intifada::Record_Repository* rep);
-  virtual int operator()(const std::string& family,int midx,const uint8_t*m, uint16_t msg_size)
+  virtual int operator()(const std::string& family,const std::string& midx,const uint8_t*m, uint16_t msg_size)
   throw(intifada::Parsing_Input_Length_Exception);
   };
 
@@ -186,7 +186,7 @@ class Dump_Operation : public Operation
     typedef Operation inherited;
   public:
     Dump_Operation(intifada::Record_Repository* rep,const std::string& dump_type);
-    virtual int operator()(const std::string& family,int midx,const uint8_t*m, uint16_t msg_size)
+    virtual int operator()(const std::string& family,const std::string& midx,const uint8_t*m, uint16_t msg_size)
     throw(intifada::Parsing_Input_Length_Exception);
   private:
     std::string dump_type_;

@@ -42,12 +42,12 @@ check_basic()
   try{
     check_parsing_data(stream,21,data_good);
   }catch(intifada::Parsing_Input_Length_Exception&ex){
-    std::cerr << "Error, Invalid reading size (" << ex.get_waited()
+    std::cerr << "Error, Invalid reading size (" << ex.get_expected()
 	      << " waited, " << ex.get_received() << " got)"
 	      << std::endl;
       exit(1);
   }catch(intifada::Parsing_Output_Length_Exception&ex){
-    std::cerr << "Error, Invalid writing size (" << ex.get_waited()
+    std::cerr << "Error, Invalid writing size (" << ex.get_expected()
 	      << " waited, " << ex.get_received() << " got)"
 	      << std::endl;
 
