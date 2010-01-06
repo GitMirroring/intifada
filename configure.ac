@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009  Stephane Pion
+#  Copyright (C) 2009, 2010  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -179,6 +179,7 @@ AC_CONFIG_FILES([
 	intifada/os_wrappers/Makefile
 	tests/Makefile
 	utils/Makefile
+	utils/imc/Makefile
 	intifada.spec
     intifada.pc
     intifada-uninstalled.pc

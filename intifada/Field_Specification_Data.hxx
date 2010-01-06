@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009, 2010  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -209,12 +209,6 @@ namespace intifada
        * \return this as a clone
        */
       Field_Specification_Data& clone(const Field_Specification_Data& rhs);
-
-      /// Dump internal composition
-      /**
-       * dump internal state
-       */
-      void get_structure()const;
 
       /// Register condition
       /**

@@ -209,33 +209,6 @@ intifada::Path_Name intifada::User_Application_Profile::get(int frn,const intifa
   return ret;
 }
 
-void
-intifada::User_Application_Profile::get_structure()const
-{
-
-#if 0
-  for(int_uap_const_iterator_t iit=iu_.begin();iit != iu_.end();++iit){
-    const int &frn=(*iit).first;
-    string_conditionals_t *sv=(*iit).second;
-
-    std::cerr << "frn=" << frn;
-    for(
-        string_conditionals_const_iterator_t it = sv->begin();
-        it != sv->end();
-        ++it){
-          const string_conditional_t &pc=(*it);
-          std::cerr << " " << pc.get_id();
-          if(pc.is_conditional()==true){
-            const Condition* scond=conds_[pc.get_condition()];
-
-            std::cerr << "(" << scond->get() << ")";
-          }
-    }
-    std::cerr << std::endl;
-  }
-#endif
-}
-
 int intifada::User_Application_Profile::foreach(Structure_Functor *f)const
 {
   // Knowing condition numbers, tracking all case, begining by the no condition case

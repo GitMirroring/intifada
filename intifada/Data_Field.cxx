@@ -29,8 +29,31 @@ int intifada::Structure_Functor_Updator::operator()(const Path_Name &n,const Dat
     return 0;
   }
 
+intifada::Data_Field::Functor_Selector::Functor_Selector():items_(){}
+intifada::Data_Field::Functor_Selector::~Functor_Selector(){}
+void intifada::Data_Field::Functor_Selector::apply_on(const Path_Name& item)
+{
+  items_.insert(item);
+}
+
+bool intifada::Data_Field::Functor_Selector::is_selected(const Path_Name& item)const
+    {
+  bool found=true;
+  if(items_.empty()!=true)
+    {
+    path_name_set_const_iterator_type it=items_.find(item);
+    if(it==items_.end())
+      {
+        found=false;
+      }
+    }
+    return found;
+    }
+
+intifada::Data_Field::Functor::Functor():inherited(){}
 intifada::Data_Field::Functor::~Functor(){}
 
+intifada::Data_Field::Const_Functor::Const_Functor():inherited(){}
 intifada::Data_Field::Const_Functor::~Const_Functor(){}
 
 int intifada::Data_Field::Dump::operator()(const Stream::size_type&,const Stream::size_type&,const Path_Name&,const Type&)

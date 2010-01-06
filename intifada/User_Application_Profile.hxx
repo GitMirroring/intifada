@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009, 2010  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -116,8 +116,6 @@ namespace intifada
        * \param msg concerned message
        */
       Path_Name get(int frn,const intifada::Data_Field* msg)const;
-
-      void get_structure()const;
 
       int foreach(Structure_Functor *f)const;
 

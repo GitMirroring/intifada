@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009  Stephane Pion
+#  Copyright (C) 2009, 2010  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@
 #   along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-bin_PROGRAMS= \
-	ichecker
+SUBDIRS=imc
+
 noinst_PROGRAMS= \
 	asterix \
 	configuration \
@@ -26,9 +26,6 @@ noinst_PROGRAMS= \
 asterix_SOURCES= Asterix.cxx
 
 configuration_SOURCES= Configuration.cxx
-
-ichecker_SOURCES= \
-	ichecker.cxx
 
 icchecker_SOURCES= \
 	icchecker.c
@@ -41,7 +38,6 @@ icchecker_LDFLAGS= \
 	../intifada/libcintifada.la
 
 dist_noinst_HEADERS=\
-	ichecker.hxx \
 	Configuration.hxx
 
 AM_CPPFLAGS= \

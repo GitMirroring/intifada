@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009, 2010  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -375,10 +375,13 @@ namespace intifada
          */
         virtual int foreach(Const_Functor &,const Path_Name& path)const;
 
-        /// get structure message
-        int get_structure()const;
-
         /// read entire user application profile
+        /**
+         *
+         * @param f object functor to apply on
+         * @return 0 on success
+         * @return -1 if field specification read problem
+         */
         int foreach_structure(Structure_Functor *f)const;
 
       private:

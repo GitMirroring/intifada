@@ -23,6 +23,7 @@
 
 # include <intifada/Type.hxx>
 # include <intifada/Data_Field_Characteristics_List.hxx>
+# include <set>
 
 namespace intifada
   {
@@ -53,15 +54,43 @@ namespace intifada
     class Data_Field : public Data
       {
     public:
-      class Functor
+
+      /// Base class for functor
+      /**
+       * This permit to select on which item inherited functor will be applied.
+       */
+      class Functor_Selector
+      {
+      private:
+        typedef std::set<Path_Name> path_name_set_type;
+        typedef path_name_set_type::const_iterator path_name_set_const_iterator_type;
+      public:
+        Functor_Selector();
+        virtual ~Functor_Selector();
+
+        void apply_on(const Path_Name& item);
+
+        bool is_selected(const Path_Name& item)const;
+
+      private:
+        path_name_set_type items_;
+      };
+      class Functor : public Functor_Selector
         {
+      public:
+        typedef Functor_Selector inherited;
         public:
+          Functor();
           virtual ~Functor();
           virtual int operator()(const Stream::size_type& stream_pos,const Stream::size_type& stream_size,const Path_Name& name,Type& t)=0;
         };
-      class Const_Functor
+      class Const_Functor : public Functor_Selector
         {
       public:
+              typedef Functor_Selector inherited;
+
+      public:
+              Const_Functor();
         virtual ~Const_Functor();
         virtual int operator()(const Stream::size_type& stream_pos,const Stream::size_type& stream_size,const Path_Name& name,const Type& t)=0;
         };

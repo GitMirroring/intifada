@@ -2891,6 +2891,7 @@ message={
 id=ARTAS
 family=eurocontrol
 message_count=pb_lg
+message_status=Parsing_Input_Length_Exception
 message={
 0xfc,
 0x00, 0x12,			// 18

@@ -1,0 +1,183 @@
+/*
+   Copyright (C) 2009, 2010  Stephane Pion
+   This file is part of Intifada.
+
+    Intifada is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Intifada is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include <Options.hxx>
+
+Options::Options():
+asterixDescription_()
+,asterixValidation_()
+,checks_()
+,idx_()
+,source_()
+,source_type_("INTERNAL")
+,dump_(false)
+,dump_type_()
+,family_("eurocontrol")
+,internal_description_(false)
+            {}
+
+void Options::set_asterix_description(const char* f){asterixDescription_=f;}
+const std::string& Options::get_asterix_description()const{return asterixDescription_;}
+void Options::set_asterix_validation(const char* f){asterixValidation_=f;}
+const std::string& Options::get_asterix_validation()const{return asterixValidation_;}
+
+void Options::add_check(const char* c)
+  {
+
+    checks_.insert(c);
+  }
+bool Options::check_exist(const std::string& c)const
+    {
+    bool found=false;
+    desc_const_iterator_type it=checks_.find(c);
+    if(it!=checks_.end()){
+      found=true;
+    }
+    return found;
+    }
+void Options::set_idx(const char* i)
+  {
+    idx_=i;
+  }
+const std::string& Options::get_idx()const
+    {
+    if(checks_.size()>1){idx_.clear();}
+    return idx_;
+    }
+void Options::set_source(const char* s)
+  {
+    source_=s;
+  }
+const std::string& Options::get_source()const
+    {
+    return source_;
+    }
+
+void Options::set_type(const std::string& t)
+  {
+    source_type_=t;
+  }
+
+const std::string& Options::get_type()const
+    {
+    return source_type_;
+    }
+void Options::set_dump(const bool&d)
+  {
+    dump_=d;
+  }
+bool Options::get_dump()const
+    {
+    return dump_;
+    }
+void Options::set_dump_type(const std::string& t)
+  {
+    dump_type_=t;
+  }
+
+const std::string& Options::get_dump_type()const
+    {
+    return dump_type_;
+    }
+
+void Options::set_family(const std::string& t)
+  {
+    family_=t;
+  }
+
+const std::string& Options::get_family()const
+    {
+    return family_;
+    }
+
+bool Options::get_internal_description()const
+    {
+    return internal_description_;
+    }
+void Options::set_internal_description(const bool& t)
+  {
+    internal_description_=t;
+  }
+
+static Options options;
+
+void help()
+  {
+    std::cout << "usage: -h -f <asterix description file> -c asterix type -i idx -s source -t source type\n";
+    std::cout << "\t-h  short help" << std::endl;
+    std::cout << "\t-f asterix description file" << std::endl;
+    std::cout << "\t-c asterix type" << std::endl;
+    std::cout << "\t-i index if applicable" << std::endl;
+    std::cout << "\t-I use internal description" << std::endl;
+    std::cout << "\t-s source file" << std::endl;
+    std::cout << "\t-t source type (INTERNAL)" << std::endl;
+    std::cout << "\t-F family if applicable (for PURE for example)" << std::endl;
+    std::cout << "\t-d ALL|NOTNULL dump (if NOTNULL no null values are printed)" << std::endl;
+    std::cout << "\tif -t and -s aren't specified, messages are taken from internal" << std::endl;
+    std::cout << "\tmessage database" << std::endl << std::endl;
+    std::cout << "source type:INTERNAL. index is applicable"<<std::endl;
+    std::cout << "\tPURE. index isn't applicable, but family is" << std::endl;
+    std::cout << "\tassociated asterix type:001-002|034-048|ARTAS|STRODS|MAESTRO|062-065" << std::endl;
+
+
+
+  }
+int handle_options(int argc, char**argv)
+  {
+    int opt;
+    while ((opt = getopt(argc, argv, "hf:D:c:i:Is:t:d:F:")) != -1) {
+      switch (opt) {
+      case 'h':
+        help();
+        exit(EXIT_SUCCESS);
+        break;
+      case 'f':
+        options.set_asterix_description(optarg);
+        break;
+      case 'D':
+        options.set_asterix_validation(optarg);
+        break;
+      case 'c':
+        options.add_check(optarg);
+        break;
+      case 'i':
+        options.set_idx(optarg);
+        break;
+      case 'I':
+        options.set_internal_description(true);
+        break;
+      case 's':
+        options.set_source(optarg);
+        break;
+      case 't':
+        options.set_type(optarg);
+        break;
+      case 'd':
+        options.set_dump(true);
+        options.set_dump_type(optarg);
+        break;
+      case 'F':
+        options.set_family(optarg);
+        break;
+      default:
+        help();
+        exit(EXIT_FAILURE);
+      }
+    }
+    return 0;
+  }
