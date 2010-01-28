@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009 Stephane Pion
+   Copyright (C) 2009,2010 Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -30,38 +30,38 @@
 extern "C" {
 #endif
 
-  typedef void* intifada_ptr_Configuration_XML_Reader;
-  typedef void* intifada_ptr_Record_Repository;
-  typedef void* intifada_ptr_Message;
-  typedef void* intifada_ptr_Record_Iterator_List;
-  typedef void* intifada_ptr_Record;
-  typedef void* intifada_ptr_Record_Iterator;
+  typedef void* i_ptr_Configuration_XML_Reader;
+  typedef void* i_ptr_Record_Repository;
+  typedef void* i_ptr_Message;
+  typedef void* i_ptr_Record_Iterator_List;
+  typedef void* i_ptr_Record;
+  typedef void* i_ptr_Record_Iterator;
   typedef uint16_t stream_size_type; /* mapping of intifada::Stream::size_type */
   typedef uint16_t block_size_type;
   typedef uint16_t record_size_type;
-  typedef char* intifada_path_name_type;
-  typedef const char* intifada_path_name_const_type;
-  typedef void* intifada_type;
-  typedef char intifada_char_type;
-  typedef const char intifada_const_char_type;
-  typedef intifada_const_char_type* intifada_const_string_type;
-  typedef intifada_char_type* intifada_string_type;
+  typedef char* i_path_name_type;
+  typedef const char* i_path_name_const_type;
+  typedef void* i_type;
+  typedef char i_char_type;
+  typedef const char i_const_char_type;
+  typedef i_const_char_type* i_const_string_type;
+  typedef i_char_type* i_string_type;
   typedef void* user_data_type;
-  typedef void* intifada_family_list_type;
+  typedef void* i_family_list_type;
 
   typedef int (*record_iterator_category)(uint8_t,user_data_type);
-  typedef int (*record_iterator)(intifada_ptr_Record,block_size_type,record_size_type,user_data_type);
-  typedef int (*data_field_iterator)(stream_size_type,stream_size_type,const intifada_path_name_const_type,intifada_type,user_data_type);
+  typedef int (*record_iterator)(i_ptr_Record,block_size_type,record_size_type,user_data_type);
+  typedef int (*data_field_iterator)(stream_size_type,stream_size_type,const i_path_name_const_type,i_type,user_data_type);
 
   /**
   * Return a pointer to a instance of xml reader file
   * prepare to read a XML file
   * \param dtd a XML DTD
   * \param xml XML file description
-  * \return an opaque intifada_ptr_Configuration_XML_Reader
-  * \attention intifada_ptr_Configuration_XML_Reader must be released after use
+  * \return an opaque i_ptr_Configuration_XML_Reader
+  * \attention i_ptr_Configuration_XML_Reader must be released after use
   */
-  intifada_ptr_Configuration_XML_Reader intifada_create_xml_configuration_reader(
+  i_ptr_Configuration_XML_Reader i_create_xml_configuration_reader(
       const char*dtd
       ,const char*xml);
 
@@ -69,7 +69,7 @@ extern "C" {
   *
   * @param c object to release
   */
-  void intifada_release_xml_configuration_reader(intifada_ptr_Configuration_XML_Reader c);
+  void i_release_xml_configuration_reader(i_ptr_Configuration_XML_Reader c);
 
   /**
   *
@@ -77,40 +77,40 @@ extern "C" {
   * @return -1 if a problem occurs
   * @return 0 if xml file is successfully readed
   */
-  int intifada_open_xml_configuration(intifada_ptr_Configuration_XML_Reader c);
+  int i_open_xml_configuration(i_ptr_Configuration_XML_Reader c);
 
   /**
   *
   * @return a pointer on record repository
   */
-  intifada_ptr_Record_Repository intifada_get_record_repository_instance();
+  i_ptr_Record_Repository i_get_record_repository_instance();
 
   /**
   *
   * @return a pointer on the asterix family list
   * @attention it must be released after use
   */
-  intifada_family_list_type intifada_create_family_list_type();
+  i_family_list_type i_create_family_list_type();
 
   /**
    *
    * @param f family list to release
    */
-  void intifada_release_family_list_type(intifada_family_list_type f);
+  void i_release_family_list_type(i_family_list_type f);
 
   /**
    * get families
    * @param r record repository
    * @param f family list
    */
-  void intifada_get_record_families(intifada_ptr_Record_Repository r,intifada_family_list_type f);
+  void i_get_record_families(i_ptr_Record_Repository r,i_family_list_type f);
 
   /**
    * Getting family list size
    * @param f family list to get size
    * @return family list size
    */
-  int intifada_get_families_size(intifada_family_list_type f);
+  int i_get_families_size(i_family_list_type f);
 
   /**
    * getting a family name
@@ -118,7 +118,7 @@ extern "C" {
    * @param idx family list array index
    * @return a family name
    */
-  const char* intifada_get_family(intifada_family_list_type f,int idx);
+  const char* i_get_family(i_family_list_type f,int idx);
 
   /**
    * load a record repository with asterix records described in xml reader
@@ -127,7 +127,7 @@ extern "C" {
    * @return -1 if a problem occurs
    * @return 0 if record repository is successfully loaded
    */
-  int intifada_xml_parse(intifada_ptr_Configuration_XML_Reader l,intifada_ptr_Record_Repository r);
+  int i_xml_parse(i_ptr_Configuration_XML_Reader l,i_ptr_Record_Repository r);
 
   /**
    * Creating an empty asterix message
@@ -136,13 +136,13 @@ extern "C" {
    * @return a pointer on the message
    * @attention the created message must be released after use
    */
-  intifada_ptr_Message intifada_create_message(intifada_ptr_Record_Repository r,const char*family);
+  i_ptr_Message i_create_message(i_ptr_Record_Repository r,const char*family);
 
   /**
    * release an asterix message
    * @param msg message to release
    */
-  void intifada_release_message(intifada_ptr_Message msg);
+  void i_release_message(i_ptr_Message msg);
 
   /**
    * fill an asterix message with a byte stream
@@ -153,7 +153,7 @@ extern "C" {
    * @return -1 if something goes wrong
    * @return 0 if copy is a success
    */
-  int intifada_message_set_stream(intifada_ptr_Message msg,const uint8_t *s, stream_size_type o, stream_size_type m);
+  int i_message_set_stream(i_ptr_Message msg,const uint8_t *s, stream_size_type o, stream_size_type m);
 
   /**
    * fill a byte stream with an asterix message
@@ -164,20 +164,20 @@ extern "C" {
    * @return -1 if something goes wrong
    * @return 0 if copy is a success
    */
-  int intifada_message_get_stream(intifada_ptr_Message msg,uint8_t *s, stream_size_type o, stream_size_type m);
+  int i_message_get_stream(i_ptr_Message msg,uint8_t *s, stream_size_type o, stream_size_type m);
 
   /**
    * Create an object to handle list of callbacks to access asterix message
    * @return the object
    * @attention the object must be released after use
    */
-  intifada_ptr_Record_Iterator_List intifada_create_record_iterator_list();
+  i_ptr_Record_Iterator_List i_create_record_iterator_list();
 
   /**
    * Releasing callbacks list handler
    * @param rl callbacks list handler
    */
-  void intifada_release_record_iterator_list(intifada_ptr_Record_Iterator_List rl);
+  void i_release_record_iterator_list(i_ptr_Record_Iterator_List rl);
 
   /**
    * Registering callbacks against list handler. Could be called several times
@@ -188,20 +188,20 @@ extern "C" {
    * @return a pointer on the object handling callbacks
    * @attention the object must be released after use
    */
-  intifada_ptr_Record_Iterator intifada_register_record_iterator(intifada_ptr_Record_Iterator_List rl,record_iterator_category fc,record_iterator r,user_data_type ud);
+  i_ptr_Record_Iterator i_register_record_iterator(i_ptr_Record_Iterator_List rl,record_iterator_category fc,record_iterator r,user_data_type ud);
 
   /**
    * Releasing callbacks handler object
    * @param ri callbacks handler to release
    */
-  void intifada_release_record_iterator(intifada_ptr_Record_Iterator ri);
+  void i_release_record_iterator(i_ptr_Record_Iterator ri);
 
   /**
    * walk through a asterix message
    * @param msg asterix message to walk through
    * @param rl callbacks list to apply on
    */
-  void intifada_message_foreach_record(intifada_ptr_Message msg,intifada_ptr_Record_Iterator_List rl);
+  void i_message_foreach_record(i_ptr_Message msg,i_ptr_Record_Iterator_List rl);
 
   /**
    * walk through on all asterix record data fields
@@ -209,7 +209,7 @@ extern "C" {
    * @param dfi callback which called on each data field
    * @param ud user data
    */
-  void intifada_record_foreach_data_field(intifada_ptr_Record rec,data_field_iterator dfi,user_data_type ud);
+  void i_record_foreach_data_field(i_ptr_Record rec,data_field_iterator dfi,user_data_type ud);
 
   /**
    * Getting value (string form) of t
@@ -218,9 +218,9 @@ extern "C" {
    * @return the value
    * @attention value must be released after use
    */
-  intifada_const_string_type intifada_get_string_value(intifada_type t);
+  i_const_string_type i_get_string_value(i_type t);
 
-  void intifada_release_string_value(intifada_const_string_type t);
+  void i_release_string_value(i_const_string_type t);
 
   #ifdef __cplusplus
 }
