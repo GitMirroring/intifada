@@ -77,6 +77,6 @@ private:
   };
 
 void help();
-int handle_options(int argc, char**argv);
+int handle_options(Options& options,int argc, char**argv);
 
 #endif // OPTIONS_HXX_

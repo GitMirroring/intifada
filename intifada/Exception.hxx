@@ -96,13 +96,22 @@ namespace intifada
   class Parsing_Unknow_Category : public Parsing_Exception
   {
   public:
-    Parsing_Unknow_Category(const std::string& family,const uint8_t& c);
+    Parsing_Unknow_Category(int error_pos, const std::string& family,const uint8_t& c);
 
     const std::string& get_family()const;
 
     const uint8_t& get_category()const;
 
+    /// accessor on error position
+    /**
+    * @return error position
+    * @return -1 if non sense
+    *
+    */
+    int get_error_position()const {return error_pos_;}
+
   private:
+    int error_pos_;
     const std::string family_;
     const uint8_t category_;
   };

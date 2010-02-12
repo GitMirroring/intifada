@@ -28,7 +28,7 @@ int Dump_Operation::operator()(
     const uint8_t*m,
     uint16_t msg_size,
     const std::string&)
-    throw(intifada::Parsing_Input_Length_Exception)
+    throw(intifada::Parsing_Input_Length_Exception,intifada::Parsing_Unknow_Category)
     {
 
   intifada::Message msg(rep_,family);

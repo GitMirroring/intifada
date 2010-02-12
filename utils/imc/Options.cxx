@@ -114,7 +114,7 @@ void Options::set_internal_description(const bool& t)
     internal_description_=t;
   }
 
-static Options options;
+//static Options options;
 
 void help()
   {
@@ -137,7 +137,7 @@ void help()
 
 
   }
-int handle_options(int argc, char**argv)
+int handle_options(Options& options,int argc, char**argv)
   {
     int opt;
     while ((opt = getopt(argc, argv, "hf:D:c:i:Is:t:d:F:")) != -1) {

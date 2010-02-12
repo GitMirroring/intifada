@@ -33,7 +33,7 @@ public:
       const uint8_t*m,
       uint16_t msg_size,
       const std::string&status)
-  throw(intifada::Parsing_Input_Length_Exception);
+  throw(intifada::Parsing_Input_Length_Exception,intifada::Parsing_Unknow_Category);
   };
 
 #endif // CHECK_OPERATION_HXX_

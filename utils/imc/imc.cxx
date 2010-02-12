@@ -43,7 +43,7 @@ throw(intifada::Parsing_Input_Length_Exception)
     p.add_key("message_status",intifada::Configuration_Internal_Parser::STRING);
 
     std::string dbt=INTIFADA_TOP_SRCDIR;
-    dbt+="/utils/";
+    dbt+="/utils/imc/";
     dbt+="Message_Database.dbt";
     std::ifstream file(dbt.c_str());
 
@@ -52,6 +52,10 @@ throw(intifada::Parsing_Input_Length_Exception)
     std::string midx;
     std::string family;
     std::string status="PASS";
+	if(!file)
+{
+	std::cout << dbt << " introuvable" << std::endl;
+}
     while(file)
       {
       p.parse(file);
@@ -95,9 +99,12 @@ throw(intifada::Parsing_Input_Length_Exception)
 
           op_asterix(family,midx,m,array.size(),status);
           delete[]m;
-          //std::cout << family <<":"<<midx <<std::endl;
+          // std::cout << family <<":"<<midx <<std::endl;
           }
         }
+	else
+	{
+	}
       }
                   }
 
@@ -123,7 +130,7 @@ main(int argc, char**argv)
       // clog.insert_mask("Memory_Allocation");
       // clog.insert_mask("Configuration_Internal_Reader");
       // clog.insert_mask("Data_Field_Characteristics_List");
-      handle_options(argc,argv);
+      handle_options(options,argc,argv);
 
       std::string asterix_description=INTIFADA_TOP_SRCDIR;
       std::string asterix_validation=INTIFADA_TOP_SRCDIR;
@@ -217,5 +224,9 @@ main(int argc, char**argv)
     }catch(intifada::Parsing_Input_Length_Exception & ex){
       std::cerr << "Invalid size:fatal error" <<std::endl;
       exit(EXIT_FAILURE);
+    }catch(intifada::Parsing_Unknow_Category & ex){
+	std::cerr << "Invalid category:fatal error" <<std::endl;
+      exit(EXIT_FAILURE);
+
     }
   }

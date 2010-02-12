@@ -40,7 +40,7 @@ public:
       uint16_t msg_size,
       const std::string&status
       )
-  throw(intifada::Parsing_Input_Length_Exception)=0;
+  throw(intifada::Parsing_Input_Length_Exception,intifada::Parsing_Unknow_Category)=0;
 protected:
   intifada::Record_Repository* rep_;
   };

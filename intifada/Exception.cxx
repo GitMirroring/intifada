@@ -50,8 +50,8 @@ intifada::Parsing_Exception::Parsing_Exception(){}
 
 intifada::Parsing_Exception::~Parsing_Exception(){}
 
-intifada::Parsing_Unknow_Category::Parsing_Unknow_Category(const std::string& family,const uint8_t& c):
-      family_(family),category_(c){}
+intifada::Parsing_Unknow_Category::Parsing_Unknow_Category(int error_pos,const std::string& family,const uint8_t& c):
+      error_pos_(error_pos),family_(family),category_(c){}
 
 const std::string& intifada::Parsing_Unknow_Category::get_family()const
     {

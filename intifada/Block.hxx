@@ -140,7 +140,7 @@ public:
     int foreach(const Record_Iterator_List& l,const Message::block_list_size_t& b);
 
   private:
-    void set_record_reference(const uint8_t& cat) throw(Parsing_Unknow_Category);
+    void set_record_reference(const int& stream_pos,const uint8_t& cat) throw(Parsing_Unknow_Category);
 
   private:
     const intifada::Record_Repository* record_repository_;

@@ -50,3 +50,10 @@ sign: dist-gzip
 
 sign-bzip2: dist-bzip2
 	gpg -sb $(distdir).tar.bz2
+
+upload: sign
+	scp $(distdir).tar.gz $(distdir).tar.gz.sig  spion@dl.sv.nongnu.org:/releases/intifada
+
+upload-bzip2:sign-bzip2
+	scp $(distdir).tar.bz2 $(distdir).tar.bz2.sig  spion@dl.sv.nongnu.org:/releases/intifada
+

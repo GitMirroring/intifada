@@ -46,7 +46,7 @@ intifada::Block::Block(const intifada::Record_Repository* rep, const std::string
   records_()
 {
   clog("Memory_Allocation") << "allocate Block for " << family << ":" << (int)c << cendl;
-  set_record_reference(category_);
+  set_record_reference(-1,category_);
 }
 
 intifada::Block::~Block()
@@ -105,7 +105,7 @@ intifada::Stream::size_type intifada::Block::set_stream(const uint8_t *s, const 
 
   // structure block is following: CAT (1byte) LEN  (2bytes)
   category_=s[o];
-  set_record_reference(category_);
+  set_record_reference(o,category_);
 
   // total block size (including category and len
   uint16_t block_size=(s[1+o] << 8) | (s[2+o]);
@@ -238,7 +238,7 @@ int intifada::Block::foreach(const Record_Iterator_List& l,const Message::block_
     return 0;
   }
 
-void intifada::Block::set_record_reference(const uint8_t& cat)
+void intifada::Block::set_record_reference(const int& stream_pos,const uint8_t& cat)
 throw(Parsing_Unknow_Category)
   {
     if(record_reference_==NULL)
@@ -250,7 +250,7 @@ throw(Parsing_Unknow_Category)
       }
     if(record_reference_==NULL)
       {
-        throw Parsing_Unknow_Category(family_,cat);
+        throw Parsing_Unknow_Category(stream_pos,family_,cat);
       }
     return;
   }

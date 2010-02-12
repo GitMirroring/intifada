@@ -20,7 +20,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
-AC_INIT(intifada, 1.0.4, stephane.pion@free.fr)
+AC_INIT(intifada, 1.0.5, stephane.pion@free.fr)
 
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([asterix.dtd])
