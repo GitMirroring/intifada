@@ -44,7 +44,7 @@ intifada::Configuration_Internal_Parser::arg_type intifada::Configuration_Intern
     }
   return ret;
     }
-#include <iostream>
+
 std::istream& intifada::Configuration_Internal_Parser::parse(std::istream& is)
 {
   uint8_t c;
@@ -54,7 +54,6 @@ std::istream& intifada::Configuration_Internal_Parser::parse(std::istream& is)
     {
     // get key
     c=is.get();
-    std::cout << "car=" << c << std::endl;
     if(c=='/')
       {
       uint8_t next=is.peek();
