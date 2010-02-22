@@ -131,7 +131,7 @@ void help()
     std::cout << "\tif -t and -s aren't specified, messages are taken from internal" << std::endl;
     std::cout << "\tmessage database" << std::endl << std::endl;
     std::cout << "source type:INTERNAL. index is applicable"<<std::endl;
-    std::cout << "\tPURE. index isn't applicable, but family is" << std::endl;
+    std::cout << "\tPURE/PCAP. index isn't applicable, but family is" << std::endl;
     std::cout << "\tassociated asterix type:001-002|034-048|ARTAS|STRODS|MAESTRO|062-065" << std::endl;
 
 

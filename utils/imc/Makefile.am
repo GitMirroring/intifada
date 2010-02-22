@@ -28,7 +28,10 @@ imc_SOURCES= \
 	Dump_Operation.cxx \
 	Operation.cxx \
 	Options.cxx \
-	imc.cxx
+	imc.cxx \
+	Source_Reader.cxx \
+	Pure_Asterix_Source.cxx \
+	Message_Database_Source.cxx
 
 dist_noinst_HEADERS= \
         Check_Item_Iterator.hxx \
@@ -39,7 +42,10 @@ dist_noinst_HEADERS= \
         Dump_Operation.hxx \
         Operation.hxx \
         Options.hxx \
-        imc.hxx
+        imc.hxx \
+        Source_Reader.hxx \
+        Pure_Asterix_Source.hxx \
+        Message_Database_Source.hxx
 
 AM_CPPFLAGS= \
 	@INTIFADA_XML_CFLAGS@ \
