@@ -93,10 +93,31 @@ AM_CONDITIONAL([SYNC_CHECK_BUILD],[test x"$intifada_check_build" = xyes])
 INTIFADA_BUILD_CONFIGURATION_H
 INTIFADA_MAP
 
-# Checks for libraries.
+# Check for programs
 AC_PATH_PROG([XML2_CONFIG], [xml2-config], [no])
+AC_PATH_PROG([PCAP_CONFIG], [pcap-config], [no])
+
+# Checks for libraries.
+INTIFADA_HAVE_PCAP=no
+if test "x$PCAP_CONFIG" != "xno"; then
+	PCAP_CFLAGS=`$PCAP_CONFIG --cflags`
+	PCAP_LIBS=`$PCAP_CONFIG --libs`
+	#workaround to remove space between -L and path
+	PCAP_LIBS=`echo $PCAP_LIBS | sed -e 's/-L /-L/'`
+	AC_MSG_NOTICE([PCAP_CFLAGS=${PCAP_CFLAGS}])
+	AC_MSG_NOTICE([PCAP_LIBS=${PCAP_LIBS}])
+	AC_DEFINE([INTIFADA_HAVE_PCAP],,[intifada have pcap capabilities])
+	
+else
+	AC_MSG_WARN([unable to find libpcap library])
+fi
+AC_SUBST([PCAP_CFLAGS])
+AC_SUBST([PCAP_LIBS])
+
 
 PKG_CHECK_MODULES([INTIFADA_XML],[libxml-2.0])
+
+
 
 # Checks for header files.
 
