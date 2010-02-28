@@ -63,6 +63,9 @@ public:
   bool get_internal_description()const;
   void set_internal_description(const bool& t);
 
+  const std::string& get_userdata()const;
+  void set_userdata(const std::string& ud);
+
 private:
   std::string asterixDescription_;
   std::string asterixValidation_;
@@ -74,6 +77,8 @@ private:
   std::string dump_type_;
   std::string family_;
   bool internal_description_;
+
+  std::string userdata_;
   };
 
 void help();

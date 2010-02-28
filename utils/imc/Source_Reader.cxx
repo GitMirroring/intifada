@@ -50,3 +50,9 @@ void Source_Reader::operator()()
     {
 
     }
+
+int Source_Reader::set_filter(const std::string& filter)
+{
+  errno=ENOTSUP;
+  return -1;
+}

@@ -29,6 +29,7 @@ asterixDescription_()
 ,dump_type_()
 ,family_("eurocontrol")
 ,internal_description_(false)
+,userdata_()
             {}
 
 void Options::set_asterix_description(const char* f){asterixDescription_=f;}
@@ -114,6 +115,15 @@ void Options::set_internal_description(const bool& t)
     internal_description_=t;
   }
 
+const std::string& Options::get_userdata()const
+    {
+    return userdata_;
+    }
+  void Options::set_userdata(const std::string& ud)
+  {
+    userdata_=ud;
+  }
+
 //static Options options;
 
 void help()
@@ -125,22 +135,24 @@ void help()
     std::cout << "\t-i index if applicable" << std::endl;
     std::cout << "\t-I use internal description" << std::endl;
     std::cout << "\t-s source file" << std::endl;
-    std::cout << "\t-t source type (INTERNAL)" << std::endl;
+    std::cout << "\t-t source type (INTERNAL|PURE|PCAP|LIMITED_PCAP)" << std::endl;
     std::cout << "\t-F family if applicable (for PURE for example)" << std::endl;
     std::cout << "\t-d ALL|NOTNULL dump (if NOTNULL no null values are printed)" << std::endl;
+    std::cout << "\t-u user data text" << std::endl;
     std::cout << "\tif -t and -s aren't specified, messages are taken from internal" << std::endl;
     std::cout << "\tmessage database" << std::endl << std::endl;
     std::cout << "source type:INTERNAL. index is applicable"<<std::endl;
-    std::cout << "\tPURE/PCAP. index isn't applicable, but family is" << std::endl;
+    std::cout << "\tPURE|PCAP|LIMITED_PCAP. index isn't applicable, but family is" << std::endl;
     std::cout << "\tassociated asterix type:001-002|034-048|ARTAS|STRODS|MAESTRO|062-065" << std::endl;
-
+    std::cout << "\tuser data is transmitted to code which handle source type if applicable" << std::endl;
+    std::cout << "\n\tLIMITED_PCAP have limited filtering support (just ether dst|src mac addr)" << std::endl;
 
 
   }
 int handle_options(Options& options,int argc, char**argv)
   {
     int opt;
-    while ((opt = getopt(argc, argv, "hf:D:c:i:Is:t:d:F:")) != -1) {
+    while ((opt = getopt(argc, argv, "hf:D:c:i:Is:t:d:F:u:")) != -1) {
       switch (opt) {
       case 'h':
         help();
@@ -173,6 +185,9 @@ int handle_options(Options& options,int argc, char**argv)
         break;
       case 'F':
         options.set_family(optarg);
+        break;
+      case 'u':
+        options.set_userdata(optarg);
         break;
       default:
         help();

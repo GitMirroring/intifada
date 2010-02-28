@@ -20,6 +20,7 @@
 # define SOURCE_READER_HXX_
 
 # include <os_wrappers/inttypes.h>
+# include <string>
 
 /// Basic class to handle data sources
 class Source_Reader
@@ -60,9 +61,13 @@ public:
   /// apply a user operation
   virtual void operator()();
 
-  /// get part source size
+  /// set filter
   /**
    *
+   * @param filter filter to apply to the source
+   * @return -1 if filter couldn't be applied
+   * @return 0 if filter could be applied
    */
+  virtual int set_filter(const std::string& filter);
 };
 #endif // SOURCE_READER_HXX_

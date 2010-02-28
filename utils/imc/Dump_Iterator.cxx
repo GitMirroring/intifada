@@ -20,7 +20,7 @@
 #include <iostream>
 #include <intifada/Record.hxx>
 
-Dump_Iterator::Dump_Iterator():it_(){}
+Dump_Iterator::Dump_Iterator(std::ostream& os):os_(os),it_(os){}
 
 void Dump_Iterator::dump_all()
   {
@@ -29,7 +29,7 @@ void Dump_Iterator::dump_all()
 /// Called when a block began
 int Dump_Iterator::operator()(uint8_t c)
                                                 {
-    std::cout << "cat=" << (uint32_t) c << std::endl;
+    os_ << "cat=" << (uint32_t) c << std::endl;
     return 0;
                                                 }
 
@@ -38,7 +38,7 @@ int Dump_Iterator::operator()(
     const intifada::Message::block_list_size_t& b,
     const intifada::Block::record_list_size_t& r)
                                 {
-    std::cout << "\tblock=" << b << " record=" << r << std::endl;
+    os_ << "\tblock=" << b << " record=" << r << std::endl;
     i.foreach(it_,intifada::Path_Name());
     return 0;
                                 }

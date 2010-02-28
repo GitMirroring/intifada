@@ -25,7 +25,7 @@
 class Dump_Iterator:public intifada::Record_Iterator
   {
   public:
-    Dump_Iterator();
+    Dump_Iterator(std::ostream& os);
 
     void dump_all();
     /// Called when a block began
@@ -44,6 +44,7 @@ class Dump_Iterator:public intifada::Record_Iterator
         const intifada::Message::block_list_size_t& b,
         const intifada::Block::record_list_size_t& r);
   private:
+    std::ostream& os_;
     Dump_Item_Iterator it_;
   };
 

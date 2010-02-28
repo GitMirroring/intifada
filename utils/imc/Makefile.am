@@ -16,6 +16,10 @@
 #   along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
 #
 
+PCAP_CFLAGS=@PCAP_CFLAGS@
+PCAP_LIBS=@PCAP_LIBS@
+
+
 bin_PROGRAMS= \
 	imc
 
@@ -30,7 +34,9 @@ imc_SOURCES= \
 	Options.cxx \
 	imc.cxx \
 	Source_Reader.cxx \
+	PCAP_Asterix_Source.cxx \
 	Pure_Asterix_Source.cxx \
+	Standalone_PCAP_Asterix_Source.cxx \
 	Message_Database_Source.cxx
 
 dist_noinst_HEADERS= \
@@ -44,15 +50,21 @@ dist_noinst_HEADERS= \
         Options.hxx \
         imc.hxx \
         Source_Reader.hxx \
+        PCAP_Asterix_Source.hxx \
         Pure_Asterix_Source.hxx \
+        Standalone_PCAP_Asterix_Source.hxx \
         Message_Database_Source.hxx
 
 AM_CPPFLAGS= \
 	@INTIFADA_XML_CFLAGS@ \
 	-DINTIFADA_TOP_SRCDIR="\"${abs_top_srcdir}\"" \
 	-I$(top_srcdir) -I$(top_builddir)/intifada \
-	-I$(top_srcdir)/utils/imc
+	-I$(top_srcdir)/utils/imc \
+	$(PCAP_CFLAGS)
 
-AM_LDFLAGS=${abs_top_builddir}/intifada/libintifada.la ${abs_top_builddir}/intifada/libxmlintifada.la
+AM_LDFLAGS= \
+	${abs_top_builddir}/intifada/libintifada.la \
+	${abs_top_builddir}/intifada/libxmlintifada.la \
+	$(PCAP_LIBS)
 
 EXTRA_DIST=Message_Database.dbt

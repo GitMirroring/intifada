@@ -24,7 +24,7 @@
 class Dump_Item_Iterator : public intifada::Data_Field::Functor
   {
   public:
-    Dump_Item_Iterator();
+    Dump_Item_Iterator(std::ostream& os);
     void dump_all();
 
     virtual int operator()(
@@ -33,6 +33,7 @@ class Dump_Item_Iterator : public intifada::Data_Field::Functor
         ,const intifada::Path_Name& full_name
         ,intifada::Type& t);
   private:
+    std::ostream& os_;
     bool strip_null_;
 
   };

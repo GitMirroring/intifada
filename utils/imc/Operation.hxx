@@ -38,7 +38,8 @@ public:
       const std::string& midx,
       const uint8_t*m,
       uint16_t msg_size,
-      const std::string&status
+      const std::string&status,
+      void* userdata=NULL
       )
   throw(intifada::Parsing_Input_Length_Exception,intifada::Parsing_Unknow_Category)=0;
 protected:
@@ -46,4 +47,4 @@ protected:
   };
 
 
-#endif // ICHECKER_HXX_
+#endif // OPERATION_HXX_

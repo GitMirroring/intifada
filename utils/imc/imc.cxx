@@ -30,6 +30,8 @@
 #include <intifada/Record_Repository.hxx>
 
 #include <Pure_Asterix_Source.hxx>
+#include <PCAP_Asterix_Source.hxx>
+#include <Standalone_PCAP_Asterix_Source.hxx>
 #include <Message_Database_Source.hxx>
 
 static Options options;
@@ -133,6 +135,7 @@ main(int argc, char**argv)
     // clog.insert_mask("Memory_Allocation");
     // clog.insert_mask("Configuration_Internal_Reader");
     // clog.insert_mask("Data_Field_Characteristics_List");
+    clog.insert_mask("pcap");
     handle_options(options,argc,argv);
 
     std::string asterix_description=INTIFADA_TOP_SRCDIR;
@@ -225,8 +228,10 @@ main(int argc, char**argv)
       }
       ifile.close();
 #endif
-    }else if(options.get_type()=="PURE"){
-
+    }else if(options.get_type()=="PCAP"){
+      source_type=new PCAP_Asterix_Source(options.get_source(),options.get_family(),*op_asterix);
+    }else if(options.get_type()=="LIMITED_PCAP"){
+      source_type=new Standalone_PCAP_Asterix_Source(options.get_source(),options.get_family(),*op_asterix);
     }else{
       std::cout << "type:"<<options.get_type()<< " not yet implemented" << std::endl;
     }
@@ -238,12 +243,21 @@ main(int argc, char**argv)
         std::cerr << "Error opening source stream" << std::endl;
         exit(EXIT_FAILURE);
         }
+      if(options.get_userdata().empty()!=true)
+        {
+          int filter_state = source_type->set_filter(options.get_userdata());
+          if(filter_state!=0)
+            {
+            std::cerr << "Error setting filter" << std::endl;
+            exit(EXIT_FAILURE);
+            }
+        }
       int size=0;
-      while(size > 0)
+      do
         {
         size=source_type->read();
         (*source_type)();
-        };
+        }while(size > 0);
       source_type->close();
       }
 
@@ -255,7 +269,11 @@ main(int argc, char**argv)
     std::cerr << "Invalid size:fatal error" <<std::endl;
     exit(EXIT_FAILURE);
   }catch(intifada::Parsing_Unknow_Category & ex){
-    std::cerr << "Invalid category:fatal error" <<std::endl;
+    std::cerr << "Invalid category:fatal error (got "
+        << static_cast<uint16_t>(ex.get_category())
+        << " for " << ex.get_family() << " family at "
+        << ex.get_error_position() << " bytes from asterix begining)"
+        << std::endl;
     exit(EXIT_FAILURE);
 
   }

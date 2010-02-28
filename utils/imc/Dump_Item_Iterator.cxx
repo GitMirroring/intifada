@@ -19,7 +19,7 @@
 #include <Dump_Item_Iterator.hxx>
 #include <intifada/Logger.hxx>
 
-Dump_Item_Iterator::Dump_Item_Iterator():strip_null_(true)
+Dump_Item_Iterator::Dump_Item_Iterator(std::ostream& os):os_(os),strip_null_(true)
 {
 
 }
@@ -43,7 +43,7 @@ int Dump_Item_Iterator::operator()(
     // don't print if strip_null is true and value=0 s . (v-)
     // print if s- + v
     if(strip_null_!=true || (value != "0" && value !="")){
-      std::cout << "\t\t("<< stream_pos << ","<< stream_size << "):"<<full_name << "=" << value << std::endl;
+      os_ << "\t\t("<< stream_pos << ","<< stream_size << "):"<<full_name << "=" << value << std::endl;
     }
   }catch(intifada::Description_Field_Unknow_Exception& ex){
     std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
