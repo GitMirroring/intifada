@@ -135,7 +135,7 @@ main(int argc, char**argv)
     // clog.insert_mask("Memory_Allocation");
     // clog.insert_mask("Configuration_Internal_Reader");
     // clog.insert_mask("Data_Field_Characteristics_List");
-    clog.insert_mask("pcap");
+    // clog.insert_mask("pcap");
     handle_options(options,argc,argv);
 
     std::string asterix_description=INTIFADA_TOP_SRCDIR;

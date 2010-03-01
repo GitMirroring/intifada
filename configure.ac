@@ -109,8 +109,37 @@ if test "x$PCAP_CONFIG" != "xno"; then
 	AC_DEFINE([INTIFADA_HAVE_PCAP],,[intifada have pcap capabilities])
 	
 else
-	AC_MSG_WARN([unable to find libpcap library])
+	dnl perhaps an old version
+	AC_ARG_VAR([PCAP_CFLAGS],[C compiler flags for libpcap])
+	AC_ARG_VAR([PCAP_LIBS],[linker flags for libpcap])
+	
+	SAVED_CFLAGS=${CFLAGS}
+	SAVED_LIBS=${LIBS}
+	CFLAGS=${CFLAGS} ${PCAP_CFLAGS}
+	LIBS=${LIBS} ${PCAP_LIBS}
+	
+	AC_CHECK_HEADER([pcap.h],[INTIFADA_HAVE_PCAP=yes],[INTIFADA_HAVE_PCAP=no])
+	
+	if test "x$INTIFADA_HAVE_PCAP" != "xno"; then
+		AC_CHECK_LIB(
+			[pcap],
+			[pcap_open_offline],
+			[
+			INTIFADA_HAVE_PCAP=yes
+			PCAP_LIBS=${PCAP_LIBS} -lpcap
+			],
+			[INTIFADA_HAVE_PCAP=no])
+	fi
+	
+	LIBS=${SAVED_LIBS}
+	CFLAGS=${SAVED_CFLAGS}
+	if test "x$INTIFADA_HAVE_PCAP" != "xno"; then
+		AC_DEFINE([INTIFADA_HAVE_PCAP],,[intifada have pcap capabilities])
+	else
+		AC_MSG_WARN([unable to find libpcap library])
+	fi
 fi
+
 AC_SUBST([PCAP_CFLAGS])
 AC_SUBST([PCAP_LIBS])
 

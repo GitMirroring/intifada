@@ -23,7 +23,7 @@
 # include <Source_Reader.hxx>
 # include <string>
 
-# include <pcap/pcap.h>
+# include <pcap.h>
 
 class Operation;
 
