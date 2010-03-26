@@ -24,8 +24,14 @@ noinst_PROGRAMS= \
 	icchecker
 
 asterix_SOURCES= Asterix.cxx
+asterix_LDADD= \
+        $(abs_top_builddir)/intifada/libintifada.la \
+        $(abs_top_builddir)/intifada/libxmlintifada.la
 
 configuration_SOURCES= Configuration.cxx
+configuration_LDADD= \
+        $(abs_top_builddir)/intifada/libintifada.la \
+        $(abs_top_builddir)/intifada/libxmlintifada.la
 
 icchecker_SOURCES= \
 	icchecker.c
@@ -34,8 +40,9 @@ icchecker_CPPFLAGS= \
 	-DINTIFADA_DTD_FILE="\"${abs_top_srcdir}/asterix.dtd\"" \
 	-DINTIFADA_XML_FILE="\"${abs_top_srcdir}/asterix.xml\"" \
 	-I$(top_srcdir) -I$(top_builddir)/intifada
-icchecker_LDFLAGS= \
-	../intifada/libcintifada.la
+icchecker_LDADD= \
+	$(abs_top_builddir)/intifada/libcintifada.la \
+	$(abs_top_builddir)/intifada/libintifada.la
 
 dist_noinst_HEADERS=\
 	Configuration.hxx
@@ -44,5 +51,3 @@ AM_CPPFLAGS= \
 	@INTIFADA_XML_CFLAGS@ \
 	-DINTIFADA_TOP_SRCDIR="\"${abs_top_srcdir}\"" \
 	-I$(top_srcdir) -I$(top_builddir)/intifada
-
-AM_LDFLAGS=../intifada/libintifada.la ../intifada/libxmlintifada.la
