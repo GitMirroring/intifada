@@ -8,7 +8,7 @@ Source:			%{name}-%{version}.tar.gz
 Packager: 		Stephane Pion <stephane.pion at free.fr>
 Summary:		intifada library
 BuildRoot:		%{_tmppath}/%{name}-root
-Requires:		libxml2 >= 2.6.16
+Requires:		libxml2 >= 2.6.16,libpcap
 %description
 intifada is a asterix interpreter written in C++. It can encode and decode any
 asterix message which is described
@@ -53,12 +53,16 @@ make clean
 #%{_bindir}/asterix
 #%{_bindir}/configuration
 %{_bindir}/imc
-%{_libdir}/libintifada.so.0
-%{_libdir}/libxmlintifada.so
-%{_libdir}/libxmlintifada.so.0.0.0
 %{_libdir}/libintifada.so
+%{_libdir}/libintifada.so.0
 %{_libdir}/libintifada.so.0.0.0
+%{_libdir}/libxmlintifada.so
 %{_libdir}/libxmlintifada.so.0
+%{_libdir}/libxmlintifada.so.0.0.0
+%{_libdir}/libcintifada.so
+%{_libdir}/libcintifada.so.0
+%{_libdir}/libcintifada.so.0.0.0
+
 %defattr(644,root,root)
 %{_sysconfdir}/intifada/asterix.xml
 %{_datadir}/intifada/dtd/asterix.dtd
@@ -68,14 +72,18 @@ make clean
 %{_includedir}/intifada/*.hxx
 %{_includedir}/intifada/*.txx
 %{_includedir}/intifada/*.ixx
-%{_includedir}/intifada/*.cxx
+%{_includedir}/intifada/cintifada.h
+%{_includedir}/intifada/*_T.cxx
 %{_libdir}/include/intifada/build_configuration.h
 %{_libdir}/include/intifada/os_wrappers/inttypes.h
 %{_libdir}/include/intifada/os_wrappers/map.hxx
+%{_libdir}/include/intifada/os_wrappers/intifada-config.h
 %{_libdir}/libintifada.a
-%{_libdir}/libxmlintifada.a
 %{_libdir}/libintifada.la
+%{_libdir}/libxmlintifada.a
 %{_libdir}/libxmlintifada.la
+%{_libdir}/libcintifada.a
+%{_libdir}/libcintifada.la
 %{_libdir}/pkgconfig/intifada.pc
 %{_libdir}/pkgconfig/xmlintifada.pc
 
