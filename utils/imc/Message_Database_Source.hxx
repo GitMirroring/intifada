@@ -21,7 +21,7 @@
 
 # include <Source_Reader.hxx>
 # include <string>
-# include <fstream>
+# include <istream>
 # include <intifada/Configuration_Internal_Parser.hxx>
 class Operation;
 class Options;
@@ -32,7 +32,7 @@ public:
   typedef Source_Reader inherited;
 
 public:
-  Message_Database_Source(const std::string& filename,const Options& options, Operation &op);
+  Message_Database_Source(std::istream& source,const Options& options, Operation &op);
 
   virtual ~Message_Database_Source();
 
@@ -66,8 +66,7 @@ public:
     void operator()();
 
 private:
-  std::string filename_;
-  std::ifstream ifile_;
+  std::istream& source_;
 
   const Options& options_;
   intifada::Configuration_Internal_Parser parser_;

@@ -21,7 +21,7 @@
 
 # include <Source_Reader.hxx>
 # include <string>
-# include <fstream>
+# include <istream>
 
 class Operation;
 
@@ -31,7 +31,7 @@ public:
   typedef Source_Reader inherited;
 
 public:
-  Pure_Asterix_Source(const std::string& filename,const std::string& family,Operation &op);
+  Pure_Asterix_Source(std::istream& source,const std::string& family,Operation &op);
 
   virtual ~Pure_Asterix_Source();
 
@@ -65,8 +65,7 @@ public:
     void operator()();
 
 private:
-  std::string filename_;
-  std::ifstream ifile_;
+  std::istream& source_;
 
   uint8_t* buf_;
   int buf_size_;

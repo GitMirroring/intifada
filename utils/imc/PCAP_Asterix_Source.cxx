@@ -149,7 +149,7 @@ void PCAP_Asterix_Source::operator()()
 int PCAP_Asterix_Source::set_filter(const std::string& filter)
 {
   int ret=-1;
-  ret=pcap_compile(handle_,&filter_,filter.c_str(),1,0);
+  ret=pcap_compile(handle_,&filter_,const_cast<char *>(filter.c_str()),1,0);
   if(ret!=-1)
     {
     ret=pcap_setfilter(handle_,&filter_);

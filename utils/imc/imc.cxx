@@ -30,89 +30,45 @@
 #include <intifada/Record_Repository.hxx>
 
 #include <Pure_Asterix_Source.hxx>
-#include <PCAP_Asterix_Source.hxx>
+#ifdef INTIFADA_HAVE_PCAP
+# include <PCAP_Asterix_Source.hxx>
+#endif
 #include <Standalone_PCAP_Asterix_Source.hxx>
 #include <Message_Database_Source.hxx>
 
 static Options options;
 
-#if 0
-void check_text_database(Operation& op_asterix)
-throw(intifada::Parsing_Input_Length_Exception)
+static std::ifstream *input_file=NULL;
+
+int open_input_stream(std::istream& input_stream,const std::string& source)
 {
-  intifada::Configuration_Internal_Parser p;
-  p.add_key("id",intifada::Configuration_Internal_Parser::STRING);
-  p.add_key("family",intifada::Configuration_Internal_Parser::STRING);
-  p.add_key("message_count",intifada::Configuration_Internal_Parser::STRING);
-  p.add_key("message",intifada::Configuration_Internal_Parser::INTEGER_ARRAY);
-  p.add_key("message_status",intifada::Configuration_Internal_Parser::STRING);
-
-  std::string dbt=INTIFADA_TOP_SRCDIR;
-  dbt+="/utils/imc/";
-  dbt+="Message_Database.dbt";
-  std::ifstream file(dbt.c_str());
-
-  bool check=false;
-  std::string idx=options.get_idx();
-  std::string midx;
-  std::string family;
-  std::string status="PASS";
-  if(!file)
+  input_stream.rdbuf(std::cin.rdbuf());
+  if(source!="-")
     {
-    std::cout << dbt << " introuvable" << std::endl;
-    }
-  while(file)
-    {
-    p.parse(file);
-    if(file)
+    input_file=new std::ifstream(source.c_str());
+    if(*input_file)
       {
-      const std::string &key=p.get_key();
-      if(key=="family")
-        {
-        p.get_arg(family);
-        }
-      else if(key=="id")
-        {
-        std::string id;
-        p.get_arg(id);
-        check=options.check_exist(id);
-        }
-      else if(key=="message_count")
-        {
-        p.get_arg(midx);
-        }
-      else if(key=="message_status")
-        {
-        // expected status (default=PASS)
-        // PASS (assertion is true)
-        // XFAIL (fail, but it's normal)
-        // Parsing_Input_Length_Exception (expected error on input length problem)
-        p.get_arg(status);
-        }
-      else if(key=="message" && check==true && (idx.empty()!=false||(idx==midx)))
-        {
-        intifada::Configuration_Internal_Parser::int_array_type array;
-        p.get_arg(array);
-        uint8_t *m=new uint8_t[array.size()];
-        for(
-            intifada::Configuration_Internal_Parser::int_array_type::size_type i=0;
-            i<array.size();
-            ++i
-        ){
-          m[i]=array[i];
-        }
-
-        op_asterix(family,midx,m,array.size(),status);
-        delete[]m;
-        // std::cout << family <<":"<<midx <<std::endl;
-        }
+      input_stream.rdbuf(input_file->rdbuf());
       }
     else
       {
+      std::cerr << "Error opening " << source << std::endl;
+      return -1;
       }
     }
+  return 0;
 }
-#endif
+
+int close_input_stream()
+{
+  if(input_file!=NULL)
+    {
+    input_file->close();
+    delete input_file;
+    input_file=NULL;
+    }
+}
+
 int
 main(int argc, char**argv)
 {
@@ -186,52 +142,33 @@ main(int argc, char**argv)
       op_asterix = new Dump_Operation(rep,options.get_dump_type());
     }
     Source_Reader* source_type=NULL;
+
+    std::istream input_stream(std::cin.rdbuf());
+
     if(options.get_type()=="INTERNAL"){
       std::string dbt=INTIFADA_TOP_SRCDIR;
       dbt+="/utils/imc/";
       dbt+="Message_Database.dbt";
-      source_type=new Message_Database_Source(dbt,options,*op_asterix);
+      if(options.get_source().empty()!=true)
+        {
+          dbt=options.get_source();
+        }
+      open_input_stream(input_stream,dbt);
+      source_type=new Message_Database_Source(input_stream,options,*op_asterix);
       // check_internal_database(*op_asterix);
       // check_text_database(*op_asterix);
       // dump_internal_database();
     }else if(options.get_type()=="PURE"){
-      source_type=new Pure_Asterix_Source(options.get_source(),options.get_family(),*op_asterix);
-#if 0
-      std::ifstream ifile(options.get_source().c_str());
-      idx=0;
-      while(ifile){
-        char *astmsg=NULL;
-        uint16_t size;
-        char asthead[3];
-        ifile.read(asthead,3);
-        if(ifile){
-          size=((asthead[1]& 0xff) << 8) | (asthead[2] & 0xff);
-          astmsg=new char[size];
-          ::memcpy(astmsg,asthead,3);
-          char *ap=astmsg;
-          ap+=3;
-          ifile.read(ap,size-3);
-        }
-        if(ifile){
-          // handle asterix msg here
-          //std::cout <<"/ handle asterix msg here\n";
-          const uint8_t*m=reinterpret_cast<const uint8_t*>(astmsg);
-          uint16_t msg_size=size;
-          std::ostringstream os;
-          os << idx;
-          (*op_asterix)(options.get_family(),os.str(),m,msg_size,"PASS");
-        }
-        if(astmsg!=NULL){
-          delete[]astmsg;
-        }
-        ++idx;
-      }
-      ifile.close();
-#endif
+      open_input_stream(input_stream,options.get_source());
+      source_type=new Pure_Asterix_Source(input_stream,options.get_family(),*op_asterix);
+#ifdef INTIFADA_HAVE_PCAP
     }else if(options.get_type()=="PCAP"){
+      open_input_stream(input_stream,options.get_source());
       source_type=new PCAP_Asterix_Source(options.get_source(),options.get_family(),*op_asterix);
+#endif
     }else if(options.get_type()=="LIMITED_PCAP"){
-      source_type=new Standalone_PCAP_Asterix_Source(options.get_source(),options.get_family(),*op_asterix);
+      open_input_stream(input_stream,options.get_source());
+      source_type=new Standalone_PCAP_Asterix_Source(input_stream,options.get_family(),*op_asterix);
     }else{
       std::cout << "type:"<<options.get_type()<< " not yet implemented" << std::endl;
     }
@@ -245,12 +182,12 @@ main(int argc, char**argv)
         }
       if(options.get_userdata().empty()!=true)
         {
-          int filter_state = source_type->set_filter(options.get_userdata());
-          if(filter_state!=0)
-            {
-            std::cerr << "Error setting filter" << std::endl;
-            exit(EXIT_FAILURE);
-            }
+        int filter_state = source_type->set_filter(options.get_userdata());
+        if(filter_state!=0)
+          {
+          std::cerr << "Error setting filter" << std::endl;
+          exit(EXIT_FAILURE);
+          }
         }
       int size=0;
       do

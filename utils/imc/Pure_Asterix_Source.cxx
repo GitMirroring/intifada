@@ -21,9 +21,8 @@
 #include <cstring>
 #include <sstream>
 
-Pure_Asterix_Source::Pure_Asterix_Source(const std::string& filename,const std::string& family,Operation &op):
-filename_(filename),
-ifile_(),
+Pure_Asterix_Source::Pure_Asterix_Source(std::istream& source,const std::string& family,Operation &op):
+source_(source),
 buf_(NULL),
 buf_size_(0),
 family_(family),
@@ -41,26 +40,12 @@ Pure_Asterix_Source::~Pure_Asterix_Source()
 
 int Pure_Asterix_Source::open()
 {
-  idx_=0;
-  ifile_.open(filename_.c_str());
-  int ret=-1;
-  if(ifile_)
-    {
-    ret=0;
-    }
-  return ret;
+  return 0;
 }
 
 int Pure_Asterix_Source::close()
 {
-  ifile_.close();
-  int ret=-1;
-  if(ifile_)
-    {
-    ret=0;
-    }
-
-  return ret;
+  return 0;
 }
 
 int Pure_Asterix_Source::read()
@@ -70,21 +55,21 @@ int Pure_Asterix_Source::read()
     delete[] buf_;
     }
   buf_size_=-1;
-  if(ifile_)
+  if(source_)
     {
     char asthead[3];
-    ifile_.read(asthead,3);
-    if(ifile_)
+    source_.read(asthead,3);
+    if(source_)
       {
       buf_size_=((asthead[1]& 0xff) << 8) | (asthead[2] & 0xff);
       buf_=new uint8_t[buf_size_];
       ::memcpy(static_cast<void*>(buf_),asthead,3);
       uint8_t* ap=buf_;
       ap+=3;
-      ifile_.read(reinterpret_cast<char*>(ap),buf_size_-3);
+      source_.read(reinterpret_cast<char*>(ap),buf_size_-3);
       ++idx_;
       }
-    if(!ifile_)
+    if(!source_)
       {
       delete[]buf_;
       buf_=NULL;

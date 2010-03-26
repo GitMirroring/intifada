@@ -18,6 +18,14 @@
 
 #include <Options.hxx>
 
+std::string Options::internal_source_default_=std::string(INTIFADA_TOP_SRCDIR)+"/utils/imc/Message_Database.dbt";
+
+const std::string& Options::get_internal_source_default()
+{
+  return Options::internal_source_default_;
+}
+
+
 Options::Options():
 asterixDescription_()
 ,asterixValidation_()
@@ -134,24 +142,33 @@ void help()
     std::cout << "\t-c asterix type" << std::endl;
     std::cout << "\t-i index if applicable" << std::endl;
     std::cout << "\t-I use internal description" << std::endl;
-    std::cout << "\t-s source file" << std::endl;
-    std::cout << "\t-t source type (INTERNAL|PURE|PCAP|LIMITED_PCAP)" << std::endl;
+    std::cout << "\t-s source file ('-' means stdin)" << std::endl;
+    std::cout << "\t-t source type (INTERNAL|PURE|";
+#ifdef INTIFADA_HAVE_PCAP
+    std::cout << "PCAP|";
+#endif
+    std::cout << "LIMITED_PCAP)" << std::endl;
     std::cout << "\t-F family if applicable (for PURE for example)" << std::endl;
     std::cout << "\t-d ALL|NOTNULL dump (if NOTNULL no null values are printed)" << std::endl;
     std::cout << "\t-u user data text" << std::endl;
     std::cout << "\tif -t and -s aren't specified, messages are taken from internal" << std::endl;
     std::cout << "\tmessage database" << std::endl << std::endl;
     std::cout << "source type:INTERNAL. index is applicable"<<std::endl;
-    std::cout << "\tPURE|PCAP|LIMITED_PCAP. index isn't applicable, but family is" << std::endl;
+    std::cout << "\tPURE|";
+#ifdef INTIFADA_HAVE_PCAP
+    std::cout << "PCAP|";
+#endif
+    std::cout << "LIMITED_PCAP. index isn't applicable, but family is" << std::endl;
     std::cout << "\tassociated asterix type:001-002|034-048|ARTAS|STRODS|MAESTRO|062-065" << std::endl;
     std::cout << "\tuser data is transmitted to code which handle source type if applicable" << std::endl;
     std::cout << "\n\tLIMITED_PCAP have limited filtering support (just ether dst|src mac addr)" << std::endl;
-
+    std::cout << "\n\tif INTERNAL is selected and no source file is selected, source is " << Options::get_internal_source_default() << std::endl;
 
   }
 int handle_options(Options& options,int argc, char**argv)
   {
     int opt;
+    bool selected_source=false;
     while ((opt = getopt(argc, argv, "hf:D:c:i:Is:t:d:F:u:")) != -1) {
       switch (opt) {
       case 'h':
@@ -175,6 +192,7 @@ int handle_options(Options& options,int argc, char**argv)
         break;
       case 's':
         options.set_source(optarg);
+        selected_source=true;
         break;
       case 't':
         options.set_type(optarg);
@@ -194,5 +212,14 @@ int handle_options(Options& options,int argc, char**argv)
         exit(EXIT_FAILURE);
       }
     }
+    if(selected_source==false)
+      {
+      if(options.get_type()=="INTERNAL")
+        {
+        options.set_source(Options::get_internal_source_default().c_str());
+        }else{
+          options.set_source("-");
+        }
+      }
     return 0;
   }

@@ -22,7 +22,7 @@
 # include <intifada/os_wrappers/intifada-config.h>
 # include <Source_Reader.hxx>
 # include <string>
-# include <fstream>
+# include <istream>
 # include <stdexcept>
 # include <set>
 
@@ -53,7 +53,7 @@ private:
   typedef std::set<uint32_t> uint32_set_t;
 
 public:
-  Standalone_PCAP_Asterix_Source(const std::string& filename,const std::string& family,Operation &op);
+  Standalone_PCAP_Asterix_Source(std::istream& source,const std::string& family,Operation &op);
 
   virtual ~Standalone_PCAP_Asterix_Source();
 
@@ -105,8 +105,7 @@ private:
     template<typename T> void read_bytes(T& target,bool network_order=false)throw(std::out_of_range);
 
 private:
-  std::string filename_;
-  std::ifstream ifile_;
+  std::istream& source_;
 
   internal_pcap_hdr_t global_header_;
   bool swap_order_;
@@ -128,8 +127,8 @@ void Standalone_PCAP_Asterix_Source::read_bytes(T& target,bool network_order)thr
   size_t target_size=sizeof(target);
   uint8_t* buf=new uint8_t[target_size];
 
-  ifile_.read(reinterpret_cast<char *>(buf),target_size);
-  if(ifile_)
+  source_.read(reinterpret_cast<char *>(buf),target_size);
+  if(source_)
     {
     target=0;
     size_t shift=target_size;

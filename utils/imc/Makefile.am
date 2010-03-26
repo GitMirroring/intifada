@@ -34,10 +34,13 @@ imc_SOURCES= \
 	Options.cxx \
 	imc.cxx \
 	Source_Reader.cxx \
-	PCAP_Asterix_Source.cxx \
 	Pure_Asterix_Source.cxx \
 	Standalone_PCAP_Asterix_Source.cxx \
 	Message_Database_Source.cxx
+
+if INTIFADA_HAVE_PCAP
+imc_SOURCES+=PCAP_Asterix_Source.cxx
+endif
 
 dist_noinst_HEADERS= \
         Check_Item_Iterator.hxx \
@@ -50,10 +53,13 @@ dist_noinst_HEADERS= \
         Options.hxx \
         imc.hxx \
         Source_Reader.hxx \
-        PCAP_Asterix_Source.hxx \
         Pure_Asterix_Source.hxx \
         Standalone_PCAP_Asterix_Source.hxx \
         Message_Database_Source.hxx
+
+if INTIFADA_HAVE_PCAP
+dist_noinst_HEADERS+=PCAP_Asterix_Source.hxx
+endif
 
 AM_CPPFLAGS= \
 	@INTIFADA_XML_CFLAGS@ \

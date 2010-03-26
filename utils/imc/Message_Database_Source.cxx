@@ -22,9 +22,8 @@
 #include <cstring>
 #include <sstream>
 
-Message_Database_Source::Message_Database_Source(const std::string& filename,const Options& options, Operation &op):
-filename_(filename),
-ifile_(),
+Message_Database_Source::Message_Database_Source(std::istream& source,const Options& options, Operation &op):
+source_(source),
 options_(options),
 parser_(),
 message_family_(),
@@ -47,31 +46,18 @@ Message_Database_Source::~Message_Database_Source()
 
 int Message_Database_Source::open()
 {
-  ifile_.open(filename_.c_str());
-  int ret=-1;
-  if(ifile_)
-    {
     // Parser initialization
     parser_.add_key("id",intifada::Configuration_Internal_Parser::STRING);
     parser_.add_key("family",intifada::Configuration_Internal_Parser::STRING);
     parser_.add_key("message_count",intifada::Configuration_Internal_Parser::STRING);
     parser_.add_key("message",intifada::Configuration_Internal_Parser::INTEGER_ARRAY);
     parser_.add_key("message_status",intifada::Configuration_Internal_Parser::STRING);
-    ret=0;
-    }
-  return ret;
+  return 0;
 }
 
 int Message_Database_Source::close()
 {
-  ifile_.close();
-  int ret=-1;
-  if(ifile_)
-    {
-    ret=0;
-    }
-
-  return ret;
+  return 0;
 }
 
 int Message_Database_Source::read()
@@ -79,10 +65,10 @@ int Message_Database_Source::read()
   message_status_="PASS";
   bool completed=false;
   bool check=false;
-  while(ifile_ && completed==false)
+  while(source_ && completed==false)
     {
-    parser_.parse(ifile_);
-    if(ifile_)
+    parser_.parse(source_);
+    if(source_)
       {
       const std::string &key=parser_.get_key();
       if(key=="family")
@@ -106,8 +92,9 @@ int Message_Database_Source::read()
         // Parsing_Input_Length_Exception (expected error on input length problem)
         parser_.get_arg(message_status_);
         }
-      else if(key=="message" && check==true && (options_.get_idx().empty()!=false||(options_.get_idx()==message_id_)))
+      else if(key=="message" && check==true && (options_.get_idx().empty()!=false||(options_.get_idx()==message_count_)))
         {
+
         intifada::Configuration_Internal_Parser::int_array_type array;
         parser_.get_arg(array);
         if(buf_!=NULL)
@@ -126,12 +113,17 @@ int Message_Database_Source::read()
         completed=true;
         }
       }
+    else
+      {
+        buf_size_=0;
+      }
     };
   return buf_size_;
 }
 
 void Message_Database_Source::operator()()
 {
+
   if(buf_!=NULL)
     {
     op_(message_family_,message_count_,buf_,buf_size_,message_status_);

@@ -22,9 +22,8 @@
 #include <sstream>
 #include <intifada/Logger.hxx>
 
-Standalone_PCAP_Asterix_Source::Standalone_PCAP_Asterix_Source(const std::string& filename,const std::string& family,Operation &op):
-filename_(filename),
-ifile_(),
+Standalone_PCAP_Asterix_Source::Standalone_PCAP_Asterix_Source(std::istream& source,const std::string& family,Operation &op):
+source_(source),
 global_header_(),
 swap_order_(false),
 packet_header_(),
@@ -46,33 +45,21 @@ Standalone_PCAP_Asterix_Source::~Standalone_PCAP_Asterix_Source()
 
 int Standalone_PCAP_Asterix_Source::open()
 {
-  idx_=0;
-  int ret=-1;
-  ifile_.open(filename_.c_str());
-  if(ifile_)
-    {
+
     // read the global header
     // acquire magic number
-    ret=read_global_header();
-
-    }
-  return ret;
+    return read_global_header();
 }
 
 int Standalone_PCAP_Asterix_Source::close()
 {
-  int ret=-1;
-  ifile_.close();
-  if(ifile_)
-    {
-    ret=0;
-    }
-  return ret;
+
+  return 0;
 }
 
 int Standalone_PCAP_Asterix_Source::read()
 {
-  if(ifile_)
+  if(source_)
     {
     // Read packet header
     read_packet_header();
@@ -169,7 +156,7 @@ int Standalone_PCAP_Asterix_Source::read_packet_header()
 int Standalone_PCAP_Asterix_Source::read_packet_data()
 {
   uint8_t* buf=new uint8_t[packet_header_.incl_len];
-  ifile_.read(reinterpret_cast<char*>(buf),packet_header_.incl_len);
+  source_.read(reinterpret_cast<char*>(buf),packet_header_.incl_len);
 
 
   buf_size_=-1;

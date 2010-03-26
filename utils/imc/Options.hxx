@@ -18,7 +18,7 @@
 
 #ifndef OPTIONS_HXX_
 # define OPTIONS_HXX_
-
+# include <intifada/os_wrappers/intifada-config.h>
 # include <set>
 # include <string>
 # include <intifada/Data_Field.hxx>
@@ -33,6 +33,10 @@ private:
   typedef desc_type::iterator desc_iterator_type;
   typedef desc_type::const_iterator desc_const_iterator_type;
   typedef std::pair<desc_iterator_type,bool> desc_pair_type;
+
+public:
+  static const std::string& get_internal_source_default();
+
 public:
   Options();
 public:
@@ -66,6 +70,8 @@ public:
   const std::string& get_userdata()const;
   void set_userdata(const std::string& ud);
 
+private:
+  static std::string internal_source_default_;
 private:
   std::string asterixDescription_;
   std::string asterixValidation_;
