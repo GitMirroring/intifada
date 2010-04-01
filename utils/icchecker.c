@@ -22,19 +22,25 @@
 
 int new_block(uint8_t c,user_data_type ud)
   {
+  printf("new block:%u user data:%x\n",c,(unsigned int)ud);
     return 0;
   }
 
 int new_record(i_ptr_Record r,block_size_type bi,record_size_type ri,user_data_type ud)
   {
+    printf("new record:block size:%u record size=%u record pointer:%x user data:%x\n",bi,ri,(unsigned int)r,(unsigned int)ud);
     return 0;
   }
 
-int main(int argc, char **argv)
+int main()
   {
-    // Load a description
+    /* Load a description */
     const char asterix_description[]=INTIFADA_XML_FILE;
     const char asterix_validation[]=INTIFADA_DTD_FILE;
+    i_ptr_Record_Repository rep;
+    i_ptr_Message msg;
+    i_ptr_Record_Iterator_List rl;
+    i_ptr_Record_Iterator rit;
 
     i_ptr_Configuration_XML_Reader dloader=
         i_create_xml_configuration_reader(asterix_validation,asterix_description);
@@ -44,19 +50,20 @@ int main(int argc, char **argv)
       printf("Error opening asterix description (%s)\n",asterix_description);
       exit(EXIT_FAILURE);
     }
-    i_ptr_Record_Repository rep=i_get_record_repository_instance();
+    rep=i_get_record_repository_instance();
 
     i_xml_parse(dloader,rep);
 
-    i_ptr_Message msg=i_create_message(rep,"eurocontrol");
+    msg=i_create_message(rep,"eurocontrol");
 
-    i_ptr_Record_Iterator_List rl=i_create_record_iterator_list();
+    rl=i_create_record_iterator_list();
 
-    i_ptr_Record_Iterator rit=i_register_record_iterator(rl,new_block,new_record,NULL);
+    rit=i_register_record_iterator(rl,new_block,new_record,NULL);
 
 
 
     i_release_record_iterator(rit);
     i_release_record_iterator_list(rl);
     i_release_message(msg);
+    exit(EXIT_SUCCESS);
   }
