@@ -16,7 +16,7 @@
     along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <intifada/os_wrappers/inttypes.h>
+#include <intifada/inttypes.h>
 #include <intifada/Record_Repository.hxx>
 #include <intifada/Configuration_XML_Reader.hxx>
 #include <intifada/Message.hxx>

@@ -19,7 +19,7 @@
 #ifndef CHECK_DATAS_UTILS_HXX
 # define CHECK_DATAS_UTILS_HXX
 
-#include <intifada/os_wrappers/inttypes.h>
+#include <intifada/inttypes.h>
 
 namespace intifada
 {
