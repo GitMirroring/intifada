@@ -19,7 +19,7 @@
 #ifndef FIELD_SPECIFICATION_MANIPULATION
 # define FIELD_SPECIFICATION_MANIPULATION
 
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 
 /// Fspec byte manipulation
 class Field_Specification_Manipulation

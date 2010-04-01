@@ -22,7 +22,7 @@
 # include <string>
 # include <vector>
 # include <intifada/Map.hxx>
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 namespace intifada
   {
   /// Internal parser to read some internal files

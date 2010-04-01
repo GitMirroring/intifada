@@ -20,7 +20,7 @@
 # define EXCEPTION_HXX
 
 # include <intifada/Path_Name.hxx>
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 
 /// intifada exceptions
 /**

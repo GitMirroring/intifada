@@ -20,7 +20,7 @@
 # define INTIFADA_CONDITION_HXX
 
 # include <string>
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 
 namespace intifada
   {

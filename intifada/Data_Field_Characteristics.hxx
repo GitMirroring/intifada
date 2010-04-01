@@ -19,7 +19,7 @@
 #ifndef DATA_FIELD_CHARACTERISTICS_HXX
 # define DATA_FIELD_CHARACTERISTICS_HXX
 
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 # include <intifada/build_configuration.h>
 
 # include <string>

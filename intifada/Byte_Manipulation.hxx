@@ -19,7 +19,7 @@
 #ifndef INTIFADA_BYTE_MANIPULATION_HXX
 # define INTIFADA_BYTE_MANIPULATION_HXX
 
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 # include <intifada/build_configuration.h>
 
 # include <stdexcept>

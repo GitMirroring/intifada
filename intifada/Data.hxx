@@ -20,7 +20,7 @@
 # define INTIFADA_DATA_HXX
 
 # include <intifada/Properties.hxx>
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 
 # include <intifada/Exception.hxx>
 # include <intifada/Stream.hxx>

@@ -23,7 +23,7 @@
 # include <intifada/Map.hxx>
 # include <sstream>
 # include <stdexcept>
-# include <inttypes.h>
+# include <intifada/inttypes.h>
 class Property_Type
   {
 public:

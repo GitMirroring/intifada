@@ -19,7 +19,7 @@
 #ifndef INTIFADA_STREAM_HXX
 # define INTIFADA_STREAM_HXX
 
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 # include <intifada/build_configuration.h>
 # include <vector>
 # include <intifada/Exception.hxx>

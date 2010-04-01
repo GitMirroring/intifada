@@ -22,7 +22,7 @@
 # include <string>
 # include <intifada/Map.hxx>
 # include <set>
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 namespace intifada
 {
   class Record;
@@ -30,6 +30,7 @@ namespace intifada
   /// This is to handle record descriptions
 /**
  * this could be a singleton, or not
+ *
  */
   class Record_Repository
   {

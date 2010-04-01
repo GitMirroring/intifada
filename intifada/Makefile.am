@@ -20,7 +20,6 @@ SUBDIRS= os_wrappers .
 
 intifada_includedir=@INTIFADA_INCLUDEDIR@
 intifada_libdir=@INTIFADA_LIBDIR@
-intifada_platform_includedir=@INTIFADA_PLATFORM_INCLUDEDIR@
 
 intifada_lib_LTLIBRARIES= \
 	libintifada.la \
@@ -192,9 +191,9 @@ intifada_include_HEADERS = \
 	$(templates_SOURCES) \
 	$(builtintypes_la_INCLUDES) \
 	$(basic_manipulation_INLINES) \
-	cintifada.h
-
-intifada_platform_include_HEADERS = \
+	cintifada.h \
+	inttypes.h \
+	intifada-config.h \
 	build_configuration.h
 
 Map.hxx: @abs_top_builddir@/intifada/os_wrappers/map.hxx
@@ -202,6 +201,11 @@ Map.hxx: @abs_top_builddir@/intifada/os_wrappers/map.hxx
 		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/map.hxx \
 		$(SHELL) ./config.status
 	echo timestamp > os_wrappers/stamp-map
+
+build_configuration.h: @abs_top_builddir@/intifada/os_wrappers/build_configuration.h
+intifada-config.h: @abs_top_builddir@/intifada/os_wrappers/intifada-config.h
+inttypes.h: @abs_top_builddir@/intifada/os_wrappers/inttypes.h
+Map.hxx: @abs_top_builddir@/intifada/os_wrappers/map.hxx
 
 #if INTIFADA_USE_INLINE
 intifada_include_HEADERS += $(inline_SOURCES)
