@@ -45,15 +45,6 @@ public:
      */
     virtual int open();
 
-    /// Close source
-    /**
-     * After this call, source is closed and couldn't be accessed anymore
-     *
-     * @return -1 if something goes wrong
-     * @return 0 if source is opened
-     */
-    virtual int close();
-
     /// Read part source
     /**
      * read coherent source part

@@ -55,11 +55,6 @@ int Message_Database_Source::open()
   return 0;
 }
 
-int Message_Database_Source::close()
-{
-  return 0;
-}
-
 int Message_Database_Source::read()
 {
   message_status_="PASS";

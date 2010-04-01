@@ -35,6 +35,7 @@
 #endif
 #include <Standalone_PCAP_Asterix_Source.hxx>
 #include <Message_Database_Source.hxx>
+#include <errno.h>
 
 static Options options;
 
@@ -61,18 +62,20 @@ int open_input_stream(std::istream& input_stream,const std::string& source)
 
 int close_input_stream()
 {
+  int ret=-1;
   if(input_file!=NULL)
     {
     input_file->close();
     delete input_file;
     input_file=NULL;
+    ret=0;
     }
+  return ret;
 }
 
 int
 main(int argc, char**argv)
 {
-  int idx=0;
   try{
     // clog.insert_mask("Condition");
     // clog.insert_mask("Configuration_XML_Reader");
@@ -163,7 +166,6 @@ main(int argc, char**argv)
       source_type=new Pure_Asterix_Source(input_stream,options.get_family(),*op_asterix);
 #ifdef INTIFADA_HAVE_PCAP
     }else if(options.get_type()=="PCAP"){
-      open_input_stream(input_stream,options.get_source());
       source_type=new PCAP_Asterix_Source(options.get_source(),options.get_family(),*op_asterix);
 #endif
     }else if(options.get_type()=="LIMITED_PCAP"){
@@ -195,7 +197,9 @@ main(int argc, char**argv)
         size=source_type->read();
         (*source_type)();
         }while(size > 0);
-      source_type->close();
+      int closed=source_type->close();
+      if(closed==-1 && errno==ENOTSUP)
+        close_input_stream();
       }
 
     exit(EXIT_SUCCESS);

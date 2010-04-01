@@ -19,7 +19,7 @@
 #ifndef SOURCE_READER_HXX_
 # define SOURCE_READER_HXX_
 
-# include <os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 # include <string>
 
 /// Basic class to handle data sources

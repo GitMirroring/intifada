@@ -19,7 +19,7 @@
 #ifndef IMC_HXX_
 # define IMC_HXX_
 
-# include <intifada/os_wrappers/intifada-config.h>
+# include <intifada/intifada-config.h>
 # include <intifada/Exception.hxx>
 
 #if 0

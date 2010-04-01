@@ -18,7 +18,7 @@
 
 #ifndef OPTIONS_HXX_
 # define OPTIONS_HXX_
-# include <intifada/os_wrappers/intifada-config.h>
+# include <intifada/intifada-config.h>
 # include <set>
 # include <string>
 # include <intifada/Data_Field.hxx>

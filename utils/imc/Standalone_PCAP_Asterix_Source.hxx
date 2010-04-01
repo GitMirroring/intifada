@@ -19,7 +19,7 @@
 #ifndef STANDALONE_PCAP_ASTERIX_SOURCE_HXX_
 # define STANDALONE_PCAP_ASTERIX_SOURCE_HXX_
 
-# include <intifada/os_wrappers/intifada-config.h>
+# include <intifada/intifada-config.h>
 # include <Source_Reader.hxx>
 # include <string>
 # include <istream>
@@ -65,15 +65,6 @@ public:
      * @return 0 if source is opened
      */
     virtual int open();
-
-    /// Close source
-    /**
-     * After this call, source is closed and couldn't be accessed anymore
-     *
-     * @return -1 if something goes wrong
-     * @return 0 if source is opened
-     */
-    virtual int close();
 
     /// Read part source
     /**

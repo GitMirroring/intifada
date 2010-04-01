@@ -18,6 +18,7 @@
 
 #include <Dump_Item_Iterator.hxx>
 #include <intifada/Logger.hxx>
+#include <cstdlib>
 
 Dump_Item_Iterator::Dump_Item_Iterator(std::ostream& os):os_(os),strip_null_(true)
 {

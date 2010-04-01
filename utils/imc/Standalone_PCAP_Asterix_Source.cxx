@@ -51,12 +51,6 @@ int Standalone_PCAP_Asterix_Source::open()
     return read_global_header();
 }
 
-int Standalone_PCAP_Asterix_Source::close()
-{
-
-  return 0;
-}
-
 int Standalone_PCAP_Asterix_Source::read()
 {
   if(source_)
@@ -81,7 +75,7 @@ void Standalone_PCAP_Asterix_Source::operator()()
   op_(family_,os.str(),buf_,buf_size_,"PASS");
 }
 
-void Standalone_PCAP_Asterix_Source::register_mac_address(const std::string& mac)
+void Standalone_PCAP_Asterix_Source::register_mac_address(const std::string& /*mac*/)
 {
   //uint32_t mac=0;
 

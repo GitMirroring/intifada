@@ -19,7 +19,7 @@
 #ifndef PCAP_ASTERIX_SOURCE_HXX_
 # define PCAP_ASTERIX_SOURCE_HXX_
 
-# include <intifada/os_wrappers/intifada-config.h>
+# include <intifada/intifada-config.h>
 # include <Source_Reader.hxx>
 # include <string>
 
