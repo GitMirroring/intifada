@@ -34,17 +34,29 @@ stamp-map: $(top_builddir)/config.status
 		$(SHELL) ./config.status
 	echo timestamp > $@
 
+# Regenerate build-configuration.h with config.status whenever config.status changes.
+build_configuration.h: stamp-build-configuration
+
+stamp-build-configuration: $(top_builddir)/config.status
+	cd $(top_builddir) \
+		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/build_configuration.h \
+		$(SHELL) ./config.status
+	echo timestamp > $@
 
 intifada_platform_os_wrappers_includedir=@INTIFADA_PLATFORM_INCLUDEDIR@/os_wrappers
 
-intifada_platform_os_wrappers_include_HEADERS = \
+nodist_intifada_platform_os_wrappers_include_HEADERS = \
+	build_configuration.h \
 	intifada-config.h \
 	inttypes.h \
 	map.hxx
 
 DISTCLEANFILES=\
+	build_configuration.h \
+	intifada-config.h \
 	inttypes.h \
 	map.hxx \
+	stamp-build-configuration \
 	stamp-inttypes \
 	stamp-map
 	
