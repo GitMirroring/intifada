@@ -23,5 +23,6 @@ Name: intifada-uninstalled
 Description: ASTERIX encoding/decoding library
 Requires:
 Version: @VERSION@
-Libs: @abs_top_builddir@/intifada/libintifada.la
-Cflags: @EXPORTED_CXXFLAGS@ -I@abs_top_builddir@/intifada -I@abs_top_srcdir@
+# Libs: @abs_top_builddir@/intifada/libintifada.la
+Libs: -Wl,-rpath -Wl,@abs_top_builddir@/intifada/.libs @abs_top_builddir@/intifada/.libs/libintifada.so
+Cflags: @EXPORTED_CXXFLAGS@ -I@abs_top_builddir@ -I@abs_top_srcdir@
