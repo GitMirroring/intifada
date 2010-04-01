@@ -74,7 +74,7 @@ _EOF_
 _EOF_
 
 	# replace file only if contents are differents
-	cmp $tmpfile $outfile >/dev/null 2>&1 || cp $tmpfile $outfile
+	cmp $tmpfile $outfile >/dev/null 2>&1 || ( cp $tmpfile $outfile ; echo timestamp > $stampfile )
 	rm $tmpfile
 	
 ],[

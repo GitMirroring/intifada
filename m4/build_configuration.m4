@@ -24,9 +24,9 @@ AC_DEFUN([INTIFADA_BUILD_CONFIGURATION_H],
 # configuration file indicating if inlining functions was used during
 # compilation.
 # ----------------------------------------------------------------------
-AC_CONFIG_COMMANDS([intifada/build_configuration.h],[
-	outfile=intifada/build_configuration.h
-	stampfile=intifada/stamp-build_configuration
+AC_CONFIG_COMMANDS([intifada/os_wrappers/build_configuration.h],[
+	outfile=intifada/os_wrappers/build_configuration.h
+	stampfile=intifada/os_wrappers/stamp-build-configuration
 	tmpfile=${outfile}T
 	
 	echo creating $outfile
@@ -59,7 +59,7 @@ cat >> $tmpfile << _EOF_
 _EOF_
 
 # replace file only if contents are differents
-	cmp $tmpfile $outfile >/dev/null 2>&1 || cp $tmpfile $outfile
+	cmp $tmpfile $outfile >/dev/null 2>&1 || (cp $tmpfile $outfile ; echo timestamp > $stampfile)
 	rm $tmpfile
 ],[
 	intifada_inline=$intifada_inline
