@@ -242,6 +242,7 @@ AC_CONFIG_FILES([
     intifada-uninstalled.pc
     xmlintifada.pc
     xmlintifada-uninstalled.pc
+    intifada.doxy
 ])
 
 AC_OUTPUT
