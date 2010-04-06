@@ -57,8 +57,7 @@
 			<id name="V3R2__255" />
 		</family>
 		<family name="oir">
-			<id name="file_header" />
-			<id name="frame_header" />
+			<id name="oir_header" />
 		</family>
 	</families>
 	<record name="Monoradar target reports" cat="1" id="eurocontrol_V1_1__001">
@@ -9360,11 +9359,11 @@
 		</item>
 	</record>
 	
-	<record name="OIR file header" cat="1" id="file_header">
+	<record name="OIR file header" cat="1" id="oir_header">
 		<uap>
 			<frn num="20" reference="SPE"></frn>
 		</uap>
-		<item name="Reserved Expansion Field" reference="RE">
+		<item name="Reserved Expansion Field" reference="SPE">
 			<repetitive>
 				<properties>
 					<property>force_presence=false</property>
@@ -9372,25 +9371,7 @@
 					<property>length=1</property>
 				</properties>
 				<part type="uint8_T" name="BUF" start="1" size="8"></part>
-				</part>
 			</repetitive>
 		</item>
 	</record>
-	<record name="OIR frame header" cat="2" id="frame_header">
-		<uap>
-			<frn num="20" reference="SPE"></frn>
-		</uap>
-		<item name="Reserved Expansion Field" reference="RE">
-			<repetitive>
-				<properties>
-					<property>force_presence=false</property>
-					<property>indicatorlength=true</property>
-					<property>length=1</property>
-				</properties>
-				<part type="uint8_T" name="BUF" start="1" size="8"></part>
-				</part>
-			</repetitive>
-		</item>
-	</record>
-	
 </intifada>
