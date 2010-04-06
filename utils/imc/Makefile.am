@@ -27,8 +27,6 @@ imc_SOURCES= \
 	Check_Item_Iterator.cxx \
 	Check_Iterator.cxx \
 	Check_Operation.cxx \
-	Dump_Item_Iterator.cxx \
-	Dump_Iterator.cxx \
 	Dump_Operation.cxx \
 	Operation.cxx \
 	Options.cxx \
@@ -46,8 +44,6 @@ dist_noinst_HEADERS= \
         Check_Item_Iterator.hxx \
 		Check_Iterator.hxx \
         Check_Operation.hxx \
-        Dump_Item_Iterator.hxx \
-        Dump_Iterator.hxx \
         Dump_Operation.hxx \
         Operation.hxx \
         Options.hxx \

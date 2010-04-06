@@ -18,7 +18,7 @@
 
 #include <Dump_Operation.hxx>
 #include <intifada/Message.hxx>
-#include <Dump_Iterator.hxx>
+#include <intifada/Dump_Iterator.hxx>
 #include <iostream>
 
 Dump_Operation::Dump_Operation(intifada::Record_Repository* rep,const std::string& dump_type):inherited(rep),dump_type_(dump_type){}
@@ -42,7 +42,7 @@ int Dump_Operation::operator()(
 
   intifada::Stream::size_type s;
   s = msg.set_stream(m,0,msg_size);
-  Dump_Iterator cit(os);
+  intifada::Dump_Iterator cit(os);
   if(dump_type_=="ALL"){
     cit.dump_all();
   }

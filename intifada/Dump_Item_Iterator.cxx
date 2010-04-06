@@ -16,21 +16,21 @@
     along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <Dump_Item_Iterator.hxx>
+#include <intifada/Dump_Item_Iterator.hxx>
 #include <intifada/Logger.hxx>
 #include <cstdlib>
 
-Dump_Item_Iterator::Dump_Item_Iterator(std::ostream& os):os_(os),strip_null_(true)
+intifada::Dump_Item_Iterator::Dump_Item_Iterator(std::ostream& os):os_(os),strip_null_(true)
 {
 
 }
 
-void Dump_Item_Iterator::dump_all()
+void intifada::Dump_Item_Iterator::dump_all()
 {
   strip_null_=false;
 }
 
-int Dump_Item_Iterator::operator()(
+int intifada::Dump_Item_Iterator::operator()(
     const intifada::Stream::size_type&stream_pos
     ,const intifada::Stream::size_type& stream_size
     ,const intifada::Path_Name& full_name

@@ -144,7 +144,9 @@ libintifada_la_SOURCES= \
 	Integer.cxx \
 	String_Type.cxx \
 	Type_Repository.cxx \
-	Dynamic_Loader.cxx
+	Dynamic_Loader.cxx \
+	Dump_Item_Iterator.cxx \
+	Dump_Iterator.cxx
 
 libxmlintifada_la_SOURCES= \
     Configuration_XML_Reader.cxx
@@ -194,7 +196,10 @@ intifada_include_HEADERS = \
 	cintifada.h \
 	inttypes.h \
 	intifada-config.h \
-	build_configuration.h
+	build_configuration.h \
+	Dump_Item_Iterator.hxx \
+	Dump_Iterator.hxx
+	
 
 Map.hxx: @abs_top_builddir@/intifada/os_wrappers/map.hxx
 	cd $(top_builddir) \

@@ -16,37 +16,28 @@
     along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef DUMP_ITERATOR_HXX_
-# define DUMP_ITERATOR_HXX_
+#ifndef DUMP_ITEM_ITERATOR_HXX_
+# define DUMP_ITEM_ITERATOR_HXX_
 
-# include <intifada/Record_Iterator_List.hxx>
-# include <Dump_Item_Iterator.hxx>
+# include <intifada/Data_Field.hxx>
 
-class Dump_Iterator:public intifada::Record_Iterator
+namespace intifada
+{
+class Dump_Item_Iterator : public intifada::Data_Field::Functor
   {
   public:
-    Dump_Iterator(std::ostream& os);
-
+    Dump_Item_Iterator(std::ostream& os);
     void dump_all();
-    /// Called when a block began
-    virtual int operator()(uint8_t c);
 
-    /// virtual Call operator
-    /**
-     * Called when a record is encountered
-     *
-     * \param i record pointer
-     * \param b block id in message (first block in message id is 0)
-     * \param r record id in block (first record in block is 0)
-     */
     virtual int operator()(
-        intifada::Record_Iterator::record_type& i,
-        const intifada::Message::block_list_size_t& b,
-        const intifada::Block::record_list_size_t& r);
+        const intifada::Stream::size_type&stream_pos
+        ,const intifada::Stream::size_type& stream_size
+        ,const intifada::Path_Name& full_name
+        ,intifada::Type& t);
   private:
     std::ostream& os_;
-    Dump_Item_Iterator it_;
+    bool strip_null_;
+
   };
-
-
-#endif // DUMP_ITERATOR_HXX_
+}
+#endif // DUMP_ITEM_ITERATOR_HXX_
