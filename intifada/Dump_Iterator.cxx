@@ -28,17 +28,17 @@ void intifada::Dump_Iterator::dump_all()
   }
 /// Called when a block began
 int intifada::Dump_Iterator::operator()(uint8_t c)
-                                                {
+{
     os_ << "cat=" << (uint32_t) c << std::endl;
     return 0;
-                                                }
+}
 
 int intifada::Dump_Iterator::operator()(
     intifada::Record_Iterator::record_type& i,
     const intifada::Message::block_list_size_t& b,
     const intifada::Block::record_list_size_t& r)
-                                {
+{
     os_ << "\tblock=" << b << " record=" << r << std::endl;
     i.foreach(it_,intifada::Path_Name());
     return 0;
-                                }
+}
