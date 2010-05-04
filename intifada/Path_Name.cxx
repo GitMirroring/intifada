@@ -187,7 +187,7 @@ void intifada::Path_Name::split_path(const std::string& rhs)
     std::string::size_type bpart = 0;
     std::string::size_type epart = 0;
     while (pos != std::string::npos){
-      sep_pos = rhs.find_first_of('.', pos);
+      sep_pos = rhs.find_first_of(separator_, pos);
       bpart = pos;
       if (sep_pos != std::string::npos){
         epart = sep_pos;
