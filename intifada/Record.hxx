@@ -291,21 +291,6 @@ namespace intifada
         virtual void set_presence(const Path_Name& name,bool set)
         throw(Description_Field_Unknow_Exception);
 
-#if 0
-        /// get value
-        /**
-         * \param name of data item to get
-         * \return a reference on type
-         */
-        virtual const Type& operator()(const Path_Name& name)const;
-
-        /// get/set value
-        /**
-         * \param name of data item to get or set
-         * \return a reference on type
-         */
-        virtual Type& operator()(const Path_Name& name);
-#endif
         /// get value from asterix message
         /**
          * \param name name of data item to get
@@ -326,21 +311,6 @@ namespace intifada
          */
         virtual Type& get_value(const Path_Name& name);
 
-#if 0
-        /// get value from asterix message
-        /**
-         * \param name name of data item to get
-         * \param ret target variable
-         */
-        virtual void get_value(const Path_Name& name,intifada::Type& ret)const;
-
-        /// set value to asterix message
-        /**
-         * \param name name of data item to get
-         * \param ret source variable
-         */
-        virtual void set_value(const Path_Name& name,const intifada::Type& ret);
-#endif
         /// Clone the data field
         /**
          * Cloning is meaning only structure copy

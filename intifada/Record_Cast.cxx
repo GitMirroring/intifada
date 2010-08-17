@@ -27,15 +27,15 @@ intifada::Record_Cast::Copy_Data_Field_Functor::Copy_Data_Field_Functor(intifada
 
 int intifada::Record_Cast::Copy_Data_Field_Functor::operator()(const intifada::Stream::size_type&,const intifada::Stream::size_type&,const intifada::Path_Name& full_name,intifada::Type& t)
     {
-  clog("Copy_Data_Field_Functor") << "-->" << cendl;
+  clog("Copy_Data_Field_Functor") << "-->" << std::endl;
   intifada::Path_Name path_name=full_name.get_path();
 
   (*record_)(full_name)=t;
   record_->set_presence(path_name,true);
-  clog("Copy_Data_Field_Functor") << full_name << "=" << t.get_to_string() << cendl;
-  clog("Copy_Data_Field_Functor") << path_name << " presence=true" << cendl;
+  clog("Copy_Data_Field_Functor") << full_name << "=" << t.get_to_string() << std::endl;
+  clog("Copy_Data_Field_Functor") << path_name << " presence=true" << std::endl;
 
-  clog("Copy_Data_Field_Functor") << "<--" << cendl;
+  clog("Copy_Data_Field_Functor") << "<--" << std::endl;
   return 0;
     }
 

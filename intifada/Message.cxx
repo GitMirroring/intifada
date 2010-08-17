@@ -60,9 +60,9 @@ intifada::Stream::size_type intifada::Message::size()const
     Block*r=(*it);
     partial_size=r->size();
     s+=partial_size;
-    clog("size debug") << "\tblock size=" << partial_size << cendl;
+    clog("size debug") << "\tblock size=" << partial_size << std::endl;
   }
-  clog("size debug") << "message size=" << s << cendl;
+  clog("size debug") << "message size=" << s << std::endl;
   return s;
 }
 
@@ -79,7 +79,7 @@ const std::string& intifada::Message::get_family()const
 intifada::Stream::size_type intifada::Message::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m) DATA_SET_STREAM_THROW
   {
     // o is the offset from the start of the stream s. m is the maximum index
-    clog("size debug") << "Message::set_stream(0x"<<s<<","<<o<<","<< m << ")" << cendl;
+    clog("size debug") << "Message::set_stream(0x"<<s<<","<<o<<","<< m << ")" << std::endl;
     unsigned int stream_pos=o;
 
     while(stream_pos<m)
@@ -93,10 +93,10 @@ intifada::Stream::size_type intifada::Message::set_stream(const uint8_t *s, cons
           }
         stream_pos+=size;
         this->push_back(b);
-        clog("size debug") << "Message::set_stream:stream:size:"<<size << " pos=" << stream_pos << cendl;
+        clog("size debug") << "Message::set_stream:stream:size:"<<size << " pos=" << stream_pos << std::endl;
 
       }
-    clog("size debug") << "Message::set_stream:return:"<<stream_pos << cendl;
+    clog("size debug") << "Message::set_stream:return:"<<stream_pos << std::endl;
     return stream_pos;
   }
 

@@ -193,7 +193,8 @@ void intifada::Field_Specification_Data::set_frn(uint8_t f,bool s)
 
     uint8_t byte = Field_Specification_Manipulation::frn_to_byte(f);
     uint8_t offset = Field_Specification_Manipulation::frn_to_offset(f);
-    byte_stream_.resize(byte);
+    clog("Field_Specification_Data") << "set_frn: byte=" << (int)byte << " offset=" << (int) offset << std::endl;
+    byte_stream_.extend(byte);
     byte_stream_.set_bit(byte,offset,s);
   }
 
@@ -231,7 +232,7 @@ int
 intifada::Field_Specification_Data::set_presence(const std::string& item,bool p,const intifada::Data_Field* msg)
   {
     int status=this->get_frn(item,msg);
-
+    clog("Field_Specification_Data") << "set_presence(" << item << "," << p << ")--> get frn = " << status << std::endl;
     if(status!=-1){
       uint8_t frn=status;
       this->set_frn(frn,p);
@@ -282,7 +283,7 @@ void intifada::Field_Specification_Data::update()const
   // Start with the last byte and back to the first secondary part
   // not yet the last byte
   uint8_t last_byte = byte_stream_.size();
-  clog("Field_Specification_Data") << "(0x"<< this <<")fspec size=" << last_byte << cendl;
+  clog("Field_Specification_Data") << "(0x"<< this <<")fspec size=" << (int) last_byte << std::endl;
   if(last_byte > 0){
     --last_byte;
     // now, last byte is really the last byte
@@ -294,14 +295,14 @@ void intifada::Field_Specification_Data::update()const
 
   // Remove null parts if MAXSIZE is disabled
   uint8_t last_part = get_part(last_byte);
-  clog("Field_Specification_Data") << "fspec last part=" << last_part << cendl;
+  clog("Field_Specification_Data") << "fspec last part=" << (int) last_part << std::endl;
   if(maxsize_!=true){
     ++last_part;
     do{
       --last_part;
       // Removing all null parts
       if(is_part_null(last_part)==true){
-        clog("Field_Specification_Data") << "fspec last part null remove " << size_ << " bytes" << cendl;
+        clog("Field_Specification_Data") << "fspec last part null remove " << size_ << " bytes" << std::endl;
         byte_stream_.pop_back(size_);
       }else{
         break;
@@ -337,31 +338,31 @@ intifada::Field_Specification_Data::is_part_null(uint8_t part)const
 
 int intifada::Field_Specification_Data::foreach(Field_Specification_Functor& it,const intifada::Data_Field* msg,const Path_Name&sel)const
 {
-  clog("Field_Specification_Data") << "foreach byte_stream_.size()=" << byte_stream_.size() << " sel=" << sel << cendl;
+  clog("Field_Specification_Data") << "foreach byte_stream_.size()=" << byte_stream_.size() << " sel=" << sel << std::endl;
   int total_size=0;
   int partial_size=0;
   // update FX information
   update();
   // First loop walking
   for(Stream::size_type size=0;size<byte_stream_.size();++size){
-    clog("Field_Specification_Data") << this << ":" << size << cendl;
+    clog("Field_Specification_Data") << this << ":" << size << std::endl;
     uint8_t b = byte_stream_[size];
     for(uint8_t o = 7;o>0;--o){
       if((b & (1<<o)) != 0){
-        clog("Field_Specification_Data") << this << ":bit " << (int)o << " set" << cendl;
+        clog("Field_Specification_Data") << this << ":bit " << (int)o << " set" << std::endl;
         uint8_t uap_bit=Field_Specification_Manipulation::offset_bit_to_bit(size+1,o+1);
         Path_Name uap_id = uap_->get(uap_bit,msg);
-        clog("Field_Specification_Data") << "uap_id="<<uap_id<<cendl;
+        clog("Field_Specification_Data") << "uap_id="<<uap_id<<std::endl;
         //if(sel.empty()==true || sel==uap_id){
-          clog("Field_Specification_Data") << this << ":reverse order:" << reversefrnorder_.string_value() << " force presence:" << forceitempresence_.string_value() << cendl;
+          clog("Field_Specification_Data") << this << ":reverse order:" << reversefrnorder_.string_value() << " force presence:" << forceitempresence_.string_value() << std::endl;
           if((reversefrnorder_==true)||(forceitempresence_==true)){
             //if(compound_==true){
             uap_id=Path_Name(compound_name_)+uap_id;
           }
-          clog("Field_Specification_Data") << "foreach():it(" << uap_id << ")" << cendl;
+          clog("Field_Specification_Data") << "foreach():it(" << uap_id << ")" << std::endl;
           partial_size=it(uap_id);
         //}
-        clog("Field_Specification_Data") << "foreach():partial size="<<partial_size<< cendl;
+        clog("Field_Specification_Data") << "foreach():partial size="<<partial_size<< std::endl;
         if(partial_size>0){
           total_size+=partial_size;
         }else if(partial_size==-1){
@@ -370,7 +371,7 @@ int intifada::Field_Specification_Data::foreach(Field_Specification_Functor& it,
       }
     }
   }
-  clog("Field_Specification_Data") << "<--foreach" << cendl;
+  clog("Field_Specification_Data") << "<--foreach" << std::endl;
   return total_size;
 }
 

@@ -86,6 +86,13 @@ namespace intifada
        * \param new_size extend (or shrink) internal vector
        */
       void resize(size_type new_size);
+    public:
+      /// Extend internal vector as necessary
+      /**
+       *
+       * @param new_size size to extend vector if necessary
+       */
+      void extend(size_type new_size);
 
       void clear();
 

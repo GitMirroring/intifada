@@ -63,7 +63,7 @@ intifada::Data_Field_Characteristics::operator=(const Data_Field_Characteristics
 
 intifada::Data_Field_Characteristics::~Data_Field_Characteristics()
   {
-    clog("Memory_Allocation") << "0x" << this << ":release Data_Field_Characteristics" << cendl;
+    clog("Memory_Allocation") << "0x" << this << ":release Data_Field_Characteristics" << std::endl;
     if(ti_!=NULL)
       {
         delete ti_;

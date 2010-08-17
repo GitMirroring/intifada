@@ -41,13 +41,13 @@ intifada::Condition::Condition(
 
     bool intifada::Condition::operator()(const intifada::Data_Field* msg)const
     {
-      clog("Condition") << "operator()():" << cendl;
+      clog("Condition") << "operator()():" << std::endl;
       const intifada::Type &pvalue=(*msg)(data_item_);
-      clog("Condition") << "operator()():" << data_item_<<"=" << pvalue.get_to_string() << cendl;
+      clog("Condition") << "operator()():" << data_item_<<"=" << pvalue.get_to_string() << std::endl;
       bool ret=false;
 
           ret=pvalue.get_to_string()==svalue_;
-          clog("Condition") << "operator()():"<< pvalue.get_to_string() << "==" << svalue_ << "=" << ret << cendl;
+          clog("Condition") << "operator()():"<< pvalue.get_to_string() << "==" << svalue_ << "=" << ret << std::endl;
 
       return ret;
     }

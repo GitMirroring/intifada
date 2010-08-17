@@ -33,7 +33,7 @@ intifada::Block::Block(const intifada::Record_Repository* rep, const std::string
   record_reference_(NULL),
   records_()
 {
-  clog("Memory_Allocation") << "allocate Block for " << family << cendl;
+  clog("Memory_Allocation") << "allocate Block for " << family << std::endl;
   // Deferred record reference as we don't know yet the block category.
 
 }
@@ -45,13 +45,13 @@ intifada::Block::Block(const intifada::Record_Repository* rep, const std::string
   record_reference_(NULL),
   records_()
 {
-  clog("Memory_Allocation") << "allocate Block for " << family << ":" << (int)c << cendl;
+  clog("Memory_Allocation") << "allocate Block for " << family << ":" << (int)c << std::endl;
   set_record_reference(-1,category_);
 }
 
 intifada::Block::~Block()
 {
-  clog("Memory_Allocation") << "release Block" << cendl;
+  clog("Memory_Allocation") << "release Block" << std::endl;
   this->clear();
 }
 
@@ -80,7 +80,7 @@ intifada::Block::size()const
     Record*r=(*it);
     partial_size=r->size();
     s+=partial_size;
-    clog("size debug") << "\t\trecord size=" << partial_size << " (" << s << ")" << cendl;
+    clog("size debug") << "\t\trecord size=" << partial_size << " (" << s << ")" << std::endl;
   }
   return s;
 }
@@ -100,7 +100,7 @@ intifada::Record* intifada::Block::get_new_record()const
 intifada::Stream::size_type intifada::Block::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
   DATA_SET_STREAM_THROW
 {
-  clog("size debug") << "Block::set_stream(0x"<<s<<","<<o<<","<< m << ")" << cendl;
+  clog("size debug") << "Block::set_stream(0x"<<s<<","<<o<<","<< m << ")" << std::endl;
   // o is the offset from the start of the stream s. m is the total stream size
 
   // structure block is following: CAT (1byte) LEN  (2bytes)
@@ -120,14 +120,14 @@ intifada::Stream::size_type intifada::Block::set_stream(const uint8_t *s, const 
     }
   while(stream_pos<block_end_size)
     {
-      clog("size debug") << "Block::set_stream:block end="<<block_end_size << cendl;
+      clog("size debug") << "Block::set_stream:block end="<<block_end_size << std::endl;
       Record *r= get_new_record();
       assert(r!=NULL);
       int size= r->set_stream(s,stream_pos,block_end_size);
 
       block_writed_size+=size;
       stream_pos+=size;
-      clog("size debug") << "Block::set_stream:new pos="<<stream_pos << cendl;
+      clog("size debug") << "Block::set_stream:new pos="<<stream_pos << std::endl;
       this->push_back(r);
     }
   return block_writed_size;

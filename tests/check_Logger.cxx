@@ -23,6 +23,6 @@ int main()
   {
     clog.insert_mask("UAP");
     clog.insert_mask("FRN");
-    clog("FRN") << 45 << " " << std::hex << 34 << cendl;
+    clog("FRN") << 45 << " " << std::hex << 34 << std::endl;
     exit(EXIT_SUCCESS);
   }

@@ -73,7 +73,7 @@ intifada::Record::Field_Iterator_Writer::Field_Iterator_Writer(data_field_map_t&
 
 int intifada::Record::Field_Iterator_Writer::operator()(const Path_Name& name)
   {
-    clog("Record") << "Field_Iterator_Writer::operator()(" << name << ")" << cendl;
+    clog("Record") << "Field_Iterator_Writer::operator()(" << name << ")" << std::endl;
     // Get associated pointer
 
     Path_Name lastpart;
@@ -83,14 +83,14 @@ int intifada::Record::Field_Iterator_Writer::operator()(const Path_Name& name)
     Data_Field *df=find_data_field(lastpart);
     Stream::size_type writed_size=0;
     if(df!=NULL){
-      clog("size debug") << "Field_Iterator_Writer::set_stream(0x"<<s_<<","<<offset_<<","<< total_size_ << ")" << cendl;
+      clog("size debug") << "Field_Iterator_Writer::set_stream(0x"<<s_<<","<<offset_<<","<< total_size_ << ")" << std::endl;
       writed_size = df->set_stream(s_,offset_,total_size_);
-      clog ("stream pos") << name << ":pos=" << std::dec << offset_ << " size=" << writed_size << cendl;
+      clog ("stream pos") << name << ":pos=" << std::dec << offset_ << " size=" << writed_size << std::endl;
       if(writed_size==0){
         // throw an exception as a record couldn't have a null size
         throw Parsing_Input_Record_Length_Exception(name,0);
       }
-      clog("size debug") << "Field_Iterator_Writer::wrote:" << writed_size << cendl;
+      clog("size debug") << "Field_Iterator_Writer::wrote:" << writed_size << std::endl;
       offset_+=writed_size;
     }else{
       throw Description_Field_Unknow_Exception(name);
@@ -109,7 +109,7 @@ intifada::Record::Field_Iterator_Reader::Field_Iterator_Reader(const data_field_
 
 int intifada::Record::Field_Iterator_Reader::operator()(const Path_Name& name)
   {
-    clog("Record") << "Field_Iterator_Reader::operator()(" << name << ")" << cendl;
+    clog("Record") << "Field_Iterator_Reader::operator()(" << name << ")" << std::endl;
     // Get associated pointer
     Path_Name lastpart=name.get_back();
     const Data_Field *df=find_data_field(lastpart);
@@ -141,7 +141,7 @@ int intifada::Record::Field_Iterator_Size::operator()(const Path_Name& name)
                         }else{
                           throw Description_Field_Unknow_Exception(name);
                         }
-                        clog("size debug") << "\t\t\t" << name << " size=" << read_size << cendl;
+                        clog("size debug") << "\t\t\t" << name << " size=" << read_size << std::endl;
                         return read_size;
                       }
 
@@ -155,7 +155,7 @@ int intifada::Record::Foreach_Field_Iterator::operator()(const Path_Name& name)
                         Path_Name back=name.get_back();
                         Data_Field *df=find_data_field(back);
 
-                        clog("Foreach_Field_Iterator") << "operator()(" << name << "=" << df << ")" << cendl;
+                        clog("Foreach_Field_Iterator") << "operator()(" << name << "=" << df << ")" << std::endl;
                         if(df!=NULL){
                           df->foreach(it_,name);
                         }else{
@@ -192,7 +192,7 @@ intifada::Record::Record():
   ,compound_(false)
   ,basicexplicit_(false)
   ,indicatorlength_(false){
-    clog("Memory_Allocation") << "0x" << this << ":allocate Record" << cendl;
+    clog("Memory_Allocation") << "0x" << this << ":allocate Record" << std::endl;
     this->register_property("compound",compound_);
     this->register_property("basicexplicit",basicexplicit_);
     this->register_property("indicatorlength",indicatorlength_);
@@ -210,7 +210,7 @@ intifada::Record::Record(const Path_Name& compound_name):
   ,compound_(false)
   ,basicexplicit_(false)
   ,indicatorlength_(false){
-    clog("Memory_Allocation") << "0x" << this << ":allocate Record(" << compound_name << ")" << cendl;
+    clog("Memory_Allocation") << "0x" << this << ":allocate Record(" << compound_name << ")" << std::endl;
     this->register_property("compound",compound_);
     this->register_property("basicexplicit",basicexplicit_);
     this->register_property("indicatorlength",indicatorlength_);
@@ -228,7 +228,7 @@ intifada::Record::Record(uint8_t max_size,const Path_Name& compound_name):
   ,compound_(false)
   ,basicexplicit_(false)
   ,indicatorlength_(false){
-    clog("Memory_Allocation") << "0x" << this << ":allocate Record(" << (int)max_size << "," << compound_name << ")" << cendl;
+    clog("Memory_Allocation") << "0x" << this << ":allocate Record(" << (int)max_size << "," << compound_name << ")" << std::endl;
     this->register_property("compound",compound_);
     this->register_property("basicexplicit",basicexplicit_);
     this->register_property("indicatorlength",indicatorlength_);
@@ -262,7 +262,7 @@ intifada::Record::Record(const Record&rhs):
 
 intifada::Record::~Record()
   {
-    clog("Memory_Allocation") << "0x" << this << ":release Record" << cendl;
+    clog("Memory_Allocation") << "0x" << this << ":release Record" << std::endl;
     this->clear();
   }
 
@@ -313,7 +313,7 @@ intifada::Stream::size_type intifada::Record::size()const
     size+=1;
   }
 
-  clog("size debug") << "\t\t\tfspec size=" << size << cendl;
+  clog("size debug") << "\t\t\tfspec size=" << size << std::endl;
   Field_Iterator_Size d(dl_);
   Stream::size_type partial_size = fspec_.foreach(d,this);
   return size+partial_size;
@@ -370,13 +370,13 @@ intifada::Record::insert(const Path_Name& name,const std::string& longname,Data_
 intifada::Stream::size_type intifada::Record::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
 DATA_SET_STREAM_THROW
   {
-  clog("Record") << "Record::set_stream(0x"<<s<<","<<o<<","<< m << ")" << cendl;
+  clog("Record") << "Record::set_stream(0x"<<s<<","<<o<<","<< m << ")" << std::endl;
   // Setting fspec part of record field if isn't an explicit stream
   Stream::size_type size=0;
   Stream::size_type offset=o;
   if(indicatorlength_==true)
     {
-    clog("Record")<<"indicator length true"<< cendl;
+    clog("Record")<<"indicator length true"<< std::endl;
     // Ignoring indicator length. It isn't used because we know structure field
     offset+=1;
   }
@@ -389,14 +389,14 @@ DATA_SET_STREAM_THROW
 
     }*/
   size = fspec_.set_stream(s,offset,m);
-  clog("size debug") << "Record::set_stream:fspec size="<<size<<cendl;
+  clog("size debug") << "Record::set_stream:fspec size="<<size<<std::endl;
   offset+=size;
   Field_Iterator_Writer d(dl_,s,offset,m);
 
   Stream::size_type partial_size= fspec_.foreach(d,this);
 
-  clog("size debug") << "Record::set_stream:record size="<<partial_size<<cendl;
-  clog("Record")<<"<--set_stream"<< cendl;
+  clog("size debug") << "Record::set_stream:record size="<<partial_size<<std::endl;
+  clog("Record")<<"<--set_stream"<< std::endl;
   return partial_size+size;
 }
 
@@ -435,7 +435,7 @@ throw(Description_Field_Unknow_Exception){
     presence=fspec_.get_presence(part,this);
   }else{
     Data_Field *df=get_subfield(part);
-    clog("Record") << "get_presence("<<name<<"):"<<part<< "=" << df << " (" << subpart<< ")"<<cendl;
+    clog("Record") << "get_presence("<<name<<"):"<<part<< "=" << df << " (" << subpart<< ")"<<std::endl;
     presence=df->get_presence(subpart);
   }
   return presence;
@@ -448,24 +448,25 @@ throw(Description_Field_Unknow_Exception){
   subpart.pop_front();
 
   if( (set==true)||((set==false)&&(subpart.empty()!=false))){
+    clog("Record") << "fspec_.set_presence(" << part << "," << set << ")" << std::endl;
     fspec_.set_presence(part,set,this);
   }
   if(subpart.empty()!=true){
     Data_Field *df=get_subfield(part);
-    clog("Record") << "set_presence("<<name<<","<<set<<"):"<<part<< "=" << df << " (" << subpart<< ")"<<cendl;
+    clog("Record") << "set_presence("<<name<<","<<set<<"):"<<part<< "=" << df << " (" << subpart<< ")"<<std::endl;
     df->set_presence(subpart,set);
   }
 }
 
 const intifada::Type& intifada::Record::get_value(const Path_Name& name)const
 {
-  clog("Record") << "get_value(" << name << ")-->" << cendl;
+  clog("Record") << "get_value(" << name << ")-->" << std::endl;
   Path_Name subpart=name;
   std::string part=subpart.get_front();
   subpart.pop_front();
 
   Data_Field *df=get_subfield(part);
-  clog("Record") << "\tpart="<<part<<",datafield=0x"<<df<<cendl;
+  clog("Record") << "\tpart="<<part<<",datafield=0x"<<df<<std::endl;
   const Type*ret=NULL;
 
   if(df != NULL){
@@ -474,23 +475,24 @@ const intifada::Type& intifada::Record::get_value(const Path_Name& name)const
     }else{
 
       bool f = this->get_presence(name);
+//#warning "Potential problem with concurrent runnings"
       presence_=f;
       ret=&presence_;
     }
   }else{}
-  clog("Record") << "<--get_value(" << name << ")" << cendl;
+  clog("Record") << "<--get_value(" << name << ")" << std::endl;
   return *ret;
 }
 
 intifada::Type& intifada::Record::get_value(const Path_Name& name)
 {
-  clog("Record") << "get_value(" << name << ")-->" << cendl;
+  clog("Record") << "get_value(" << name << ")-->" << std::endl;
   Path_Name subpart=name;
   std::string part=subpart.get_front();
   subpart.pop_front();
 
   Data_Field *df=get_subfield(part);
-  clog("Record") << "\tpart="<<part<<",datafield=0x"<<df<<cendl;
+  clog("Record") << "\tpart="<<part<<",datafield=0x"<<df<<std::endl;
   Type*ret=NULL;
 
   if(df != NULL){
@@ -505,7 +507,7 @@ intifada::Type& intifada::Record::get_value(const Path_Name& name)
   }else{
     throw Description_Field_Unknow_Exception(name);
   }
-  clog("Record") << "<--get_value(" << name << ")" << cendl;
+  clog("Record") << "<--get_value(" << name << ")" << std::endl;
   return *ret;
 }
 

@@ -165,7 +165,7 @@ int intifada::Configuration_XML_Reader::process_node(intifada::Record*&r,xmlNode
         reference_=reference;
 
         std::string forcepresence=get_attribute(cur_node,"forcepresence");
-        clog("Configuration_XML_Reader") << "item:"<<reference_<<cendl;
+        clog("Configuration_XML_Reader") << "item:"<<reference_<<std::endl;
         this->create_item(name,reference_,forcepresence);
       }else if(type==XML_READER_TYPE_END_ELEMENT){
         //reference_.pop_back();
@@ -280,7 +280,7 @@ std::string intifada::Configuration_XML_Reader::get_attribute(xmlNodePtr node,co
       ret=std::string((const char *)attribute_value);
       xmlFree(attribute_value);
     }
-    clog("Configuration_XML_Reader") << "get_attribute("<< an << "):<"<< ret << ">" << cendl;
+    clog("Configuration_XML_Reader") << "get_attribute("<< an << "):<"<< ret << ">" << std::endl;
     return ret;
   }
 
@@ -296,7 +296,7 @@ std::string intifada::Configuration_XML_Reader::get_text(xmlNodePtr node)
       ret=reinterpret_cast<const char*>(value);
       xmlFree(value);
     }
-    clog("Configuration_XML_Reader") << "get_text("<< (char *)node->name << "):<"<< ret << ">" << cendl;
+    clog("Configuration_XML_Reader") << "get_text("<< (char *)node->name << "):<"<< ret << ">" << std::endl;
     return ret;
   }
 

@@ -172,7 +172,7 @@ void intifada::String_Type::set_from_stream(Stream::const_reverse_iterator b,int
   {
     clog("String_Type")
       << "set_from_stream("<< this << ":"
-      << stream_coding_.string_value() <<"):" << std::dec << start << "," << size << cendl;
+      << stream_coding_.string_value() <<"):" << std::dec << start << "," << size << std::endl;
 
     int char_start=start-1;
     int char_total=size/static_cast<int>(stream_character_size_);
@@ -187,7 +187,7 @@ void intifada::String_Type::set_from_stream(Stream::const_reverse_iterator b,int
         << "set_from_stream:loop:" << std::dec << char_start << ","
         << static_cast<int>(stream_character_size_) <<":" << std::hex << (int)c
         << "->" << this->internal_character_representation(c)
-        << cendl;
+        << std::endl;
       value+=this->internal_character_representation(c);
       char_start+=static_cast<int>(stream_character_size_);
     }
@@ -195,7 +195,7 @@ void intifada::String_Type::set_from_stream(Stream::const_reverse_iterator b,int
     for(std::string::reverse_iterator it=value.rbegin();it!=value.rend();++it){
       value_+=(*it);
     }
-    clog("String_Type") << "set_from_stream:<" << value_ << ">" << cendl;
+    clog("String_Type") << "set_from_stream:<" << value_ << ">" << std::endl;
     return;
   }
 

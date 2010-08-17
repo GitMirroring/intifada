@@ -91,7 +91,7 @@ intifada::Repetitive_Length_Data_Field::~Repetitive_Length_Data_Field()
 intifada::Stream::size_type intifada::Repetitive_Length_Data_Field::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
 throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
       {
-        clog("Repetitive_Length_Data_Field") << "set_stream(" << (void*) s << ",0x"<< std::hex << o <<",Ox" << std::hex << m << ")" << cendl;
+        clog("Repetitive_Length_Data_Field") << "set_stream(" << (void*) s << ",0x"<< std::hex << o <<",Ox" << std::hex << m << ")" << std::endl;
         byte_stream_.clear();
 
         Stream::size_type read_size=0;
@@ -133,7 +133,7 @@ throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
         for(uint8_t i=1;i<=total_size;++i)
           {
             ++read_size;
-            clog("Repetitive_Length_Data_Field") << "set_stream:0x" << std::hex << s[o+i] << cendl;
+            clog("Repetitive_Length_Data_Field") << "set_stream:0x" << std::hex << s[o+i] << std::endl;
             byte_stream_.push_back(s[o+i]);
           }
         byte_stream_.set_stream_position(o,read_size);
@@ -163,7 +163,7 @@ throw(Parsing_Output_Length_Exception)
         // Looping on sub parts
         for(uint8_t idx=0;idx < byte_stream_.size();++idx){
           ++write_size;
-          clog("Repetitive_Length_Data_Field") << "get_stream:0x" << std::hex << byte_stream_[idx] << cendl;
+          clog("Repetitive_Length_Data_Field") << "get_stream:0x" << std::hex << byte_stream_[idx] << std::endl;
           s[o+idx+1]=byte_stream_[idx];
         }
         byte_stream_.set_stream_position(o,write_size);

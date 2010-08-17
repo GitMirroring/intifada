@@ -61,7 +61,7 @@ intifada::User_Application_Profile::~User_Application_Profile()
 int intifada::User_Application_Profile::insert(int frn,const Path_Name& item,Condition_List::size_type cond_idx)
   {
     frn=this->get_uap_representation(frn);
-    clog("User_Application_Profile") << "insert(" << frn << "," << item << "," << cond_idx << ")" << cendl;
+    clog("User_Application_Profile") << "insert(" << frn << "," << item << "," << cond_idx << ")" << std::endl;
     // if(conds_==NULL) return -1;
     // insert insto string map
     // locate item
@@ -104,7 +104,7 @@ int intifada::User_Application_Profile::insert(int frn,const Path_Name& item,Con
 int intifada::User_Application_Profile::insert(int frn,const Path_Name& item)
   {
     frn=this->get_uap_representation(frn);
-    clog("User_Application_Profile") << "this=0x"<<this << " insert(" << frn << "," << item << ")" << cendl;
+    clog("User_Application_Profile") << "this=0x"<<this << " insert(" << frn << "," << item << ")" << std::endl;
 
     string_uap_iterator_t sit=su_.find(item);
     if(sit!=su_.end()){

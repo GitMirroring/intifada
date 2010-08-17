@@ -253,7 +253,7 @@ intifada::Configuration_Reader::create_record(
 )
   {
     r=new intifada::Record;
-    clog("Configuration_Reader") << "create_record (0x << " << std::hex << (unsigned int)r << cendl;
+    clog("Configuration_Reader") << "create_record (0x << " << std::hex << (unsigned int)r << std::endl;
     r->set_identity(name,id,category);
     rep_->insert(r,name,id,category);
   }
@@ -264,15 +264,15 @@ intifada::Record* intifada::Configuration_Reader::create_compound(
 )
   {
 
-    clog("Configuration_Reader") << "->create_compound" << cendl;
+    clog("Configuration_Reader") << "->create_compound" << std::endl;
     intifada::Record *c=new intifada::Record(length,current_item_);
     // c->setf(intifada::Record::COMPOUND);
     c->set_property("compound","true");
-    clog("Configuration_Reader") << "create_compound:new this=" << c << " <" << (uint16_t)length<<"," << current_item_ << ">" << cendl;
+    clog("Configuration_Reader") << "create_compound:new this=" << c << " <" << (uint16_t)length<<"," << current_item_ << ">" << std::endl;
     // c->set_forcepresence(current_forcepresence_);
     c->set_property("force_presence",current_forcepresence_);
     r->insert(current_item_,current_item_longname_,c);
-    clog("Configuration_Reader") << "<-create_compound" << cendl;
+    clog("Configuration_Reader") << "<-create_compound" << std::endl;
     return c;
   }
 
@@ -294,7 +294,7 @@ intifada::Record* intifada::Configuration_Reader::create_explicit(intifada::Reco
     intifada::Record *c=new intifada::Record(current_item_);
     // c->setf(intifada::Record::BASICEXPLICIT);
     c->set_property("basicexplicit","true");
-    clog("Configuration_Reader") << "create_explicit:new this=" << c << current_item_ << cendl;
+    clog("Configuration_Reader") << "create_explicit:new this=" << c << current_item_ << std::endl;
 
     r->insert(current_item_,current_item_longname_,c);
     return c;
@@ -306,7 +306,7 @@ intifada::Configuration_Reader::create_uap(
     const std::string& result
 )
   {
-    clog("Configuration_Reader") << "create_uap:if=" << func << " value=" << result << cendl;
+    clog("Configuration_Reader") << "create_uap:if=" << func << " value=" << result << std::endl;
 
     if(func.empty()!=true){
       current_condition_=new intifada::Condition(func,result);
@@ -326,7 +326,7 @@ intifada::Configuration_Reader::create_frn(
     clog("Configuration_Reader")
     << "create_frn " << std::dec << int(frn)
     << " " << lastpartitem << " (for 0x" << std::hex << (unsigned int)r << ")"
-    << cendl;
+    << std::endl;
     if(current_condition_!=NULL){
       r->insert(frn,lastpartitem,current_condition_);
     }else{
@@ -372,7 +372,7 @@ void intifada::Configuration_Reader::create_extended(intifada::Record*r)
 void
 intifada::Configuration_Reader::create_repetitive(intifada::Record*r)
   {
-    clog("Configuration_Reader") << "create_repetitive " << current_item_ << cendl;
+    clog("Configuration_Reader") << "create_repetitive " << current_item_ << std::endl;
     Repetitive_Length_Data_Field *item=new Repetitive_Length_Data_Field;
     // if(sf=="length"){
     //item->setf(Repetitive_Length_Data_Field::INDICATORLENGTH);

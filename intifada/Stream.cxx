@@ -41,7 +41,15 @@ intifada::Stream::~Stream()
 
 void intifada::Stream::resize(size_type new_size)
 {
-  t_.resize(new_size);
+    t_.resize(new_size);
+}
+
+void intifada::Stream::extend(size_type new_size)
+{
+  if(t_.size() < new_size)
+      {
+      this->resize(new_size);
+      }
 }
 
 /// bit modificator by byte and offset

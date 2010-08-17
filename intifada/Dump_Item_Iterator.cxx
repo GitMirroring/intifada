@@ -36,7 +36,7 @@ int intifada::Dump_Item_Iterator::operator()(
     ,const intifada::Path_Name& full_name
     ,intifada::Type& t)
     {
-  clog("Check_Item_Iterator") << "-->" << cendl;
+  clog("Check_Item_Iterator") << "-->" << std::endl;
   intifada::Path_Name path_name=full_name.get_path();
 
   try{

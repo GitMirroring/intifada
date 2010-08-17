@@ -61,12 +61,12 @@ int intifada::Configuration_Internal_Reader::parse(Record_Repository*rep)
         int call_status=0;
         if((*it).first=="create_family")
           {
-            clog("Configuration_Internal_Reader") << "this->create_family(\""<<(*it).second<<"\")"<<cendl;
+            clog("Configuration_Internal_Reader") << "this->create_family(\""<<(*it).second<<"\")"<<std::endl;
             this->create_family((*it).second);
           }
         else if((*it).first=="create_family_id")
           {
-            clog("Configuration_Internal_Reader") << "this->create_family_id(\""<<(*it).second<<"\")"<<cendl;
+            clog("Configuration_Internal_Reader") << "this->create_family_id(\""<<(*it).second<<"\")"<<std::endl;
             this->create_family_id((*it).second);
           }
         else if((*it).first=="create_record_desc")
@@ -272,7 +272,7 @@ int intifada::Configuration_Internal_Reader::create_record_call(intifada::Record
             this->find_arg(DESC,desc);
             this->find_arg(ID,id);
             this->find_arg(CAT,cat);
-            clog("Configuration_Internal_Reader") << "this->create_record(r,\""<<desc<<"\",\""<<id<<"\"," << static_cast<int>(cat)<<")"<<cendl;
+            clog("Configuration_Internal_Reader") << "this->create_record(r,\""<<desc<<"\",\""<<id<<"\"," << static_cast<int>(cat)<<")"<<std::endl;
             this->create_record(r,desc,id,cat);
             last_call_status_=true;
             args_.clear();

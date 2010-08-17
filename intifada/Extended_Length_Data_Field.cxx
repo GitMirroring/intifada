@@ -169,10 +169,10 @@ intifada::Extended_Length_Data_Field::Update_Stream_Functor::Update_Stream_Funct
       Stream::size_type read_size=0;
       Stream::size_type stream_pos=o;
 
-      clog("Extended_Length_Data_Field") << "set_stream(" << (void*) s << ",0x"<< std::hex << o <<",Ox" << std::hex << m << ")" << cendl;
-      clog("Extended_Length_Data_Field") << "\tprimary=" << primary_.string_value() << cendl;
-      clog("Extended_Length_Data_Field") << "\tsecondaries=" << secondaries_.string_value() << cendl;
-      clog("Extended_Length_Data_Field") << "\trepetitive=" << repetitive_.string_value() << cendl;
+      clog("Extended_Length_Data_Field") << "set_stream(" << (void*) s << ",0x"<< std::hex << o <<",Ox" << std::hex << m << ")" << std::endl;
+      clog("Extended_Length_Data_Field") << "\tprimary=" << primary_.string_value() << std::endl;
+      clog("Extended_Length_Data_Field") << "\tsecondaries=" << secondaries_.string_value() << std::endl;
+      clog("Extended_Length_Data_Field") << "\trepetitive=" << repetitive_.string_value() << std::endl;
 
 
       // first part acquisition
