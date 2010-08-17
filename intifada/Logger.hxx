@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009-2010  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -28,25 +28,61 @@
 
 class Logger
   {
-private:
+public:
   typedef std::set<std::string> strings_mask_type;
+private:
+
   typedef strings_mask_type::const_iterator strings_mask_const_iterator_type;
 public:
   Logger(std::ostream &os);
 static Logger& instance(std::ostream &os);
 
+/// insert a mask
+/**
+ * insert a mask in the log system. corresponding Logger("mask") will be displayed.
+ * More than one mask could be set at one time using '|' as separator
+ * @param m mask(s) to display
+ * @return number of set masks
+ */
   int insert_mask(const std::string& m);
+
+  /// remove a mask
+  /**
+   * remove a mask in the log system. corresponding Logger("mask") will be not displayed.
+   * More than one mask could be unset at one time using '|' as separator
+   * @param m mask(s) to undisplay
+   * @return number of unset masks
+   */
+  int remove_mask(const std::string& m);
+
+  /// Get a constant reference on active masks
+  /**
+   *
+   * @return constant reference on active masks
+   */
+  const strings_mask_type& get_masks()const;
+
+  /// Clear all masks
+  void clear_mask();
+
+  /// Check if a mask is active
+  /**
+   *
+   * @param m mask to check presence
+   * @return true if m is present, false otherwise
+   */
+  bool is_present(const std::string& m)const;
 
   Logger& operator()(const std::string& n);
 
-  Logger & operator<< (int n);
-
-  Logger & operator<< (const char* n);
+  template <typename T>
+  Logger & operator<< (const T& n);
 
   Logger & operator<< (const std::string& n);
 
-  Logger & operator<< (const void* n);
+  Logger & operator<< (const char* n);
 
+  Logger & operator<< (int n);
 
   Logger& operator<<(std::ostream& (*pf)(std::ostream&));
 
@@ -70,20 +106,16 @@ private:
 
   };
 
-Logger& cendl(Logger& os);
-
-Logger& cend(Logger& os);
-
-//class nifty_counter {
-//    static int count;
-//public:
-//    nifty_counter();
-//    ~nifty_counter();
-//};
-
-Logger& cendl(Logger& os);
-
-Logger& cend(Logger& os);
+template <typename T>
+Logger & Logger::operator<< (const T& n)
+  {
+#ifndef NDEBUG
+    if(pos_!=NULL && display_!=false) (*pos_)<<n;
+#else
+    UNUSED_ARG(n);
+#endif
+    return *this;
+  }
 
 //extern Logger clog;
 #define clog Logger::instance(std::cout)

@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009-2010  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -38,6 +38,7 @@ Logger& Logger::instance(std::ostream &os)
 
 int Logger::insert_mask(const std::string& m)
   {
+  int ret=0;
 #ifndef NDEBUG
     strings_mask_type filter;
     split(filter,m);
@@ -45,13 +46,60 @@ int Logger::insert_mask(const std::string& m)
       const std::string &f=(*it);
       if(f.empty()!=true){
         mask_.insert(f);
+        ++ret;
       }
     }
 #else
     UNUSED_ARG(m);
 #endif
-    return 0;
+    return ret;
   }
+
+int Logger::remove_mask(const std::string& m)
+{
+  int ret=0;
+#ifndef NDEBUG
+    strings_mask_type filter;
+    split(filter,m);
+    for(strings_mask_const_iterator_type it=filter.begin();it!=filter.end();++it){
+      const std::string &f=(*it);
+      if(f.empty()!=true){
+        mask_.erase(f);
+        ++ret;
+      }
+    }
+#else
+    UNUSED_ARG(m);
+#endif
+    return ret;
+}
+
+const Logger::strings_mask_type& Logger::get_masks()const
+{
+  return mask_;
+}
+
+void Logger::clear_mask()
+{
+#ifndef NDEBUG
+  mask_.clear();
+#endif
+}
+
+bool Logger::is_present(const std::string& m)const
+{
+  bool ret=false;
+#ifndef NDEBUG
+  strings_mask_const_iterator_type it=mask_.find(m);
+  if(it!=mask_.end())
+    {
+      ret=true;
+    }
+#else
+  UNUSED_ARG(m);
+#endif
+  return ret;
+}
 
 Logger& Logger::operator()(const std::string& n)
   {
@@ -63,7 +111,7 @@ Logger& Logger::operator()(const std::string& n)
     return *this;
   }
 
-Logger & Logger::operator<< (int n)
+Logger & Logger::operator<< (const std::string& n)
   {
 #ifndef NDEBUG
     if(pos_!=NULL && display_!=false) (*pos_)<<n;
@@ -83,17 +131,7 @@ Logger & Logger::operator<< (const char* n)
     return *this;
   }
 
-Logger & Logger::operator<< (const void* n)
-  {
-#ifndef NDEBUG
-    if(pos_!=NULL && display_!=false) (*pos_)<<n;
-#else
-    UNUSED_ARG(n);
-#endif
-    return *this;
-  }
-
-Logger & Logger::operator<< (const std::string& n)
+Logger & Logger::operator<< (int n)
   {
 #ifndef NDEBUG
     if(pos_!=NULL && display_!=false) (*pos_)<<n;
@@ -106,7 +144,12 @@ Logger & Logger::operator<< (const std::string& n)
 Logger & Logger::operator<< (std::ostream& (*pf)(std::ostream&))
   {
 #ifndef NDEBUG
-    if(pos_!=NULL && display_!=false) (*pos_)<<pf;
+  std::ostream& (*stdendl)(std::ostream&) =std::endl;
+  if(pos_!=NULL && display_!=false) (*pos_)<<pf;
+  if(pf==stdendl)
+    {
+    this->unlock();
+    }
 #else
     UNUSED_ARG(pf);
 #endif
@@ -183,23 +226,6 @@ void Logger::split(strings_mask_type& s,const std::string& list_filter)
     UNUSED_ARG(s);
     UNUSED_ARG(list_filter);
 #endif
-  }
-
-Logger& cendl(Logger& os)
-  {
-#ifndef NDEBUG
-    os << std::endl;
-    os.unlock();
-#endif
-    return os;
-  }
-
-Logger& cend(Logger& os)
-  {
-#ifndef NDEBUG
-    os.unlock();
-#endif
-    return os;
   }
 
 //int nifty_counter::count=0;
