@@ -37,4 +37,8 @@
 1.0.0-RC3->1.0.0-RC4
 	+ avoid physical copy of asterix record upon creation.
 	+ insert asterix category of V.Malerba
-	  
+1.0.5->1.0.6
+	+ replace Stream::resize call by Stream::extend in Field_Specification_Data::set_frn
+	  because with resize, fspec will be shrink if a frn nearest the begining is
+	  set after a frn farther.
+	+ cendl and cend log system suppression (use std::endl instead)
