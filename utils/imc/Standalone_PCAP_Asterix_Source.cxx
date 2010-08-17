@@ -70,7 +70,7 @@ void Standalone_PCAP_Asterix_Source::operator()()
   clog("pcap") << "family:" << family_ << " size:"<<buf_size_ << " asterix begining:" << std::hex
       << "0x" << static_cast<uint16_t>(buf_[0]) << ":"
       << "0x" << static_cast<uint16_t>(buf_[1]) << ":"
-      << "0x" << static_cast<uint16_t>(buf_[2]) << std::dec << cendl;
+      << "0x" << static_cast<uint16_t>(buf_[2]) << std::dec << std::endl;
 
   op_(family_,os.str(),buf_,buf_size_,"PASS");
 }
@@ -114,13 +114,13 @@ int Standalone_PCAP_Asterix_Source::read_global_header()
   {
     ret=-1;
   }
-  clog("pcap") << "pcap global header status:" << ret << cendl;
-  clog("pcap") << "pcap file:magic_number:0x" << std::hex << global_header_.magic_number << std::dec << cendl;
-  clog("pcap") << "pcap file:version:" << global_header_.version_major << "." << global_header_.version_minor << cendl;
-  clog("pcap") << "pcap file:timezone:" << global_header_.thiszone << cendl;
-  clog("pcap") << "pcap file:sigfigs:" << global_header_.sigfigs << cendl;
-  clog("pcap") << "pcap file:snaplen:" << global_header_.snaplen << cendl;
-  clog("pcap") << "pcap file:network:" << global_header_.network << cendl;
+  clog("pcap") << "pcap global header status:" << ret << std::endl;
+  clog("pcap") << "pcap file:magic_number:0x" << std::hex << global_header_.magic_number << std::dec << std::endl;
+  clog("pcap") << "pcap file:version:" << global_header_.version_major << "." << global_header_.version_minor << std::endl;
+  clog("pcap") << "pcap file:timezone:" << global_header_.thiszone << std::endl;
+  clog("pcap") << "pcap file:sigfigs:" << global_header_.sigfigs << std::endl;
+  clog("pcap") << "pcap file:snaplen:" << global_header_.snaplen << std::endl;
+  clog("pcap") << "pcap file:network:" << global_header_.network << std::endl;
   return ret;
 }
 
@@ -138,11 +138,11 @@ int Standalone_PCAP_Asterix_Source::read_packet_header()
   {
     ret=-1;
   }
-  clog("pcap") << "pcap packet header status:" << ret << cendl;
-  clog("pcap") << "pcap ts_sec:"<< packet_header_.ts_sec << cendl;
-  clog("pcap") << "pcap ts_usec:"<< packet_header_.ts_usec << cendl;
-  clog("pcap") << "pcap incl_len:"<< packet_header_.incl_len << cendl;
-  clog("pcap") << "pcap orig_len:"<< packet_header_.orig_len << cendl;
+  clog("pcap") << "pcap packet header status:" << ret << std::endl;
+  clog("pcap") << "pcap ts_sec:"<< packet_header_.ts_sec << std::endl;
+  clog("pcap") << "pcap ts_usec:"<< packet_header_.ts_usec << std::endl;
+  clog("pcap") << "pcap incl_len:"<< packet_header_.incl_len << std::endl;
+  clog("pcap") << "pcap orig_len:"<< packet_header_.orig_len << std::endl;
 
   return ret;
 }

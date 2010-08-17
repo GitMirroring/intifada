@@ -139,7 +139,7 @@ void PCAP_Asterix_Source::operator()()
   clog("pcap") << "family:" << family_ << " size:"<<buf_size_ << " asterix begining:" << std::hex
       << "0x" << static_cast<uint16_t>(buf_[0]) << ":"
       << "0x" << static_cast<uint16_t>(buf_[1]) << ":"
-      << "0x" << static_cast<uint16_t>(buf_[2]) << std::dec << cendl;
+      << "0x" << static_cast<uint16_t>(buf_[2]) << std::dec << std::endl;
   std::ostringstream os;
   os << idx_;
   op_(family_,os.str(),buf_,buf_size_,"PASS",&userdata_);

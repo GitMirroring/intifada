@@ -26,7 +26,7 @@ Check_Item_Iterator::Check_Item_Iterator():record_(NULL)
 
 int Check_Item_Iterator::operator()(const intifada::Stream::size_type&,const intifada::Stream::size_type&,const intifada::Path_Name& full_name,intifada::Type& t)
                                   {
-    clog("Check_Item_Iterator") << "-->" << cendl;
+    clog("Check_Item_Iterator") << "-->" << std::endl;
     intifada::Path_Name path_name=full_name.get_path();
 
     try{
@@ -38,10 +38,10 @@ int Check_Item_Iterator::operator()(const intifada::Stream::size_type&,const int
       std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
       exit(EXIT_FAILURE);
     }
-    clog("Check_Item_Iterator") << full_name << "=" << t.get_to_string() << cendl;
-    clog("Check_Item_Iterator") << path_name << " presence=true" << cendl;
+    clog("Check_Item_Iterator") << full_name << "=" << t.get_to_string() << std::endl;
+    clog("Check_Item_Iterator") << path_name << " presence=true" << std::endl;
 
-    clog("Check_Item_Iterator") << "<--" << cendl;
+    clog("Check_Item_Iterator") << "<--" << std::endl;
     return 0;
                                   }
 
