@@ -42,7 +42,8 @@ icchecker_CPPFLAGS= \
 	-I$(top_srcdir) -I$(top_builddir)/intifada
 icchecker_LDADD= \
 	$(abs_top_builddir)/intifada/libcintifada.la \
-	$(abs_top_builddir)/intifada/libintifada.la
+	$(abs_top_builddir)/intifada/libintifada.la \
+	$(abs_top_builddir)/intifada/libxmlintifada.la
 
 dist_noinst_HEADERS=\
 	Configuration.hxx
