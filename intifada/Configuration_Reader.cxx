@@ -253,7 +253,7 @@ intifada::Configuration_Reader::create_record(
 )
   {
     r=new intifada::Record;
-    clog("Configuration_Reader") << "create_record (0x << " << std::hex << (unsigned int)r << std::endl;
+    clog("Configuration_Reader") << "create_record (0x << " << std::hex << r << std::endl;
     r->set_identity(name,id,category);
     rep_->insert(r,name,id,category);
   }
@@ -325,7 +325,7 @@ intifada::Configuration_Reader::create_frn(
     Path_Name lastpartitem=Path_Name(item.get_back());
     clog("Configuration_Reader")
     << "create_frn " << std::dec << int(frn)
-    << " " << lastpartitem << " (for 0x" << std::hex << (unsigned int)r << ")"
+    << " " << lastpartitem << " (for 0x" << std::hex << r << ")"
     << std::endl;
     if(current_condition_!=NULL){
       r->insert(frn,lastpartitem,current_condition_);
