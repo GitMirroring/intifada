@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
 
 <!DOCTYPE intifada>
-	<!-- @version: -->
+<!-- @version: -->
 <intifada>
 	<families>
 		<family name="eurocontrol">
 			<id name="eurocontrol_V1_1__001"></id>
 			<id name="eurocontrol_V1_0__002"></id>
 			<id name="eurocontrol_V1_0__008"></id>
+			<id name="eurocontrol_V1_1__010"></id>
+			<id name="eurocontrol_V1_2__011"></id>
 			<id name="eurocontrol_V0_23__021"></id>
 			<id name="eurocontrol_V1_2__023"></id>
 			<id name="eurocontrol_V6_2__030"></id>
@@ -23,6 +25,8 @@
 			<id name="eurocontrol_V1_1__001"></id>
 			<id name="eurocontrol_V1_0__002"></id>
 			<id name="eurocontrol_V1_0__008"></id>
+			<id name="eurocontrol_V1_1__010"></id>
+			<id name="eurocontrol_V1_2__011"></id>
 			<id name="eurocontrol_V1_3__021"></id>
 			<id name="eurocontrol_V1_2__023"></id>
 			<id name="eurocontrol_V6_2__030"></id>
@@ -60,7 +64,8 @@
 			<id name="oir_header" />
 		</family>
 	</families>
-	<record name="Monoradar target reports" cat="1" id="eurocontrol_V1_1__001">
+	<record name="Monoradar target reports" cat="1"
+		id="eurocontrol_V1_1__001">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="020"></frn>
@@ -424,7 +429,8 @@
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="uint16_T" name="CALCULATED GROUNDSPEED" start="17" size="16">
+				<part type="uint16_T" name="CALCULATED GROUNDSPEED" start="17"
+					size="16">
 				</part>
 				<part type="uint16_T" name="CALCULATED HEADING" start="1" size="16">
 				</part>
@@ -442,7 +448,8 @@
 			</extended>
 		</item>
 	</record>
-	<record name="Monoradar service messages" cat="2" id="eurocontrol_V1_0__002">
+	<record name="Monoradar service messages" cat="2"
+		id="eurocontrol_V1_0__002">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="000"></frn>
@@ -585,7 +592,8 @@
 			</fixed>
 		</item>
 	</record>
-	<record name="Transmission of Monoradar Derived Weather Information" cat="8" id="eurocontrol_V1_0__008">
+	<record name="Transmission of Monoradar Derived Weather Information"
+		cat="8" id="eurocontrol_V1_0__008">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="000"></frn>
@@ -644,7 +652,8 @@
 				<part type="uint16_T" name="AZIMUTH" start="1" size="16"></part>
 			</repetitive>
 		</item>
-		<item name="Sequence of Cartesian Vectors in SPF Notation" reference="036">
+		<item name="Sequence of Cartesian Vectors in SPF Notation"
+			reference="036">
 			<repetitive>
 				<properties>
 					<property>force_presence=false</property>
@@ -656,7 +665,8 @@
 				<part type="uint8_T" name="LENGTH" start="1" size="8"></part>
 			</repetitive>
 		</item>
-		<item name="Sequence of Weather Vectors in SPF Notation" reference="038">
+		<item name="Sequence of Weather Vectors in SPF Notation"
+			reference="038">
 			<repetitive>
 				<properties>
 					<property>force_presence=false</property>
@@ -677,10 +687,12 @@
 				<part type="bool_T" name="ORG" start="16" size="1"></part>
 				<part type="uint8_T" name="I" start="13" size="3"></part>
 				<part type="uint8_T" name="FST/LST" start="9" size="2"></part>
-				<part type="uint8_T" name="CONTOUR SERIAL NUMBER" start="1" size="8"></part>
+				<part type="uint8_T" name="CONTOUR SERIAL NUMBER" start="1"
+					size="8"></part>
 			</fixed>
 		</item>
-		<item name="Sequence of Contour Points in SPF Notation" reference="050">
+		<item name="Sequence of Contour Points in SPF Notation"
+			reference="050">
 			<repetitive>
 				<properties>
 					<property>length=2</property>
@@ -719,15 +731,1172 @@
 				<part type="uint8_T" name="STS" start="2" size="7" byte="0"></part>
 			</extended>
 		</item>
-		<item name="Total Number of Items Constituting One Weather" reference="120">
+		<item name="Total Number of Items Constituting One Weather"
+			reference="120">
 			<fixed>
 				<properties>
 					<property>size=2</property>
 				</properties>
-				<part type="uint16_T" name="TOTAL NUMBER OF ITEMS" start="1" size="16"></part>
+				<part type="uint16_T" name="TOTAL NUMBER OF ITEMS" start="1"
+					size="16"></part>
 			</fixed>
 		</item>
 	</record>
+	<record name="Monosensor Surface Movement Data" cat="10"
+		id="eurocontrol_V1_1__010">
+		<uap>
+			<frn num="1" reference="010"></frn>
+			<frn num="2" reference="000"></frn>
+			<frn num="3" reference="020"></frn>
+			<frn num="4" reference="140"></frn>
+			<frn num="5" reference="041"></frn>
+			<frn num="6" reference="040"></frn>
+			<frn num="7" reference="042"></frn>
+			<frn num="8" reference="200"></frn>
+			<frn num="9" reference="202"></frn>
+			<frn num="10" reference="161"></frn>
+			<frn num="11" reference="170"></frn>
+			<frn num="12" reference="060"></frn>
+			<frn num="13" reference="220"></frn>
+			<frn num="14" reference="245"></frn>
+			<frn num="15" reference="250"></frn>
+			<frn num="16" reference="300"></frn>
+			<frn num="17" reference="090"></frn>
+			<frn num="18" reference="091"></frn>
+			<frn num="19" reference="270"></frn>
+			<frn num="20" reference="550"></frn>
+			<frn num="21" reference="310"></frn>
+			<frn num="22" reference="500"></frn>
+			<frn num="23" reference="280"></frn>
+			<frn num="24" reference="131"></frn>
+			<frn num="25" reference="210"></frn>
+			<frn num="27" reference="SP"></frn>
+			<frn num="28" reference="RE"></frn>
+		</uap>
+		<item name="Message Type" reference="000">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="MESSAGE TYPE" start="1" size="8">
+				</part>
+			</fixed>
+		</item>
+		<item name="Data Source Identifier" reference="010">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="uint8_T" name="SAC" start="9" size="8"></part>
+				<part type="uint8_T" name="SIC" start="1" size="8"></part>
+			</fixed>
+		</item>
+		<item name="Target Report Descriptor" reference="020">
+			<extended>
+				<properties>
+					<property>primary_size=1</property>
+					<property>repetitive=false</property>
+					<property>secondaries_size=1</property>
+				</properties>
+				<part type="uint8_T" name="TYP" start="6" size="3" byte="0"></part>
+				<part type="bool_T" name="DCR" start="5" size="1" byte="0"></part>
+				<part type="bool_T" name="CHN" start="4" size="1" byte="0"></part>
+				<part type="bool_T" name="GBS" start="3" size="1" byte="0"></part>
+				<part type="bool_T" name="CRT" start="2" size="1" byte="0"></part>
+
+				<part type="bool_T" name="SIM" start="8" size="1" byte="1"></part>
+				<part type="bool_T" name="TST" start="7" size="1" byte="1"></part>
+				<part type="bool_T" name="RAB" start="6" size="1" byte="1"></part>
+				<part type="uint8_T" name="LOP" start="4" size="2" byte="1"></part>
+				<part type="uint8_T" name="TOT" start="2" size="2" byte="1"></part>
+
+				<part type="bool_T" name="SPI" start="8" size="1" byte="2"></part>
+			</extended>
+		</item>
+		<item name="Measured Position in Polar Co-ordinates" reference="040">
+			<fixed>
+				<properties>
+					<property>size=4</property>
+				</properties>
+				<part type="uint16_T" name="RHO" start="17" size="16"></part>
+				<part type="uint16_T" name="Theta" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Position in WGS-84 Co-ordinates" reference="041">
+			<fixed>
+				<properties>
+					<property>size=8</property>
+				</properties>
+				<part type="int32_T" name="Latitude in WGS - 84" start="33"
+					size="32"></part>
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="32"></part>
+			</fixed>
+		</item>
+		<item name="Position in Cartesian Co-ordinates" reference="042">
+			<fixed>
+				<properties>
+					<property>size=4</property>
+				</properties>
+				<part type="uint16_T" name="X-Component" start="17" size="16"></part>
+				<part type="uint16_T" name="Y-Component" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Mode-3/A Code in Octal Representation" reference="060">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="bool_T" name="V" start="16" size="1"></part>
+				<part type="bool_T" name="G" start="15" size="1"></part>
+				<part type="bool_T" name="C" start="14" size="1"></part>
+				<part type="oct_T" name="Mode-3/A" start="1" size="12"></part>
+			</fixed>
+		</item>
+		<item name="Flight Level in Binary Representation" reference="090">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="bool_T" name="V" start="16" size="1"></part>
+				<part type="bool_T" name="G" start="15" size="1"></part>
+				<part type="int16_T" name="Flight Level" start="1" size="14"></part>
+			</fixed>
+		</item>
+		<item name="Measured Height" reference="091">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="int16_T" name="Measured Height" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Amplitude of Primary Plot" reference="131">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="PAM" start="1" size="8"></part>
+			</fixed>
+		</item>
+		<item name="Time of Day" reference="140">
+			<fixed>
+				<properties>
+					<property>size=3</property>
+				</properties>
+				<part type="uint32_T" name="Time of Day" start="1" size="24"></part>
+			</fixed>
+		</item>
+		<item name="Track Number" reference="161">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="uint16_T" name="TRACK NUMBER" start="1" size="12"></part>
+			</fixed>
+		</item>
+		<item name="Track Status" reference="170">
+			<extended>
+				<properties>
+					<property>primary_size=1</property>
+					<property>repetitive=false</property>
+					<property>secondaries_size=1</property>
+				</properties>
+				<part type="bool_T" name="CNF" start="8" size="1" byte="0"></part>
+				<part type="bool_T" name="TRE" start="7" size="1" byte="0"></part>
+				<part type="uint8_T" name="CST" start="5" size="2" byte="0"></part>
+				<part type="bool_T" name="MAH" start="4" size="1" byte="0"></part>
+				<part type="bool_T" name="TCC" start="3" size="1" byte="0"></part>
+				<part type="bool_T" name="STH" start="2" size="1" byte="0"></part>
+
+				<part type="uint8_T" name="TOM" start="7" size="2" byte="1"></part>
+				<part type="uint8_T" name="DOUT" start="4" size="3" byte="1"></part>
+				<part type="uint8_T" name="MRS" start="2" size="2" byte="1"></part>
+
+				<part type="bool_T" name="GHO" start="8" size="1" byte="2"></part>
+			</extended>
+		</item>
+		<item name="Calculated Track Velocity in Polar Co-ordinates"
+			reference="200">
+			<fixed>
+				<properties>
+					<property>size=4</property>
+				</properties>
+				<part type="uint16_T" name="Ground Speed" start="17" size="16"></part>
+				<part type="uint16_T" name="Track Angle" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Calculated Track Velocity in Cartesian Co-ordinates"
+			reference="202">
+			<fixed>
+				<properties>
+					<property>size=4</property>
+				</properties>
+				<part type="int16_T" name="Vx" start="17" size="16"></part>
+				<part type="int16_T" name="Vy" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Calculated Acceleration" reference="210">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="int8_T" name="Ax" start="9" size="8"></part>
+				<part type="int8_T" name="Ay" start="1" size="8"></part>
+			</fixed>
+		</item>
+		<item name="Target Address" reference="220">
+			<fixed>
+				<properties>
+					<property>size=3</property>
+				</properties>
+				<part type="uint32_T" name="Target Address" start="1" size="24"></part>
+			</fixed>
+		</item>
+		<item name="Target Identification" reference="245">
+			<fixed>
+				<properties>
+					<property>size=7</property>
+				</properties>
+				<part type="uint8_T" name="STI" start="55" size="2"></part>
+				<part type="String_Type" name="Target" start="1" size="48">
+					<properties>
+						<property>keep_code=false</property>
+						<property>stream_character_size=6</property>
+						<property>stream_coding=icao</property>
+					</properties>
+				</part>
+			</fixed>
+		</item>
+		<item name="Mode S MB Data" reference="250">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=false</property>
+					<property>length=8</property>
+				</properties>
+				<part type="uint64_T" name="MB DATA" start="9" size="56">
+				</part>
+				<part type="uint8_T" name="BDS1" start="5" size="4">
+				</part>
+				<part type="uint8_T" name="BDS2" start="1" size="4">
+				</part>
+			</repetitive>
+		</item>
+		<item name="Track Status" reference="270">
+			<extended>
+				<properties>
+					<property>primary_size=1</property>
+					<property>repetitive=false</property>
+					<property>secondaries_size=1</property>
+				</properties>
+				<part type="uint8_T" name="LENGTH" start="2" size="7" byte="0"></part>
+				<part type="uint8_T" name="ORIENTATION" start="2" size="7"
+					byte="1"></part>
+				<part type="uint8_T" name="WIDTH" start="2" size="7" byte="2"></part>
+			</extended>
+		</item>
+		<item name="Presence" reference="280">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=false</property>
+					<property>length=2</property>
+				</properties>
+				<part type="int8_T" name="DRHO" start="9" size="8"></part>
+				<part type="int8_T" name="DTHETA" start="1" size="8"></part>
+			</repetitive>
+		</item>
+		<item name="Vehicle Fleet Identification" reference="300">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="VFI" start="1" size="8"></part>
+			</fixed>
+		</item>
+		<item name="Pre-programmed Message" reference="310">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="bool_T" name="TRB" start="8" size="1"></part>
+				<part type="uint8_T" name="MSG" start="1" size="7"></part>
+			</fixed>
+		</item>
+		<item name="Standard Deviation of Position" reference="500">
+			<fixed>
+				<properties>
+					<property>size=4</property>
+				</properties>
+				<part type="uint8_T" name="RHOx" start="25" size="8"></part>
+				<part type="uint8_T" name="RHOy" start="17" size="8"></part>
+				<part type="int16_T" name="RHOxy" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="System Status" reference="550">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="NOGO" start="7" size="2"></part>
+				<part type="bool_T" name="OVL" start="6" size="1"></part>
+				<part type="bool_T" name="TSV" start="5" size="1"></part>
+				<part type="bool_T" name="DIV" start="4" size="1"></part>
+				<part type="bool_T" name="TTF" start="3" size="1"></part>
+			</fixed>
+		</item>
+		<item name="Reserved Expansion Field" reference="RE">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=true</property>
+					<property>length=1</property>
+				</properties>
+				<part type="uint8_T" name="BUF" start="1" size="8">
+				</part>
+			</repetitive>
+		</item>
+		<item name="Special Purpose Field" reference="SP">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=true</property>
+					<property>length=1</property>
+				</properties>
+				<part type="uint8_T" name="BUF" start="1" size="8">
+				</part>
+			</repetitive>
+		</item>
+	</record>
+	<record name="A-SMGCS Data" cat="11" id="eurocontrol_V1_2__011">
+		<uap>
+			<frn num="1" reference="010"></frn>
+			<frn num="2" reference="000"></frn>
+			<frn num="3" reference="015"></frn>
+			<frn num="4" reference="140"></frn>
+			<frn num="5" reference="041"></frn>
+			<frn num="6" reference="042"></frn>
+			<frn num="7" reference="202"></frn>
+			<frn num="8" reference="210"></frn>
+			<frn num="9" reference="060"></frn>
+			<frn num="10" reference="245"></frn>
+			<frn num="11" reference="380"></frn>
+			<frn num="12" reference="161"></frn>
+			<frn num="13" reference="170"></frn>
+			<frn num="14" reference="290"></frn>
+			<frn num="15" reference="430"></frn>
+			<frn num="16" reference="090"></frn>
+			<frn num="17" reference="093"></frn>
+			<frn num="18" reference="092"></frn>
+			<frn num="19" reference="215"></frn>
+			<frn num="20" reference="270"></frn>
+			<frn num="21" reference="390"></frn>
+			<frn num="22" reference="300"></frn>
+			<frn num="23" reference="310"></frn>
+			<frn num="24" reference="500"></frn>
+			<frn num="25" reference="600"></frn>
+			<frn num="26" reference="605"></frn>
+			<frn num="27" reference="610"></frn>
+			<frn num="28" reference="SP"></frn>
+			<frn num="29" reference="RE"></frn>
+		</uap>
+		<item name="Message Type" reference="000">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="MESSAGE TYPE" start="1" size="8">
+				</part>
+			</fixed>
+		</item>
+		<item name="Data Source Identifier" reference="010">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="uint8_T" name="SAC" start="9" size="8"></part>
+				<part type="uint8_T" name="SIC" start="1" size="8"></part>
+			</fixed>
+		</item>
+		<item name="Service Identification" reference="015">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="Service Identification" start="1"
+					size="8"></part>
+			</fixed>
+		</item>
+		<item name="Position in WGS-84 Co-ordinates" reference="041">
+			<fixed>
+				<properties>
+					<property>size=8</property>
+				</properties>
+				<part type="int32_T" name="Latitude in WGS - 84" start="33"
+					size="32"></part>
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="32"></part>
+			</fixed>
+		</item>
+		<item name="Position in Cartesian Co-ordinates" reference="042">
+			<fixed>
+				<properties>
+					<property>size=4</property>
+				</properties>
+				<part type="uint16_T" name="X-Component" start="17" size="16"></part>
+				<part type="uint16_T" name="Y-Component" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Mode-3/A Code in Octal Representation" reference="060">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="oct_T" name="Mode-3/A" start="1" size="12"></part>
+			</fixed>
+		</item>
+		<item name="Measured Flight Level" reference="090">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="int16_T" name="Measured Flight Level" start="1"
+					size="16"></part>
+			</fixed>
+		</item>
+
+		<item name="Calculated Track Geometric Altitude" reference="092">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="int16_T" name="Calculated Track Geometric Altitude"
+					start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Calculated Track Barometric Altitude" reference="093">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="bool_T" name="QNH" start="16" size="1"></part>
+				<part type="int16_T" name="Calculated Track Barometric Altitude"
+					start="1" size="15"></part>
+			</fixed>
+		</item>
+		<item name="Time of Track Information" reference="140">
+			<fixed>
+				<properties>
+					<property>size=3</property>
+				</properties>
+				<part type="uint32_T" name="Time of Track Information" start="1"
+					size="24"></part>
+			</fixed>
+		</item>
+		<item name="Track Number" reference="161">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="uint16_T" name="FUSION TRACK NUMBER" start="1"
+					size="15"></part>
+			</fixed>
+		</item>
+		<item name="Track Status" reference="170">
+			<extended>
+				<properties>
+					<property>primary_size=1</property>
+					<property>repetitive=false</property>
+					<property>secondaries_size=1</property>
+				</properties>
+				<part type="bool_T" name="MON" start="8" size="1" byte="0"></part>
+				<part type="bool_T" name="GBS" start="7" size="1" byte="0"></part>
+				<part type="bool_T" name="MRH" start="6" size="1" byte="0"></part>
+				<part type="uint8_T" name="SRC" start="3" size="3" byte="0"></part>
+				<part type="bool_T" name="CNF" start="1" size="1" byte="0"></part>
+
+				<part type="bool_T" name="SIM" start="8" size="1" byte="1"></part>
+				<part type="bool_T" name="TSE" start="7" size="1" byte="1"></part>
+				<part type="bool_T" name="TSB" start="6" size="1" byte="1"></part>
+				<part type="uint8_T" name="FRI/FOE" start="4" size="2" byte="1"></part>
+				<part type="bool_T" name="ME" start="3" size="1" byte="1"></part>
+				<part type="bool_T" name="MI" start="2" size="1" byte="1"></part>
+
+				<part type="bool_T" name="AMA" start="8" size="1" byte="2"></part>
+				<part type="bool_T" name="SPI" start="7" size="1" byte="2"></part>
+				<part type="bool_T" name="CST" start="6" size="1" byte="2"></part>
+				<part type="bool_T" name="FPC" start="5" size="1" byte="2"></part>
+				<part type="bool_T" name="AFF" start="4" size="1" byte="2"></part>
+
+				<part type="bool_T" name="PSR" start="7" size="1" byte="3"></part>
+				<part type="bool_T" name="SSR" start="6" size="1" byte="3"></part>
+				<part type="bool_T" name="MDS" start="5" size="1" byte="3"></part>
+				<part type="bool_T" name="ADS" start="4" size="1" byte="3"></part>
+				<part type="bool_T" name="SUC" start="3" size="1" byte="3"></part>
+				<part type="bool_T" name="AAC" start="2" size="1" byte="3"></part>
+			</extended>
+		</item>
+		<item name="Calculated Track Velocity in Cartesian Co-ordinates"
+			reference="202">
+			<fixed>
+				<properties>
+					<property>size=4</property>
+				</properties>
+				<part type="int16_T" name="Vx" start="17" size="16"></part>
+				<part type="int16_T" name="Vy" start="1" size="16"></part>
+			</fixed>
+		</item>
+		<item name="Calculated Acceleration" reference="210">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="int8_T" name="Ax" start="9" size="8"></part>
+				<part type="int8_T" name="Ay" start="1" size="8"></part>
+			</fixed>
+		</item>
+
+		<item name="Calculated Rate Of Climb/Descent" reference="215">
+			<fixed>
+				<properties>
+					<property>size=2</property>
+				</properties>
+				<part type="int16_T" name="Rate of Climb/Descent" start="1"
+					size="16"></part>
+			</fixed>
+		</item>
+		<item name="Target Identification" reference="245">
+			<fixed>
+				<properties>
+					<property>size=7</property>
+				</properties>
+				<part type="uint8_T" name="STI" start="55" size="2"></part>
+				<part type="String_Type" name="Target" start="1" size="48">
+					<properties>
+						<property>keep_code=false</property>
+						<property>stream_character_size=6</property>
+						<property>stream_coding=icao</property>
+					</properties>
+				</part>
+			</fixed>
+		</item>
+		<item name="Track Status" reference="270">
+			<extended>
+				<properties>
+					<property>primary_size=1</property>
+					<property>repetitive=false</property>
+					<property>secondaries_size=1</property>
+				</properties>
+				<part type="uint8_T" name="LENGTH" start="2" size="7" byte="0"></part>
+				<part type="uint8_T" name="ORIENTATION" start="2" size="7"
+					byte="1"></part>
+				<part type="uint8_T" name="WIDTH" start="2" size="7" byte="2"></part>
+			</extended>
+		</item>
+
+		<item name="System Track Update Ages" reference="290">
+			<compound length="2">
+				<uap>
+					<frn num="16" reference="PSR"></frn>
+					<frn num="15" reference="SSR"></frn>
+					<frn num="14" reference="MDA"></frn>
+					<frn num="13" reference="MFL"></frn>
+					<frn num="12" reference="MDS"></frn>
+					<frn num="11" reference="ADS"></frn>
+					<frn num="10" reference="ADB"></frn>
+					<frn num="9" reference="MD1"></frn>
+					<frn num="8" reference="MD2"></frn>
+					<frn num="7" reference="LOP"></frn>
+					<frn num="6" reference="TRK"></frn>
+					<frn num="5" reference="MUL"></frn>
+				</uap>
+				<item name="PSR Age" reference="PSR">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="PSR" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="SSR Age" reference="SSR">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="SSR" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="MDA Age" reference="MDA">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="MDA" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="MFL Age" reference="MFL">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="MFL" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="MDS Age" reference="MDS">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="MDS" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="ADS Age" reference="ADS">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint16_T" name="ADS" start="1" size="16">
+						</part>
+					</fixed>
+				</item>
+				<item name="ADB Age" reference="ADB">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="ADB" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="MD1 Age" reference="MD1">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="MD1" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="MD2 Age" reference="MD2">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="MD2" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="LOP Age" reference="LOP">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="LOP" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="TRK Age" reference="TRK">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="TRK" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="MUL Age" reference="MUL">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="MUL" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+			</compound>
+		</item>
+		<item name="Vehicle Fleet Identification" reference="300">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="VFI" start="1" size="8"></part>
+			</fixed>
+		</item>
+		<item name="Pre-programmed Message" reference="310">
+			<fixed>
+				<properties>
+					<property>size=1</property>
+				</properties>
+				<part type="bool_T" name="TRB" start="8" size="1"></part>
+				<part type="uint8_T" name="MSG" start="1" size="7"></part>
+			</fixed>
+		</item>
+		<item name="Mode-S / ADS-B Related Data" reference="380">
+			<compound length="2">
+				<uap>
+					<frn num="16" reference="MB"></frn>
+					<frn num="15" reference="ADR"></frn>
+					<frn num="13" reference="COM"></frn>
+					<frn num="8" reference="ACT"></frn>
+					<frn num="7" reference="EMC"></frn>
+					<frn num="5" reference="ETC"></frn>
+				</uap>
+				<item name="MODE S MB DATA" reference="MB">
+					<repetitive>
+						<properties>
+							<property>force_presence=false</property>
+							<property>indicatorlength=false</property>
+							<property>length=8</property>
+						</properties>
+						<part type="uint64_T" name="VALUE" start="9" size="56">
+						</part>
+						<part type="uint8_T" name="BDS1" start="5" size="4">
+						</part>
+						<part type="uint8_T" name="BDS2" start="1" size="4">
+						</part>
+					</repetitive>
+				</item>
+				<item name="Aircraft Address" reference="ADR">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=3</property>
+						</properties>
+						<part type="uint32_T" name="VALUE" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="Communications/ACAS Capability and Flight Status"
+					reference="COM">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=3</property>
+						</properties>
+						<part type="uint8_T" name="VALUE" start="22" size="3"></part>
+						<part type="uint8_T" name="STAT" start="18" size="4"></part>
+						<part type="bool_T" name="SSC" start="16" size="1"></part>
+						<part type="bool_T" name="ARC" start="15" size="1"></part>
+						<part type="bool_T" name="AIC" start="14" size="1"></part>
+						<part type="bool_T" name="B1A" start="13" size="1"></part>
+						<part type="uint8_T" name="B1B" start="9" size="4"></part>
+						<part type="bool_T" name="AC" start="8" size="1"></part>
+						<part type="bool_T" name="MN" start="7" size="1"></part>
+						<part type="bool_T" name="DC" start="6" size="1">
+						</part>
+					</fixed>
+				</item>
+				<item name="Aircraft Derived Aircraft Type" reference="ACT">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=4</property>
+						</properties>
+						<part type="String_Type" name="Type" start="1" size="32">
+							<properties>
+								<property>keep_code=false</property>
+								<property>stream_character_size=8</property>
+								<property>stream_coding=ascii</property>
+							</properties>
+						</part>
+					</fixed>
+				</item>
+				<item name="Emitter Category" reference="EMC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="ECAT" start="1" size="8">
+						</part>
+					</fixed>
+				</item>
+				<item name="Available Technologies" reference="ETC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="bool_T" name="VDL" start="8" size="1"></part>
+						<part type="bool_T" name="MDS" start="7" size="1"></part>
+						<part type="bool_T" name="UAT" start="6" size="1">
+						</part>
+					</fixed>
+				</item>
+
+			</compound>
+		</item>
+
+		<item name="Flight Plan Related Data" reference="390">
+			<compound length="2">
+				<uap>
+					<frn num="16" reference="TAG"></frn>
+					<frn num="15" reference="CSN"></frn>
+					<frn num="14" reference="IFI"></frn>
+					<frn num="13" reference="FCT"></frn>
+					<frn num="12" reference="TAC"></frn>
+					<frn num="11" reference="WTC"></frn>
+					<frn num="10" reference="DEP"></frn>
+					<frn num="8" reference="DST"></frn>
+
+					<frn num="7" reference="RDS"></frn>
+					<frn num="6" reference="CFL"></frn>
+					<frn num="5" reference="CTL"></frn>
+					<frn num="4" reference="TOD"></frn>
+					<frn num="3" reference="AST"></frn>
+					<frn num="2" reference="STS"></frn>
+				</uap>
+				<item name="FPPS Identification Tag" reference="TAG">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint8_T" name="SAC" start="9" size="8"></part>
+						<part type="uint8_T" name="SIC" start="1" size="8"></part>
+					</fixed>
+				</item>
+				<item name="Callsign" reference="CSN">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=7</property>
+						</properties>
+						<part type="String_Type" name="Value" start="1" size="56">
+							<properties>
+								<property>keep_code=false</property>
+								<property>stream_character_size=8</property>
+								<property>stream_coding=ascii</property>
+							</properties>
+						</part>
+					</fixed>
+				</item>
+
+				<item name="IFPS_FLIGHT_ID" reference="IFI">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=4</property>
+						</properties>
+						<part type="uint8_T" name="TYP" start="31" size="2"></part>
+						<part type="uint32_T" name="NBR" start="1" size="27"></part>
+					</fixed>
+				</item>
+				<item name="Flight Category" reference="FCT">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="GAT/OAT" start="7" size="2"></part>
+						<part type="uint8_T" name="FR1/FR2" start="5" size="2"></part>
+						<part type="uint8_T" name="RVSM" start="3" size="2"></part>
+						<part type="bool_T" name="HPR" start="2" size="1"></part>
+					</fixed>
+				</item>
+				<item name="Type of Aircraft" reference="TAC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=4</property>
+						</properties>
+						<part type="String_Type" name="Type" start="1" size="32">
+							<properties>
+								<property>keep_code=false</property>
+								<property>stream_character_size=8</property>
+								<property>stream_coding=ascii</property>
+							</properties>
+						</part>
+					</fixed>
+				</item>
+				<item name="Wake Turbulence Category" reference="WTC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="Value" start="1" size="8"></part>
+					</fixed>
+				</item>
+				<item name="Departure Airport" reference="DEP">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=4</property>
+						</properties>
+						<part type="String_Type" name="Value" start="1" size="32">
+							<properties>
+								<property>keep_code=false</property>
+								<property>stream_character_size=8</property>
+								<property>stream_coding=ascii</property>
+							</properties>
+						</part>
+					</fixed>
+				</item>
+				<item name="Destination Airport" reference="DST">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=4</property>
+						</properties>
+						<part type="String_Type" name="Value" start="1" size="32">
+							<properties>
+								<property>keep_code=false</property>
+								<property>stream_character_size=8</property>
+								<property>stream_coding=ascii</property>
+							</properties>
+						</part>
+					</fixed>
+				</item>
+				<item name="Runway Designation" reference="RDS">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=3</property>
+						</properties>
+						<part type="uint8_T" name="NU1" start="17" size="8"></part>
+						<part type="uint8_T" name="NU2" start="9" size="8"></part>
+						<part type="uint8_T" name="LTR" start="1" size="8"></part>
+					</fixed>
+				</item>
+				<item name="Current Cleared Flight Level" reference="CFL">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint16_T" name="Value" start="1" size="16"></part>
+					</fixed>
+				</item>
+				<item name="Current Control Position" reference="CTL">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint8_T" name="Centre" start="9" size="8"></part>
+						<part type="uint8_T" name="Position" start="1" size="8"></part>
+					</fixed>
+				</item>
+				<item name="Time of Departure" reference="TOD">
+					<repetitive>
+						<properties>
+							<property>force_presence=false</property>
+							<property>indicatorlength=false</property>
+							<property>length=4</property>
+						</properties>
+						<part type="uint8_T" name="TYP" start="28" size="5"></part>
+						<part type="uint8_T" name="DAY" start="26" size="2"></part>
+						<part type="uint8_T" name="HOR" start="17" size="5"></part>
+						<part type="uint8_T" name="MIN" start="9" size="6"></part>
+						<part type="bool_T" name="AVS" start="8" size="1"></part>
+						<part type="uint8_T" name="SEC" start="1" size="6"></part>
+					</repetitive>
+				</item>
+				<item name="Aircraft Stand" reference="AST">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=6</property>
+						</properties>
+						<part type="String_Type" name="Value" start="1" size="48">
+							<properties>
+								<property>keep_code=false</property>
+								<property>stream_character_size=8</property>
+								<property>stream_coding=ascii</property>
+							</properties>
+						</part>
+					</fixed>
+				</item>
+				<item name="Stand Status" reference="STS">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="EMP" start="7" size="2"></part>
+						<part type="uint8_T" name="AVL" start="5" size="2"></part>
+					</fixed>
+				</item>
+
+			</compound>
+		</item>
+		<item name="Phase of Flight" reference="430">
+			<fixed>
+				<properties>
+					<property>force_presence=false</property>
+					<property>size=1</property>
+				</properties>
+				<part type="uint8_T" name="FLS" start="9" size="1"></part>
+			</fixed>
+		</item>
+
+		<item name="Estimated Accuracies" reference="500">
+			<compound length="1">
+				<uap>
+					<frn num="8" reference="APC"></frn>
+					<frn num="7" reference="APW"></frn>
+					<frn num="6" reference="ATH"></frn>
+					<frn num="5" reference="AVC"></frn>
+					<frn num="4" reference="ARC"></frn>
+					<frn num="3" reference="AAC"></frn>
+				</uap>
+				<item name="Estimated Accuracy Of Track Position (Cartesian)"
+					reference="APC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint8_T" name="X" start="9" size="8"></part>
+						<part type="uint8_T" name="Y" start="1" size="8"></part>
+					</fixed>
+				</item>
+				<item name="Estimated Accuracy Of Track Position (WGS-84)"
+					reference="APW">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint8_T" name="LAT" start="9" size="8"></part>
+						<part type="uint8_T" name="LONG" start="1" size="8"></part>
+					</fixed>
+				</item>
+
+				<item name="Estimated Accuracy Of Height" reference="ATH">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint16_T" name="VALUE" start="1" size="16"></part>
+					</fixed>
+				</item>
+				<item name="Estimated Accuracy Of Track Velocity (Cartesian)"
+					reference="AVC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint8_T" name="X" start="9" size="8"></part>
+						<part type="uint8_T" name="Y" start="1" size="8"></part>
+					</fixed>
+				</item>
+				<item name="Estimated Accuracy Of Rate Of Climb/Descent"
+					reference="ARC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=1</property>
+						</properties>
+						<part type="uint8_T" name="VALUE" start="1" size="8"></part>
+					</fixed>
+				</item>
+				<item name="Estimated Accuracy Of Acceleration (Cartesian)"
+					reference="AAC">
+					<fixed>
+						<properties>
+							<property>force_presence=false</property>
+							<property>size=2</property>
+						</properties>
+						<part type="uint8_T" name="X" start="9" size="8"></part>
+						<part type="uint8_T" name="Y" start="1" size="8"></part>
+					</fixed>
+				</item>
+			</compound>
+		</item>
+		<item name="Alert Messages" reference="600">
+			<fixed>
+				<properties>
+					<property>force_presence=false</property>
+					<property>size=3</property>
+				</properties>
+				<part type="bool_T" name="ACK" start="24" size="1"></part>
+				<part type="uint8_T" name="SVR" start="22" size="2"></part>
+				<part type="uint8_T" name="Alert Type" start="9" size="8"></part>
+				<part type="uint8_T" name="Alert Number" start="1" size="8"></part>
+			</fixed>
+		</item>
+		<item name="Tracks in Alert" reference="605">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=false</property>
+					<property>length=2</property>
+				</properties>
+				<part type="uint16_T" name="FUSION TRACK NUMBER" start="1"
+					size="12">
+				</part>
+			</repetitive>
+		</item>
+		<item name="Holdbar Status" reference="610">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=false</property>
+					<property>length=2</property>
+				</properties>
+				<part type="uint8_T" name="BKN" start="13" size="4"></part>
+				<part type="bool_T" name="I1" start="12" size="1"></part>
+				<part type="bool_T" name="I2" start="11" size="1"></part>
+				<part type="bool_T" name="I3" start="10" size="1"></part>
+				<part type="bool_T" name="I4" start="9" size="1"></part>
+				<part type="bool_T" name="I5" start="8" size="1"></part>
+				<part type="bool_T" name="I6" start="7" size="1"></part>
+				<part type="bool_T" name="I7" start="6" size="1"></part>
+				<part type="bool_T" name="I8" start="5" size="1"></part>
+				<part type="bool_T" name="I9" start="4" size="1"></part>
+				<part type="bool_T" name="I10" start="3" size="1"></part>
+				<part type="bool_T" name="I11" start="2" size="1"></part>
+				<part type="bool_T" name="I12" start="1" size="1"></part>
+			</repetitive>
+		</item>
+
+		<item name="Reserved Expansion Field" reference="RE">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=true</property>
+					<property>length=1</property>
+				</properties>
+				<part type="uint8_T" name="BUF" start="1" size="8">
+				</part>
+			</repetitive>
+		</item>
+		<item name="Special Purpose Field" reference="SP">
+			<repetitive>
+				<properties>
+					<property>force_presence=false</property>
+					<property>indicatorlength=true</property>
+					<property>length=1</property>
+				</properties>
+				<part type="uint8_T" name="BUF" start="1" size="8">
+				</part>
+			</repetitive>
+		</item>
+	</record>
+
 	<record name="ADS-B Reports" cat="21" id="eurocontrol_V1_3__021">
 		<uap>
 			<frn num="1" reference="010"></frn>
@@ -803,7 +1972,8 @@
 				<properties>
 					<property>size=1</property>
 				</properties>
-				<part type="uint8_T" name="Service Identification" start="1" size="8"></part>
+				<part type="uint8_T" name="Service Identification" start="1"
+					size="8"></part>
 			</fixed>
 		</item>
 		<item name="Service Management" reference="016">
@@ -866,7 +2036,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time Of Applicability Position" start="1" size="24"></part>
+				<part type="uint32_T" name="Time Of Applicability Position"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
 		<item name="Time of Applicability for Velocity" reference="072">
@@ -875,7 +2046,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time Of Applicability Velocity" start="1" size="24"></part>
+				<part type="uint32_T" name="Time Of Applicability Velocity"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
 		<item name="Time of Message Reception for Position" reference="073">
@@ -884,17 +2056,20 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time of Message Reception of Position" start="1" size="24"></part>
+				<part type="uint32_T" name="Time of Message Reception of Position"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
-		<item name="Time of Message Reception of Position-High Precision" reference="074">
+		<item name="Time of Message Reception of Position-High Precision"
+			reference="074">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
 				<part type="uint8_T" name="FSI" start="31" size="2"></part>
-				<part type="uint32_T" name="Time of Message Reception of Position-High Precision" start="1"
+				<part type="uint32_T"
+					name="Time of Message Reception of Position-High Precision" start="1"
 					size="30"></part>
 			</fixed>
 		</item>
@@ -904,17 +2079,20 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time of Message Reception of Velocity" start="1" size="24"></part>
+				<part type="uint32_T" name="Time of Message Reception of Velocity"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
-		<item name="Time of Message Reception of Velocity-High Precision" reference="076">
+		<item name="Time of Message Reception of Velocity-High Precision"
+			reference="076">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
 				<part type="uint8_T" name="FSI" start="31" size="2"></part>
-				<part type="uint32_T" name="Time of Message Reception of Velocity-High Precision" start="1"
+				<part type="uint32_T"
+					name="Time of Message Reception of Velocity-High Precision" start="1"
 					size="30"></part>
 			</fixed>
 		</item>
@@ -924,7 +2102,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time of Message Reception of Velocity" start="1" size="24"></part>
+				<part type="uint32_T" name="Time of Message Reception of Velocity"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
 		<item name="Target Address" reference="080">
@@ -943,8 +2122,10 @@
 					<property>repetitive=false</property>
 					<property>secondaries_size=1</property>
 				</properties>
-				<part type="uint8_T" name="NUCr or NAVc" start="6" size="3" byte="0"></part>
-				<part type="uint8_T" name="NUCp or NIC" start="2" size="4" byte="0"></part>
+				<part type="uint8_T" name="NUCr or NAVc" start="6" size="3"
+					byte="0"></part>
+				<part type="uint8_T" name="NUCp or NIC" start="2" size="4"
+					byte="0"></part>
 
 				<part type="bool_T" name="NICbaro" start="8" size="1" byte="1"></part>
 				<part type="uint8_T" name="SIL" start="6" size="2" byte="1"></part>
@@ -977,8 +2158,10 @@
 						<part type="bool_T" name="NC" start="119" size="1"></part>
 						<part type="uint8_T" name="TCP number" start="113" size="6"></part>
 						<part type="int16_T" name="Altitude" start="97" size="16"></part>
-						<part type="int32_T" name="Latitude in WGS - 84" start="73" size="24"></part>
-						<part type="int32_T" name="Longitude in WGS - 84" start="49" size="24"></part>
+						<part type="int32_T" name="Latitude in WGS - 84" start="73"
+							size="24"></part>
+						<part type="int32_T" name="Longitude in WGS - 84" start="49"
+							size="24"></part>
 						<part type="uint8_T" name="Point Type" start="45" size="4"></part>
 						<part type="uint8_T" name="TD" start="43" size="2"></part>
 						<part type="bool_T" name="TRA" start="42" size="1"></part>
@@ -995,20 +2178,25 @@
 					<property>force_presence=false</property>
 					<property>size=6</property>
 				</properties>
-				<part type="int32_T" name="Latitude in WGS - 84" start="25" size="24">
+				<part type="int32_T" name="Latitude in WGS - 84" start="25"
+					size="24">
 				</part>
-				<part type="int32_T" name="Longitude in WGS - 84" start="1" size="24">
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
-		<item name="High-Resolution Position in WGS-84 Co-ordinates" reference="131">
+		<item name="High-Resolution Position in WGS-84 Co-ordinates"
+			reference="131">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=8</property>
 				</properties>
-				<part type="int32_T" name="Latitude in WGS - 84" start="33" size="32"></part>
-				<part type="int32_T" name="Longitude in WGS - 84" start="1" size="32"></part>
+				<part type="int32_T" name="Latitude in WGS - 84" start="33"
+					size="32"></part>
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="32"></part>
 			</fixed>
 		</item>
 		<item name="Message Amplitude" reference="132">
@@ -1097,7 +2285,8 @@
 					<property>size=2</property>
 				</properties>
 				<part type="bool_T" name="RE" start="16" size="1"></part>
-				<part type="int16_T" name="Barometric Vertical Rate" start="1" size="15"></part>
+				<part type="int16_T" name="Barometric Vertical Rate" start="1"
+					size="15"></part>
 			</fixed>
 		</item>
 		<item name="Geometric Vertical Rate" reference="157">
@@ -1107,7 +2296,8 @@
 					<property>size=2</property>
 				</properties>
 				<part type="bool_T" name="RE" start="16" size="1"></part>
-				<part type="int16_T" name="Geometric Vertical Rate" start="1" size="15"></part>
+				<part type="int16_T" name="Geometric Vertical Rate" start="1"
+					size="15"></part>
 			</fixed>
 		</item>
 		<item name="Ground Speed" reference="160">
@@ -1378,7 +2568,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Intermediate State Selected Altitude Age" reference="ISA">
+				<item name="Intermediate State Selected Altitude Age"
+					reference="ISA">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -1518,7 +2709,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Surface Capabilities and Characteristics Age" reference="SCC">
+				<item name="Surface Capabilities and Characteristics Age"
+					reference="SCC">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -1623,7 +2815,8 @@
 				<properties>
 					<property>size=1</property>
 				</properties>
-				<part type="uint8_T" name="Time Of Day Accuracy" start="1" size="8"></part>
+				<part type="uint8_T" name="Time Of Day Accuracy" start="1"
+					size="8"></part>
 			</fixed>
 		</item>
 		<item name="Target Report Descriptor" reference="040">
@@ -1669,7 +2862,8 @@
 					<property>force_presence=false</property>
 					<property>size=1</property>
 				</properties>
-				<part type="uint8_T" name="Velocity Uncertainty Category" start="1" size="8"></part>
+				<part type="uint8_T" name="Velocity Uncertainty Category"
+					start="1" size="8"></part>
 			</fixed>
 		</item>
 
@@ -1699,8 +2893,10 @@
 						<part type="bool_T" name="NC" start="119" size="1"></part>
 						<part type="uint8_T" name="TCP number" start="113" size="6"></part>
 						<part type="int16_T" name="Altitude" start="97" size="16"></part>
-						<part type="int32_T" name="Latitude in WGS - 84" start="73" size="24"></part>
-						<part type="int32_T" name="Longitude in WGS - 84" start="49" size="24"></part>
+						<part type="int32_T" name="Latitude in WGS - 84" start="73"
+							size="24"></part>
+						<part type="int32_T" name="Longitude in WGS - 84" start="49"
+							size="24"></part>
 						<part type="uint8_T" name="Point Type" start="45" size="4"></part>
 						<part type="uint8_T" name="TD" start="43" size="2"></part>
 						<part type="bool_T" name="TRA" start="42" size="1"></part>
@@ -1717,9 +2913,11 @@
 					<property>force_presence=false</property>
 					<property>size=6</property>
 				</properties>
-				<part type="int32_T" name="Latitude in WGS - 84" start="25" size="24">
+				<part type="int32_T" name="Latitude in WGS - 84" start="25"
+					size="24">
 				</part>
-				<part type="int32_T" name="Longitude in WGS - 84" start="1" size="24">
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
@@ -1800,7 +2998,8 @@
 					<property>size=2</property>
 				</properties>
 				<part type="bool_T" name="RE" start="16" size="1"></part>
-				<part type="int16_T" name="Barometric Vertical Rate" start="1" size="15"></part>
+				<part type="int16_T" name="Barometric Vertical Rate" start="1"
+					size="15"></part>
 			</fixed>
 		</item>
 		<item name="Geometric Vertical Rate" reference="157">
@@ -1810,7 +3009,8 @@
 					<property>size=2</property>
 				</properties>
 				<part type="bool_T" name="RE" start="16" size="1"></part>
-				<part type="int16_T" name="Geometric Vertical Rate" start="1" size="15"></part>
+				<part type="int16_T" name="Geometric Vertical Rate" start="1"
+					size="15"></part>
 			</fixed>
 		</item>
 		<item name="Ground Speed" reference="160">
@@ -1840,7 +3040,8 @@
 					<property>secondaries_size=1</property>
 				</properties>
 				<part type="uint8_T" name="TI" start="8" size="2" byte="0"></part>
-				<part type="uint8_T" name="Rate of Turn" start="2" size="7" byte="1"></part>
+				<part type="uint8_T" name="Rate of Turn" start="2" size="7"
+					byte="1"></part>
 			</extended>
 		</item>
 		<item name="Target Identification" reference="170">
@@ -2059,7 +3260,8 @@
 				<properties>
 					<property>size=1</property>
 				</properties>
-				<part type="uint8_T" name="Service Identification" start="1" size="8"></part>
+				<part type="uint8_T" name="Service Identification" start="1"
+					size="8"></part>
 			</fixed>
 		</item>
 		<item name="Service Management" reference="016">
@@ -2122,7 +3324,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time Of Applicability Position" start="1" size="24"></part>
+				<part type="uint32_T" name="Time Of Applicability Position"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
 		<item name="Time of Applicability for Velocity" reference="072">
@@ -2131,7 +3334,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time Of Applicability Velocity" start="1" size="24"></part>
+				<part type="uint32_T" name="Time Of Applicability Velocity"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
 		<item name="Time of Message Reception for Position" reference="073">
@@ -2140,17 +3344,20 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time of Message Reception of Position" start="1" size="24"></part>
+				<part type="uint32_T" name="Time of Message Reception of Position"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
-		<item name="Time of Message Reception of Position-High Precision" reference="074">
+		<item name="Time of Message Reception of Position-High Precision"
+			reference="074">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
 				<part type="uint8_T" name="FSI" start="31" size="2"></part>
-				<part type="uint32_T" name="Time of Message Reception of Position-High Precision" start="1"
+				<part type="uint32_T"
+					name="Time of Message Reception of Position-High Precision" start="1"
 					size="30"></part>
 			</fixed>
 		</item>
@@ -2160,17 +3367,20 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time of Message Reception of Velocity" start="1" size="24"></part>
+				<part type="uint32_T" name="Time of Message Reception of Velocity"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
-		<item name="Time of Message Reception of Velocity-High Precision" reference="076">
+		<item name="Time of Message Reception of Velocity-High Precision"
+			reference="076">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
 				<part type="uint8_T" name="FSI" start="31" size="2"></part>
-				<part type="uint32_T" name="Time of Message Reception of Velocity-High Precision" start="1"
+				<part type="uint32_T"
+					name="Time of Message Reception of Velocity-High Precision" start="1"
 					size="30"></part>
 			</fixed>
 		</item>
@@ -2180,7 +3390,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time of Message Reception of Velocity" start="1" size="24"></part>
+				<part type="uint32_T" name="Time of Message Reception of Velocity"
+					start="1" size="24"></part>
 			</fixed>
 		</item>
 		<item name="Target Address" reference="080">
@@ -2199,8 +3410,10 @@
 					<property>repetitive=false</property>
 					<property>secondaries_size=1</property>
 				</properties>
-				<part type="uint8_T" name="NUCr or NAVc" start="6" size="3" byte="0"></part>
-				<part type="uint8_T" name="NUCp or NIC" start="2" size="4" byte="0"></part>
+				<part type="uint8_T" name="NUCr or NAVc" start="6" size="3"
+					byte="0"></part>
+				<part type="uint8_T" name="NUCp or NIC" start="2" size="4"
+					byte="0"></part>
 
 				<part type="bool_T" name="NICbaro" start="8" size="1" byte="1"></part>
 				<part type="uint8_T" name="SIL" start="6" size="2" byte="1"></part>
@@ -2233,8 +3446,10 @@
 						<part type="bool_T" name="NC" start="119" size="1"></part>
 						<part type="uint8_T" name="TCP number" start="113" size="6"></part>
 						<part type="int16_T" name="Altitude" start="97" size="16"></part>
-						<part type="int32_T" name="Latitude in WGS - 84" start="73" size="24"></part>
-						<part type="int32_T" name="Longitude in WGS - 84" start="49" size="24"></part>
+						<part type="int32_T" name="Latitude in WGS - 84" start="73"
+							size="24"></part>
+						<part type="int32_T" name="Longitude in WGS - 84" start="49"
+							size="24"></part>
 						<part type="uint8_T" name="Point Type" start="45" size="4"></part>
 						<part type="uint8_T" name="TD" start="43" size="2"></part>
 						<part type="bool_T" name="TRA" start="42" size="1"></part>
@@ -2251,20 +3466,25 @@
 					<property>force_presence=false</property>
 					<property>size=6</property>
 				</properties>
-				<part type="int32_T" name="Latitude in WGS - 84" start="25" size="24">
+				<part type="int32_T" name="Latitude in WGS - 84" start="25"
+					size="24">
 				</part>
-				<part type="int32_T" name="Longitude in WGS - 84" start="1" size="24">
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
-		<item name="High-Resolution Position in WGS-84 Co-ordinates" reference="131">
+		<item name="High-Resolution Position in WGS-84 Co-ordinates"
+			reference="131">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=8</property>
 				</properties>
-				<part type="int32_T" name="Latitude in WGS - 84" start="33" size="32"></part>
-				<part type="int32_T" name="Longitude in WGS - 84" start="1" size="32"></part>
+				<part type="int32_T" name="Latitude in WGS - 84" start="33"
+					size="32"></part>
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="32"></part>
 			</fixed>
 		</item>
 		<item name="Message Amplitude" reference="132">
@@ -2353,7 +3573,8 @@
 					<property>size=2</property>
 				</properties>
 				<part type="bool_T" name="RE" start="16" size="1"></part>
-				<part type="int16_T" name="Barometric Vertical Rate" start="1" size="15"></part>
+				<part type="int16_T" name="Barometric Vertical Rate" start="1"
+					size="15"></part>
 			</fixed>
 		</item>
 		<item name="Geometric Vertical Rate" reference="157">
@@ -2363,7 +3584,8 @@
 					<property>size=2</property>
 				</properties>
 				<part type="bool_T" name="RE" start="16" size="1"></part>
-				<part type="int16_T" name="Geometric Vertical Rate" start="1" size="15"></part>
+				<part type="int16_T" name="Geometric Vertical Rate" start="1"
+					size="15"></part>
 			</fixed>
 		</item>
 		<item name="Ground Speed" reference="160">
@@ -2634,7 +3856,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Intermediate State Selected Altitude Age" reference="ISA">
+				<item name="Intermediate State Selected Altitude Age"
+					reference="ISA">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -2774,7 +3997,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Surface Capabilities and Characteristics Age" reference="SCC">
+				<item name="Surface Capabilities and Characteristics Age"
+					reference="SCC">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -2817,7 +4041,8 @@
 			</repetitive>
 		</item>
 	</record>
-	<record name="CNS/ATM Ground Station and Service Status Reports" cat="23" id="eurocontrol_V1_2__023">
+	<record name="CNS/ATM Ground Station and Service Status Reports"
+		cat="23" id="eurocontrol_V1_2__023">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="000"></frn>
@@ -3085,9 +4310,11 @@
 					<property>repetitive=false</property>
 					<property>secondaries_size=3</property>
 				</properties>
-				<part type="uint8_T" name="ARTAS UNIT IDENTIFICATION" start="1" size="8" byte="0">
+				<part type="uint8_T" name="ARTAS UNIT IDENTIFICATION" start="1"
+					size="8" byte="0">
 				</part>
-				<part type="uint16_T" name="SYSTEM TRACK NUMBER" start="2" size="12" byte="2">
+				<part type="uint16_T" name="SYSTEM TRACK NUMBER" start="2"
+					size="12" byte="2">
 				</part>
 			</extended>
 		</item>
@@ -3113,7 +4340,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1" size="24">
+				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
@@ -3179,15 +4407,18 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Estmated Accuracy Of Track Position (Cartesian)" reference="110">
+		<item name="Estmated Accuracy Of Track Position (Cartesian)"
+			reference="110">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="uint16_T" name="X-Component accuracy" start="17" size="16">
+				<part type="uint16_T" name="X-Component accuracy" start="17"
+					size="16">
 				</part>
-				<part type="uint16_T" name="Y-Component accuray" start="1" size="16">
+				<part type="uint16_T" name="Y-Component accuray" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
@@ -3261,17 +4492,20 @@
 				</properties>
 				<part type="bool_T" name="QNC" start="15" size="1">
 				</part>
-				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL" start="1" size="14">
+				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL"
+					start="1" size="14">
 				</part>
 			</fixed>
 		</item>
-		<item name="Estimated Accuracy Of Calculated Track Flight Level" reference="165">
+		<item name="Estimated Accuracy Of Calculated Track Flight Level"
+			reference="165">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="uint16_T" name="CALCULATED TRACK FLIGHT LEVEL ACCURACY" start="1" size="16">
+				<part type="uint16_T" name="CALCULATED TRACK FLIGHT LEVEL ACCURACY"
+					start="1" size="16">
 				</part>
 			</fixed>
 		</item>
@@ -3309,9 +4543,11 @@
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="int16_T" name="X-VELOCITY COMPONENT" start="17" size="16">
+				<part type="int16_T" name="X-VELOCITY COMPONENT" start="17"
+					size="16">
 				</part>
-				<part type="int16_T" name="Y-VELOCITY COMPONENT" start="1" size="16">
+				<part type="int16_T" name="Y-VELOCITY COMPONENT" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
@@ -3321,21 +4557,26 @@
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="uint16_T" name="SPEED COMPONENT ACCURACY" start="17" size="16">
+				<part type="uint16_T" name="SPEED COMPONENT ACCURACY" start="17"
+					size="16">
 				</part>
-				<part type="uint16_T" name="HEADING COMPONENT ACCURACY" start="1" size="16">
+				<part type="uint16_T" name="HEADING COMPONENT ACCURACY" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
-		<item name="Estimated Accuracy Of Track Velocity (Cartesian)" reference="191">
+		<item name="Estimated Accuracy Of Track Velocity (Cartesian)"
+			reference="191">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="uint16_T" name="X-velocity component accuracy" start="17" size="16">
+				<part type="uint16_T" name="X-velocity component accuracy"
+					start="17" size="16">
 				</part>
-				<part type="uint16_T" name="Y-velocity component accuracy" start="1" size="16">
+				<part type="uint16_T" name="Y-velocity component accuracy"
+					start="1" size="16">
 				</part>
 			</fixed>
 		</item>
@@ -3377,13 +4618,15 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Estimated Accuracy Of Rate Of Climb/Descent" reference="230">
+		<item name="Estimated Accuracy Of Rate Of Climb/Descent"
+			reference="230">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="uint16_T" name="RATE OF C/D ESTIMATED ACCURACY" start="1" size="16">
+				<part type="uint16_T" name="RATE OF C/D ESTIMATED ACCURACY"
+					start="1" size="16">
 				</part>
 			</fixed>
 		</item>
@@ -3393,7 +4636,8 @@
 					<property>force_presence=false</property>
 					<property>size=1</property>
 				</properties>
-				<part type="int8_T" name="CALCULATED RATE OF TURN" start="1" size="8">
+				<part type="int8_T" name="CALCULATED RATE OF TURN" start="1"
+					size="8">
 				</part>
 			</fixed>
 		</item>
@@ -3403,7 +4647,8 @@
 					<property>force_presence=false</property>
 					<property>size=1</property>
 				</properties>
-				<part type="int8_T" name="RATE OF TURN ESTIMATED ACCURACY" start="1" size="8">
+				<part type="int8_T" name="RATE OF TURN ESTIMATED ACCURACY"
+					start="1" size="8">
 				</part>
 			</fixed>
 		</item>
@@ -3504,7 +4749,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Communication Capability And Flight Status" reference="386">
+		<item name="Communication Capability And Flight Status"
+			reference="386">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -3797,7 +5043,8 @@
 			</fixed>
 		</item>
 	</record>
-	<record name="transmission of minipln" cat="32" id="eurocontrol_V6_2__032">
+	<record name="transmission of minipln" cat="32"
+		id="eurocontrol_V6_2__032">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="015"></frn>
@@ -3894,9 +5141,11 @@
 					<property>repetitive=false</property>
 					<property>secondaries_size=3</property>
 				</properties>
-				<part type="uint8_T" name="ARTAS UNIT IDENTIFICATION" start="1" size="8" byte="0">
+				<part type="uint8_T" name="ARTAS UNIT IDENTIFICATION" start="1"
+					size="8" byte="0">
 				</part>
-				<part type="uint16_T" name="SYSTEM TRACK NUMBER" start="2" size="12" byte="2">
+				<part type="uint16_T" name="SYSTEM TRACK NUMBER" start="2"
+					size="12" byte="2">
 				</part>
 			</extended>
 		</item>
@@ -4046,7 +5295,8 @@
 			</fixed>
 		</item>
 	</record>
-	<record name="Monoradar services messages" cat="34" id="eurocontrol_V1_27__034">
+	<record name="Monoradar services messages" cat="34"
+		id="eurocontrol_V1_27__034">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="000"></frn>
@@ -4109,7 +5359,8 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="uint16_T" name="ANTENNA ROTATION SPEED" start="1" size="16">
+				<part type="uint16_T" name="ANTENNA ROTATION SPEED" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
@@ -4121,7 +5372,8 @@
 					<frn num="4" reference="SSR"></frn>
 					<frn num="3" reference="MDS"></frn>
 				</uap>
-				<item name="Status of the common elements of a System" reference="COM">
+				<item name="Status of the common elements of a System"
+					reference="COM">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4143,7 +5395,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Specific Status information for a MDS sensor" reference="MDS">
+				<item name="Specific Status information for a MDS sensor"
+					reference="MDS">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4167,7 +5420,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Specific Status information for a PSR sensor" reference="PSR">
+				<item name="Specific Status information for a PSR sensor"
+					reference="PSR">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4183,7 +5437,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Specific Status information for a SSR sensor" reference="SSR">
+				<item name="Specific Status information for a SSR sensor"
+					reference="SSR">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4209,7 +5464,8 @@
 					<frn num="4" reference="SSR"></frn>
 					<frn num="3" reference="MDS"></frn>
 				</uap>
-				<item name="Processing Mode of the common elements of a System" reference="COM">
+				<item name="Processing Mode of the common elements of a System"
+					reference="COM">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4221,7 +5477,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Specific Processing Mode information for a Mode S Sensor" reference="MDS">
+				<item name="Specific Processing Mode information for a Mode S Sensor"
+					reference="MDS">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4233,7 +5490,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Specific Processing Mode information for a PSR sensor" reference="PSR">
+				<item name="Specific Processing Mode information for a PSR sensor"
+					reference="PSR">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4247,7 +5505,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Specific Processing Mode information for a SSR sensor" reference="SSR">
+				<item name="Specific Processing Mode information for a SSR sensor"
+					reference="SSR">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4325,7 +5584,8 @@
 			</fixed>
 		</item>
 	</record>
-	<record name="Monoradar target reports" cat="48" id="eurocontrol_V1_15__048">
+	<record name="Monoradar target reports" cat="48"
+		id="eurocontrol_V1_15__048">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="140"></frn>
@@ -4418,7 +5678,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Calculated Position in Cartesian Co-ordinates" reference="042">
+		<item name="Calculated Position in Cartesian Co-ordinates"
+			reference="042">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -4690,7 +5951,8 @@
 					<frn num="3" reference="RPD"></frn>
 					<frn num="2" reference="APD"></frn>
 				</uap>
-				<item name="Difference in Azimuth Between PSR and SSR plot" reference="APD">
+				<item name="Difference in Azimuth Between PSR and SSR plot"
+					reference="APD">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4720,7 +5982,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Difference in Range Between PSR and SSR plot" reference="RPD">
+				<item name="Difference in Range Between PSR and SSR plot"
+					reference="RPD">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -4810,13 +6073,15 @@
 				</part>
 			</extended>
 		</item>
-		<item name="Calculated Track Velocity in Polar Co-ordinates" reference="200">
+		<item name="Calculated Track Velocity in Polar Co-ordinates"
+			reference="200">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="uint16_T" name="CALCULATED GROUNDSPEED" start="17" size="16">
+				<part type="uint16_T" name="CALCULATED GROUNDSPEED" start="17"
+					size="16">
 				</part>
 				<part type="uint16_T" name="CALCULATED HEADING" start="1" size="16">
 				</part>
@@ -4848,7 +6113,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Communications/ACAS Capability and Flight Status" reference="230">
+		<item name="Communications/ACAS Capability and Flight Status"
+			reference="230">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -4915,7 +6181,8 @@
 				<uap>
 					<frn num="1" reference="MD5"></frn>
 				</uap>
-				<item name="Mode 5 Data/Reports, Extended Mode 1 Code and X pulse" reference="MD5">
+				<item name="Mode 5 Data/Reports, Extended Mode 1 Code and X pulse"
+					reference="MD5">
 					<compound length="1">
 						<uap>
 							<frn num="8" reference="SUM"></frn>
@@ -4926,7 +6193,8 @@
 							<frn num="3" reference="TOS"></frn>
 							<frn num="2" reference="XP"></frn>
 						</uap>
-						<item name="Extended Mode 1 Code in Octal Representation" reference="EM1">
+						<item name="Extended Mode 1 Code in Octal Representation"
+							reference="EM1">
 							<fixed>
 								<properties>
 									<property>force_presence=false</property>
@@ -4948,7 +6216,8 @@
 								</part>
 							</fixed>
 						</item>
-						<item name="Mode 5 PIN /National Origin/ Mission Code" reference="PMN">
+						<item name="Mode 5 PIN /National Origin/ Mission Code"
+							reference="PMN">
 							<fixed>
 								<properties>
 									<property>force_presence=false</property>
@@ -5079,7 +6348,8 @@
 					<property>force_presence=false</property>
 					<property>size=1</property>
 				</properties>
-				<part type="uint8_T" name="Service Identification" start="1" size="8">
+				<part type="uint8_T" name="Service Identification" start="1"
+					size="8">
 				</part>
 			</fixed>
 		</item>
@@ -5111,7 +6381,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="Time Of Track Information" start="1" size="24">
+				<part type="uint32_T" name="Time Of Track Information" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
@@ -5185,19 +6456,23 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Calculated Position In WGS-84 Co-ordinates" reference="105">
+		<item name="Calculated Position In WGS-84 Co-ordinates"
+			reference="105">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=8</property>
 				</properties>
-				<part type="int32_T" name="Latitude in WGS - 84" start="33" size="32">
+				<part type="int32_T" name="Latitude in WGS - 84" start="33"
+					size="32">
 				</part>
-				<part type="int32_T" name="Longitude in WGS - 84" start="1" size="32">
+				<part type="int32_T" name="Longitude in WGS - 84" start="1"
+					size="32">
 				</part>
 			</fixed>
 		</item>
-		<item name="Mode 5 Data reports and Extended Mode 1 Code" reference="110">
+		<item name="Mode 5 Data reports and Extended Mode 1 Code"
+			reference="110">
 			<compound length="1">
 				<uap>
 					<frn num="8" reference="SUM"></frn>
@@ -5208,13 +6483,15 @@
 					<frn num="3" reference="TOS"></frn>
 					<frn num="2" reference="XP"></frn>
 				</uap>
-				<item name="Extended Mode 1 Code in Octal Representation" reference="EM1">
+				<item name="Extended Mode 1 Code in Octal Representation"
+					reference="EM1">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
 							<property>size=2</property>
 						</properties>
-						<part type="oct_T" name="Extended Mode 1 Code" start="1" size="12">
+						<part type="oct_T" name="Extended Mode 1 Code" start="1"
+							size="12">
 						</part>
 					</fixed>
 				</item>
@@ -5230,7 +6507,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Mode 5 PIN /National Origin/ Mission Code" reference="PMN">
+				<item name="Mode 5 PIN /National Origin/ Mission Code"
+					reference="PMN">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -5336,7 +6614,8 @@
 				</properties>
 				<part type="bool_T" name="QNH" start="16" size="1">
 				</part>
-				<part type="int16_T" name="Calculated Track Barometric Altitude" start="1" size="15">
+				<part type="int16_T" name="Calculated Track Barometric Altitude"
+					start="1" size="15">
 				</part>
 			</fixed>
 		</item>
@@ -5346,7 +6625,8 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="int16_T" name="Measured Flight Level" start="1" size="16">
+				<part type="int16_T" name="Measured Flight Level" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
@@ -5394,7 +6674,8 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="int16_T" name="Rate of Climb/Descent" start="1" size="16">
+				<part type="int16_T" name="Rate of Climb/Descent" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
@@ -5425,7 +6706,8 @@
 				</properties>
 				<part type="uint8_T" name="LENGTH" start="2" size="7" byte="0">
 				</part>
-				<part type="uint8_T" name="ORIENTATION" start="2" size="7" byte="1">
+				<part type="uint8_T" name="ORIENTATION" start="2" size="7"
+					byte="1">
 				</part>
 				<part type="uint8_T" name="WIDTH" start="2" size="7" byte="2">
 				</part>
@@ -5612,7 +6894,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Communication/ACAS Capability and Flight Status Age" reference="COM">
+				<item name="Communication/ACAS Capability and Flight Status Age"
+					reference="COM">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -5950,7 +7233,8 @@
 						</part>
 						<part type="bool_T" name="G" start="15" size="1">
 						</part>
-						<part type="int16_T" name="Last Measured Mode C Code" start="1" size="14">
+						<part type="int16_T" name="Last Measured Mode C Code" start="1"
+							size="14">
 						</part>
 					</fixed>
 				</item>
@@ -6048,7 +7332,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Barometric Pressure Setting (derived from Mode S BDS 4,0)" reference="BPS">
+				<item name="Barometric Pressure Setting (derived from Mode S BDS 4,0)"
+					reference="BPS">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -6068,7 +7353,9 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Communications/ACAS Capability and Flight Status reported by Mode-S" reference="COM">
+				<item
+					name="Communications/ACAS Capability and Flight Status reported by Mode-S"
+					reference="COM">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -6248,9 +7535,11 @@
 							<property>force_presence=false</property>
 							<property>size=6</property>
 						</properties>
-						<part type="int32_T" name="Latitude in WGS - 84" start="25" size="24">
+						<part type="int32_T" name="Latitude in WGS - 84" start="25"
+							size="24">
 						</part>
-						<part type="int32_T" name="Longitude in WGS - 84" start="1" size="24">
+						<part type="int32_T" name="Longitude in WGS - 84" start="1"
+							size="24">
 						</part>
 					</fixed>
 				</item>
@@ -6353,9 +7642,11 @@
 						</part>
 						<part type="int16_T" name="Altitude" start="97" size="16">
 						</part>
-						<part type="int32_T" name="Latitude in WGS - 84" start="73" size="24">
+						<part type="int32_T" name="Latitude in WGS - 84" start="73"
+							size="24">
 						</part>
-						<part type="int32_T" name="Longitude in WGS - 84" start="49" size="24">
+						<part type="int32_T" name="Longitude in WGS - 84" start="49"
+							size="24">
 						</part>
 						<part type="uint8_T" name="Point Type" start="45" size="4">
 						</part>
@@ -6391,7 +7682,8 @@
 							<property>force_presence=false</property>
 							<property>size=2</property>
 						</properties>
-						<part type="uint16_T" name="Velocity Uncertainty Category" start="1" size="16">
+						<part type="uint16_T" name="Velocity Uncertainty Category"
+							start="1" size="16">
 						</part>
 					</fixed>
 				</item>
@@ -6684,7 +7976,8 @@
 					<frn num="10" reference="AA"></frn>
 					<frn num="8" reference="ARC"></frn>
 				</uap>
-				<item name="Estimated Accuracy Of Acceleration (Cartesian)" reference="AA">
+				<item name="Estimated Accuracy Of Acceleration (Cartesian)"
+					reference="AA">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -6696,7 +7989,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Estimated Accuracy Of Calculated Track Barometric Altitude" reference="ABA">
+				<item name="Estimated Accuracy Of Calculated Track Barometric Altitude"
+					reference="ABA">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -6706,7 +8000,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Estimated Accuracy Of Calculated Track Geometric Altitude" reference="AGA">
+				<item name="Estimated Accuracy Of Calculated Track Geometric Altitude"
+					reference="AGA">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -6716,31 +8011,37 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Estimated Accuracy Of Track Position (Cartesian)" reference="APC">
+				<item name="Estimated Accuracy Of Track Position (Cartesian)"
+					reference="APC">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
 							<property>size=4</property>
 						</properties>
-						<part type="int16_T" name="APC (X-Component)" start="17" size="16">
+						<part type="int16_T" name="APC (X-Component)" start="17"
+							size="16">
 						</part>
 						<part type="int16_T" name="APC (Y-Component)" start="1" size="16">
 						</part>
 					</fixed>
 				</item>
-				<item name="Estimated Accuracy Of Track Position (WGS-84)" reference="APW">
+				<item name="Estimated Accuracy Of Track Position (WGS-84)"
+					reference="APW">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
 							<property>size=4</property>
 						</properties>
-						<part type="int16_T" name="Latitude Component" start="17" size="16">
+						<part type="int16_T" name="Latitude Component" start="17"
+							size="16">
 						</part>
-						<part type="int16_T" name="Longitude Component" start="1" size="16">
+						<part type="int16_T" name="Longitude Component" start="1"
+							size="16">
 						</part>
 					</fixed>
 				</item>
-				<item name="Estimated Accuracy Of Rate Of Climb/Descent" reference="ARC">
+				<item name="Estimated Accuracy Of Rate Of Climb/Descent"
+					reference="ARC">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -6750,7 +8051,8 @@
 						</part>
 					</fixed>
 				</item>
-				<item name="Estimated Accuracy Of Track Velocity (Cartesian)" reference="ATV">
+				<item name="Estimated Accuracy Of Track Velocity (Cartesian)"
+					reference="ATV">
 					<fixed>
 						<properties>
 							<property>force_presence=false</property>
@@ -6781,9 +8083,11 @@
 					<property>primary_size=3</property>
 					<property>repetitive=true</property>
 				</properties>
-				<part type="uint8_T" name="SYSTEM UNIT IDENTIFICATION" start="17" size="8">
+				<part type="uint8_T" name="SYSTEM UNIT IDENTIFICATION" start="17"
+					size="8">
 				</part>
-				<part type="uint16_T" name="SYSTEM TRACK NUMBER" start="2" size="15">
+				<part type="uint16_T" name="SYSTEM TRACK NUMBER" start="2"
+					size="15">
 				</part>
 			</extended>
 		</item>
@@ -6798,7 +8102,8 @@
 					<frn num="8" reference="CST"></frn>
 					<frn num="7" reference="CSN"></frn>
 				</uap>
-				<item name="Contributing Sensors With Local Tracknumbers" reference="CST">
+				<item name="Contributing Sensors With Local Tracknumbers"
+					reference="CST">
 					<repetitive>
 						<properties>
 							<property>force_presence=false</property>
@@ -6811,11 +8116,13 @@
 						</part>
 						<part type="uint8_T" name="TYP" start="17" size="4">
 						</part>
-						<part type="uint16_T" name="LOCAL TRACK NUMBER" start="1" size="16">
+						<part type="uint16_T" name="LOCAL TRACK NUMBER" start="1"
+							size="16">
 						</part>
 					</repetitive>
 				</item>
-				<item name="Contributing Sensors No Local Tracknumbers" reference="CSN">
+				<item name="Contributing Sensors No Local Tracknumbers"
+					reference="CSN">
 					<repetitive>
 						<properties>
 							<property>force_presence=false</property>
@@ -6844,7 +8151,8 @@
 			</repetitive>
 		</item>
 	</record>
-	<record name="SDPS Service Status Messages" cat="65" id="eurocontrol_V1_3__065">
+	<record name="SDPS Service Status Messages" cat="65"
+		id="eurocontrol_V1_3__065">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="000"></frn>
@@ -6958,7 +8266,8 @@
 			</repetitive>
 		</item>
 	</record>
-	<record name="Session And Service Control Messages" cat="252" id="eurocontrol_V6_2__252">
+	<record name="Session And Service Control Messages" cat="252"
+		id="eurocontrol_V6_2__252">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="015"></frn>
@@ -7119,7 +8428,8 @@
 				</part>
 				<part type="uint8_T" name="Latitude (minutes)" start="33" size="6">
 				</part>
-				<part type="uint8_T" name="Latitude (secondes)" start="25" size="6">
+				<part type="uint8_T" name="Latitude (secondes)" start="25"
+					size="6">
 				</part>
 				<part type="uint8_T" name="Longitude (degree)" start="17" size="8">
 				</part>
@@ -7127,7 +8437,8 @@
 				</part>
 				<part type="uint8_T" name="Longitude (minutes)" start="9" size="6">
 				</part>
-				<part type="uint8_T" name="Longitude (secondes)" start="1" size="6">
+				<part type="uint8_T" name="Longitude (secondes)" start="1"
+					size="6">
 				</part>
 			</repetitive>
 		</item>
@@ -7702,7 +9013,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Periodical Characteristics Of Sensor Information Service" reference="370">
+		<item name="Periodical Characteristics Of Sensor Information Service"
+			reference="370">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7712,7 +9024,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Refreshment Period Of Sensor Information Service" reference="400">
+		<item name="Refreshment Period Of Sensor Information Service"
+			reference="400">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7722,7 +9035,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Discrete Parameters Of Sensor Information Service" reference="410">
+		<item name="Discrete Parameters Of Sensor Information Service"
+			reference="410">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7732,7 +9046,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="Time Stamping Criterion Of Sensor Information Service" reference="420">
+		<item name="Time Stamping Criterion Of Sensor Information Service"
+			reference="420">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7742,7 +9057,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="SSR Range Bias Criterion Of Sensor Information Service" reference="430">
+		<item name="SSR Range Bias Criterion Of Sensor Information Service"
+			reference="430">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7752,7 +9068,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="SSR Range Gain Criterion Of Sensor Information Service" reference="440">
+		<item name="SSR Range Gain Criterion Of Sensor Information Service"
+			reference="440">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7762,7 +9079,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="SSR Azimuth Bias Criterion Of Sensor Information Service" reference="450">
+		<item name="SSR Azimuth Bias Criterion Of Sensor Information Service"
+			reference="450">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7772,7 +9090,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="PR Range Bias Criterion Of Sensor Information Service" reference="460">
+		<item name="PR Range Bias Criterion Of Sensor Information Service"
+			reference="460">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7782,7 +9101,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="PR Range Gain Criterion Of Sensor Information Service" reference="470">
+		<item name="PR Range Gain Criterion Of Sensor Information Service"
+			reference="470">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7792,7 +9112,8 @@
 				</part>
 			</fixed>
 		</item>
-		<item name="PR Azimuth Bias Criterion Of Sensor Information Service" reference="480">
+		<item name="PR Azimuth Bias Criterion Of Sensor Information Service"
+			reference="480">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -7900,7 +9221,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1" size="24">
+				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
@@ -7996,7 +9318,8 @@
 				</properties>
 				<part type="bool_T" name="QNC" start="15" size="1">
 				</part>
-				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL" start="1" size="14">
+				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL"
+					start="1" size="14">
 				</part>
 			</fixed>
 		</item>
@@ -8022,9 +9345,11 @@
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="int16_T" name="X-VELOCITY COMPONENT" start="17" size="16">
+				<part type="int16_T" name="X-VELOCITY COMPONENT" start="17"
+					size="16">
 				</part>
-				<part type="int16_T" name="Y-VELOCITY COMPONENT" start="1" size="16">
+				<part type="int16_T" name="Y-VELOCITY COMPONENT" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
@@ -8240,7 +9565,8 @@
 					<property>repetitive=false</property>
 					<property>secondaries_size=1</property>
 				</properties>
-				<part type="uint8_T" name="NUMERO VERSION" start="6" size="3" byte="0">
+				<part type="uint8_T" name="NUMERO VERSION" start="6" size="3"
+					byte="0">
 				</part>
 				<part type="uint8_T" name="NAP" start="4" size="2" byte="0">
 				</part>
@@ -8248,7 +9574,8 @@
 				</part>
 				<part type="uint8_T" name="N/S" start="1" size="2" byte="0">
 				</part>
-				<part type="uint16_T" name="NUMERO DE PISTE" start="1" size="16" byte="2">
+				<part type="uint16_T" name="NUMERO DE PISTE" start="1" size="16"
+					byte="2">
 				</part>
 				<part type="bool_T" name="V" start="16" size="1" byte="4">
 				</part>
@@ -8258,9 +9585,11 @@
 				</part>
 				<part type="oct_T" name="Mode/3A" start="1" size="12" byte="4">
 				</part>
-				<part type="uint16_T" name="NUMERO PLAN DE VOL CAUTRA" start="1" size="16" byte="6">
+				<part type="uint16_T" name="NUMERO PLAN DE VOL CAUTRA" start="1"
+					size="16" byte="6">
 				</part>
-				<part type="String_Type" name="TKOF AIRPORT" start="1" size="32" byte="10">
+				<part type="String_Type" name="TKOF AIRPORT" start="1" size="32"
+					byte="10">
 					<properties>
 						<property>keep_code=false</property>
 						<property>stream_character_size=8</property>
@@ -8289,7 +9618,8 @@
 				</part>
 				<part type="bool_T" name="INH" start="31" size="1">
 				</part>
-				<part type="uint8_T" name="NUMERO DE TYPE ALARME" start="25" size="6">
+				<part type="uint8_T" name="NUMERO DE TYPE ALARME" start="25"
+					size="6">
 				</part>
 				<part type="uint8_T" name="NUMERO VERSION" start="22" size="3">
 				</part>
@@ -8331,7 +9661,8 @@
 				</part>
 				<part type="uint16_T" name="NUMERO ALARME" start="33" size="15">
 				</part>
-				<part type="uint8_T" name="NUMERO DE TYPE ALARME" start="25" size="8">
+				<part type="uint8_T" name="NUMERO DE TYPE ALARME" start="25"
+					size="8">
 				</part>
 				<part type="uint8_T" name="NUMERO VERSION" start="22" size="3">
 				</part>
@@ -8359,9 +9690,11 @@
 				</part>
 				<part type="uint32_T" name="O01-O32" start="73" size="32">
 				</part>
-				<part type="int16_T" name="NIVEAU INFERIEUR DE VALIDITE ALERTE" start="57" size="16">
+				<part type="int16_T" name="NIVEAU INFERIEUR DE VALIDITE ALERTE"
+					start="57" size="16">
 				</part>
-				<part type="int16_T" name="NIVEAU SUPERIEUR DE VALIDITE ALERTE" start="41" size="16">
+				<part type="int16_T" name="NIVEAU SUPERIEUR DE VALIDITE ALERTE"
+					start="41" size="16">
 				</part>
 				<part type="uint8_T" name="NUMERO VERSION" start="38" size="3">
 				</part>
@@ -8371,14 +9704,17 @@
 				</part>
 				<part type="uint8_T" name="N/S" start="33" size="2">
 				</part>
-				<part type="uint16_T" name="NUMERO DE PISTE 1 EN ALERTE" start="17" size="16">
+				<part type="uint16_T" name="NUMERO DE PISTE 1 EN ALERTE" start="17"
+					size="16">
 				</part>
-				<part type="uint16_T" name="NUMERO DE PISTE 2 EN ALERTE" start="1" size="16">
+				<part type="uint16_T" name="NUMERO DE PISTE 2 EN ALERTE" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
 	</record>
-	<record name="Session And Service Control Messages" cat="252" id="V3R4__252">
+	<record name="Session And Service Control Messages" cat="252"
+		id="V3R4__252">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="015"></frn>
@@ -8467,9 +9803,7 @@
 			</repetitive>
 		</item>
 	</record>
-	<!--
-	   CAT 30 APPROCHE, "DDI STR-APPROCHE" V3R2 
-	  -->
+	<!-- CAT 30 APPROCHE, "DDI STR-APPROCHE" V3R2 -->
 	<record name="air situation picture" cat="30" id="V3R2__030">
 		<uap>
 			<frn num="1" reference="010"></frn>
@@ -8514,7 +9848,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1" size="24">
+				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
@@ -8526,7 +9861,8 @@
 					<property>repetitive=false</property>
 					<property>secondaries_size=3</property>
 				</properties>
-				<part type="uint16_T" name="TRACK NUMBER" start="2" size="10" byte="0">
+				<part type="uint16_T" name="TRACK NUMBER" start="2" size="10"
+					byte="0">
 				</part>
 				<part type="uint8_T" name="N/S" start="17" size="2" byte="0">
 				</part>
@@ -8638,7 +9974,8 @@
 				</part>
 				<part type="bool_T" name="GC" start="15" size="1">
 				</part>
-				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL" start="1" size="14">
+				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL"
+					start="1" size="14">
 				</part>
 			</fixed>
 		</item>
@@ -8652,7 +9989,8 @@
 				</part>
 				<part type="bool_T" name="GC" start="15" size="1">
 				</part>
-				<part type="int16_T" name="MEASURED TRACK FLIGHT LEVEL" start="1" size="14">
+				<part type="int16_T" name="MEASURED TRACK FLIGHT LEVEL" start="1"
+					size="14">
 				</part>
 			</fixed>
 		</item>
@@ -8863,7 +10201,7 @@
 			</extended>
 		</item>
 	</record>
-		<record name="Supervision" cat="255" id="V3R2__255">
+	<record name="Supervision" cat="255" id="V3R2__255">
 		<uap>
 			<frn num="1" reference="IDEN"></frn>
 			<frn num="2" reference="HEM"></frn>
@@ -8915,7 +10253,8 @@
 				</part>
 			</extended>
 		</item>
-		<item name="Niveaux optionnels assignes a la carte dynamique" reference="NIVC">
+		<item name="Niveaux optionnels assignes a la carte dynamique"
+			reference="NIVC">
 			<fixed>
 				<properties>
 					<property>force_presence=false</property>
@@ -8949,11 +10288,11 @@
 				<part type="uint_T" name="ORD" start="6" size="3" byte="8">
 				</part>
 				<part type="String_Type" name="CART" start="9" size="64" byte="7">
-                                        <properties>
-                                                <property>keep_code=false</property>
-                                                <property>stream_character_size=8</property>
-                                                <property>stream_coding=ascii</property>
-                                        </properties>
+					<properties>
+						<property>keep_code=false</property>
+						<property>stream_character_size=8</property>
+						<property>stream_coding=ascii</property>
+					</properties>
 				</part>
 			</extended>
 		</item>
@@ -8979,16 +10318,17 @@
 			</repetitive>
 		</item>
 	</record>
-	
-		<record name="Session And Service Control Messages" cat="252" id="scansim__252">
+
+	<record name="Session And Service Control Messages" cat="252"
+		id="scansim__252">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="2" reference="015"></frn>
 			<frn num="3" reference="020"></frn>
 			<frn num="4" reference="035"></frn>
 			<frn num="5" reference="110"></frn>
-			<!-- REM: 330 et 210 n'ont pas l'aire d'etre present dans le FSPEC, mais
-			  ils sont mentionnes (mais non decrits) dans le DDI... -->
+			<!-- REM: 330 et 210 n'ont pas l'aire d'etre present dans le FSPEC, mais 
+				ils sont mentionnes (mais non decrits) dans le DDI... -->
 		</uap>
 		<item name="Server Identification Tag" reference="010">
 			<fixed>
@@ -9035,7 +10375,7 @@
 			</fixed>
 		</item>
 		<item name="Service Identification" reference="110">
-		        <fixed>
+			<fixed>
 				<properties>
 					<property>force_presence=false</property>
 					<property>size=1</property>
@@ -9047,9 +10387,9 @@
 			</fixed>
 		</item>
 	</record>
-	
-	
-		<record name="air situation picture" cat="30" id="scansim__030">
+
+
+	<record name="air situation picture" cat="30" id="scansim__030">
 		<uap>
 			<frn num="1" reference="010"></frn>
 			<frn num="3" reference="030"></frn>
@@ -9129,7 +10469,8 @@
 					<property>force_presence=false</property>
 					<property>size=3</property>
 				</properties>
-				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1" size="24">
+				<part type="uint32_T" name="TIME OF LAST UPDATE" start="1"
+					size="24">
 				</part>
 			</fixed>
 		</item>
@@ -9237,9 +10578,11 @@
 					<property>force_presence=false</property>
 					<property>size=4</property>
 				</properties>
-				<part type="int16_T" name="X-VELOCITY COMPONENT" start="17" size="16">
+				<part type="int16_T" name="X-VELOCITY COMPONENT" start="17"
+					size="16">
 				</part>
-				<part type="int16_T" name="Y-VELOCITY COMPONENT" start="1" size="16">
+				<part type="int16_T" name="Y-VELOCITY COMPONENT" start="1"
+					size="16">
 				</part>
 			</fixed>
 		</item>
@@ -9358,7 +10701,7 @@
 			</fixed>
 		</item>
 	</record>
-	
+
 	<record name="OIR file header" cat="1" id="oir_header">
 		<uap>
 			<frn num="20" reference="SPE"></frn>
