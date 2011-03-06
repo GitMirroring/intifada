@@ -139,16 +139,16 @@ void help()
     std::cout << "usage: -h -f <asterix description file> -c asterix type -i idx -s source -t source type\n";
     std::cout << "\t-h  short help" << std::endl;
     std::cout << "\t-f asterix description file" << std::endl;
-    std::cout << "\t-c asterix type" << std::endl;
+    std::cout << "\t-c associated asterix type (only for INTERNAL match id lines)" << std::endl;
     std::cout << "\t-i index if applicable" << std::endl;
-    std::cout << "\t-I use internal description" << std::endl;
+    //std::cout << "\t-I use internal description" << std::endl;
     std::cout << "\t-s source file ('-' means stdin)" << std::endl;
     std::cout << "\t-t source type (INTERNAL|PURE|";
 #ifdef INTIFADA_HAVE_PCAP
     std::cout << "PCAP|";
 #endif
     std::cout << "LIMITED_PCAP)" << std::endl;
-    std::cout << "\t-F family if applicable (for PURE for example)" << std::endl;
+    std::cout << "\t-F family if applicable (for PURE|PCAP|LIMITED_PCAP)" << std::endl;
     std::cout << "\t-d ALL|NOTNULL dump (if NOTNULL no null values are printed)" << std::endl;
     std::cout << "\t-u user data text" << std::endl;
     std::cout << "\tif -t and -s aren't specified, messages are taken from internal" << std::endl;
@@ -163,6 +163,7 @@ void help()
     std::cout << "\tuser data is transmitted to code which handle source type if applicable" << std::endl;
     std::cout << "\n\tLIMITED_PCAP have limited filtering support (just ether dst|src mac addr)" << std::endl;
     std::cout << "\n\tif INTERNAL is selected and no source file is selected, source is " << Options::get_internal_source_default() << std::endl;
+    std::cout << "\n\tif -d isn't specified, check mecanism is activated" << std::endl;
 
   }
 int handle_options(Options& options,int argc, char**argv)
@@ -188,7 +189,8 @@ int handle_options(Options& options,int argc, char**argv)
         options.set_idx(optarg);
         break;
       case 'I':
-        options.set_internal_description(true);
+        //options.set_internal_description(true);
+        std::cout << "-I option is inactive" << std::endl;
         break;
       case 's':
         options.set_source(optarg);
