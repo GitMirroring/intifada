@@ -70,6 +70,8 @@ public:
   const std::string& get_userdata()const;
   void set_userdata(const std::string& ud);
 
+  void set_loop(int l);
+  int get_loop()const;
 private:
   static std::string internal_source_default_;
 private:
@@ -83,11 +85,11 @@ private:
   std::string dump_type_;
   std::string family_;
   bool internal_description_;
-
   std::string userdata_;
+  int loop_;
   };
 
-void help();
+void help(Options& options);
 int handle_options(Options& options,int argc, char**argv);
 
 #endif // OPTIONS_HXX_
