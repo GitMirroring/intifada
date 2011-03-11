@@ -42,3 +42,5 @@
 	  because with resize, fspec will be shrink if a frn nearest the begining is
 	  set after a frn farther.
 	+ cendl and cend log system suppression (use std::endl instead)
+	+ add release_on_clear(bool) on Message and Block to avoid memory release of subsequent parts
+	+ Block::clear() stop erase reference to record model
