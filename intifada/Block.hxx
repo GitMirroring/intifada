@@ -49,11 +49,20 @@ namespace intifada
     Block(const intifada::Record_Repository* rep, const std::string& family, uint8_t cat)
     throw(Parsing_Unknow_Category);
 
+    /// set the policy release
+    /**
+     * @param active true on block clear (upon destruction or explicit call)
+     * clear also all subsequent records. Default policy
+     * @param active fasle on block clear (upon destruction or explicit call)
+     * don't clear subsequent records
+     */
+    void release_on_clear(bool active);
+
     virtual ~Block();
 
     /// clear the block content
     void clear();
-public:
+
     /// get block category
     uint8_t category()const;
 
@@ -152,7 +161,7 @@ public:
 
     record_list_t records_;
 
-
+    bool delete_records_;
 
   };
 }
