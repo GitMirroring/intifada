@@ -62,8 +62,12 @@ int intifada::Configuration_XML_Reader::open()
 
 void intifada::Configuration_XML_Reader::release()
   {
+	if(parser_!=NULL)
+	{
     xmlFreeDoc(parser_);
     xmlCleanupParser();
+    parser_=NULL;
+	}
     return;
   }
 
