@@ -407,7 +407,7 @@ void check_from_scratch(intifada::Record* cat_001)
 void load_repository(bool xml)
   {
     intifada::Record_Repository* rep=intifada::Record_Repository::instance();
-    rep->clear();
+    rep->release();
     create_001_eurocontrol(xml);
   }
 
