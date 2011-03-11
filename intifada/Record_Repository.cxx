@@ -106,7 +106,7 @@ intifada::Record_Repository::Record_Repository():
 
 intifada::Record_Repository::~Record_Repository()
 {
-  clear();
+  this->release();
 }
 
 intifada::Record_Repository*
@@ -174,7 +174,7 @@ intifada::Record_Repository::get_pointer(const std::string&family,uint8_t cat)co
 }
 
 void
-intifada::Record_Repository::clear()
+intifada::Record_Repository::release()
 {
   for(record_repository_iterator_t it=rep_.begin();it!=rep_.end();++it){
     Record_Node&r=(*it).second;

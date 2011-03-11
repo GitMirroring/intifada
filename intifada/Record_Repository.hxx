@@ -125,7 +125,7 @@ public:
     const Record* get_pointer(const std::string&family,uint8_t cat)const;
 
     // clear all families
-    void clear();
+    void release();
 
     // Walk through all knonw categories
     int foreach(Structure_Functor *f)const;
