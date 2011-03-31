@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -33,8 +33,8 @@ namespace intifada
   public:
     typedef T_ value_type;
 
-    Integer_T(const std::string& name);
-    Integer_T(const std::string& name,T_ i);
+    Integer_T();
+    Integer_T(T_ i);
 
     /// Copy constructor
     Integer_T(const Integer_T&rhs);
@@ -143,7 +143,7 @@ namespace intifada
 
     T_& operator=(const T_& rhs);
 
-    operator T_();
+    operator T_()const;
 
     Integer_T& operator+=(const T_& rhs);
 

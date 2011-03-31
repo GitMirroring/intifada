@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -24,9 +24,9 @@
 
 #include <intifada/Byte_Manipulation.hxx>
 
-intifada::Type::Type(const std::string& name):
+intifada::Type::Type():
   inherited()
-  ,type_name_(name)
+  ,type_name_()
 {}
 
 intifada::Type::Type(const Type&rhs):
@@ -45,6 +45,12 @@ intifada::Type& intifada::Type::operator=(const Type&rhs)
   }
 
 intifada::Type::~Type(){}
+
+/// Call this to setup type identification
+void intifada::Type::set_type_id()
+{
+	type_name_=this->get_type_id();
+}
 
 /// Put asterix stream in a stream byte
 void

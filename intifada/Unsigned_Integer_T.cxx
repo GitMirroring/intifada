@@ -17,11 +17,11 @@
  */
 
 template <typename T_>
-intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T(const std::string& name):
-  inherited(name)
+intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T():
+  inherited()
 {}
 
 template <typename T_>
-intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T(const std::string& name,T_ i):
-  inherited(name,i)
+intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T(T_ i):
+  inherited(i)
 {}

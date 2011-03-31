@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009, 2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -20,11 +20,16 @@
 #include <intifada/Type_Repository.hxx>
 
 intifada::uint8_T::uint8_T():
-  inherited("uint8_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
 
 intifada::uint8_T::uint8_T(uint8_t i):
-  inherited("uint8_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
 
 intifada::uint8_T::uint8_T(const uint8_T& rhs):
   inherited(rhs)
@@ -34,6 +39,10 @@ intifada::uint8_T::uint8_T(const Type&rhs):
   inherited(dynamic_cast<const uint8_T&>(rhs))
 {}
 
+std::string intifada::uint8_T::get_type_id()const
+{
+	return "uint8_T";
+}
 
 intifada::uint8_T& intifada::uint8_T::operator=(const Type&rhs)
   {
@@ -57,21 +66,19 @@ intifada::uint8_T::clone()const
   return ret;
 }
 
-intifada::uint8_T::uint8_T(const std::string& n):
-  inherited(n)
-{}
+intifada::uint16_T::uint16_T()
+:inherited()
+{
+	this->set_type_id();
+}
 
-intifada::uint8_T::uint8_T(const std::string& n,uint8_t i):
-  inherited(n,i)
-{}
-
-
-intifada::uint16_T::uint16_T():
-  inherited("uint16_T"){}
 
 intifada::uint16_T::uint16_T(uint16_t i):
-  inherited("uint16_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
+
 
 intifada::uint16_T::uint16_T(const uint16_T& rhs):
   inherited(rhs)
@@ -80,6 +87,11 @@ intifada::uint16_T::uint16_T(const uint16_T& rhs):
 intifada::uint16_T::uint16_T(const Type&rhs):
   inherited(dynamic_cast<const uint16_T&>(rhs))
 {}
+
+std::string intifada::uint16_T::get_type_id()const
+{
+	return "uint16_T";
+}
 
 intifada::uint16_T& intifada::uint16_T::operator=(const Type&rhs)
   {
@@ -103,21 +115,17 @@ intifada::uint16_T::clone()const
   return ret;
 }
 
-intifada::uint16_T::uint16_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::uint16_T::uint16_T(const std::string& n,uint16_t i):
-  inherited(n,i)
-{}
-
-
 intifada::uint32_T::uint32_T():
-  inherited("uint32_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
 
 intifada::uint32_T::uint32_T(uint32_t i):
-  inherited("uint32_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
 
 intifada::uint32_T::uint32_T(const uint32_T& rhs):
   inherited(rhs)
@@ -126,6 +134,11 @@ intifada::uint32_T::uint32_T(const uint32_T& rhs):
 intifada::uint32_T::uint32_T(const Type&rhs):
   inherited(dynamic_cast<const uint32_T&>(rhs))
 {}
+
+std::string intifada::uint32_T::get_type_id()const
+{
+	return "uint32_T";
+}
 
 intifada::uint32_T& intifada::uint32_T::operator=(const Type&rhs)
   {
@@ -149,21 +162,18 @@ intifada::uint32_T::clone()const
   return ret;
 }
 
-intifada::uint32_T::uint32_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::uint32_T::uint32_T(const std::string& n,uint32_t i):
-  inherited(n,i)
-{}
-
-
 intifada::uint64_T::uint64_T():
-  inherited("uint64_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::uint64_T::uint64_T(uint64_t i):
-  inherited("uint64_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
 
 intifada::uint64_T::uint64_T(const uint64_T& rhs):
   inherited(rhs)
@@ -172,6 +182,11 @@ intifada::uint64_T::uint64_T(const uint64_T& rhs):
 intifada::uint64_T::uint64_T(const Type&rhs):
   inherited(dynamic_cast<const uint64_T&>(rhs))
 {}
+
+std::string intifada::uint64_T::get_type_id()const
+{
+	return "uint64_T";
+}
 
 intifada::uint64_T& intifada::uint64_T::operator=(const Type&rhs)
   {
@@ -195,20 +210,19 @@ intifada::uint64_T::clone()const
   return ret;
 }
 
-intifada::uint64_T::uint64_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::uint64_T::uint64_T(const std::string& n,uint64_t i):
-  inherited(n,i)
-{}
-
 intifada::bool_T::bool_T():
-  inherited("bool_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::bool_T::bool_T(bool i):
-  inherited("bool_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
+
 
 intifada::bool_T::bool_T(const bool_T& rhs):
   inherited(rhs)
@@ -217,6 +231,11 @@ intifada::bool_T::bool_T(const bool_T& rhs):
 intifada::bool_T::bool_T(const Type&rhs):
   inherited(dynamic_cast<const bool_T&>(rhs))
 {}
+
+std::string intifada::bool_T::get_type_id()const
+{
+	return "bool_T";
+}
 
 intifada::bool_T& intifada::bool_T::operator=(const Type&rhs)
   {
@@ -245,20 +264,19 @@ ssize_t intifada::bool_T::get_size()const
   return 1;
 }
 
-intifada::bool_T::bool_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::bool_T::bool_T(const std::string& n,bool i):
-  inherited(n,i)
-{}
-
 intifada::int8_T::int8_T():
-  inherited("int8_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::int8_T::int8_T(int8_t i):
-  inherited("int8_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
+
 
 intifada::int8_T::int8_T(const int8_T& rhs):
   inherited(rhs)
@@ -267,6 +285,11 @@ intifada::int8_T::int8_T(const int8_T& rhs):
 intifada::int8_T::int8_T(const Type&rhs):
   inherited(dynamic_cast<const int8_T&>(rhs))
 {}
+
+std::string intifada::int8_T::get_type_id()const
+{
+	return "int8_T";
+}
 
 intifada::int8_T& intifada::int8_T::operator=(const Type&rhs)
   {
@@ -290,21 +313,19 @@ intifada::int8_T::clone()const
   return ret;
 }
 
-intifada::int8_T::int8_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::int8_T::int8_T(const std::string& n,int8_t i):
-  inherited(n,i)
-{}
-
-
 intifada::int16_T::int16_T():
-  inherited("int16_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::int16_T::int16_T(int16_t i):
-  inherited("int16_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
+
 
 intifada::int16_T::int16_T(const int16_T& rhs):
   inherited(rhs)
@@ -313,6 +334,11 @@ intifada::int16_T::int16_T(const int16_T& rhs):
 intifada::int16_T::int16_T(const Type&rhs):
   inherited(dynamic_cast<const int16_T&>(rhs))
 {}
+
+std::string intifada::int16_T::get_type_id()const
+{
+	return "int16_T";
+}
 
 intifada::int16_T& intifada::int16_T::operator=(const Type&rhs)
   {
@@ -336,25 +362,23 @@ intifada::int16_T::clone()const
   return ret;
 }
 
-intifada::int16_T::int16_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::int16_T::int16_T(const std::string& n,int16_t i):
-  inherited(n,i)
-{}
-
-
 intifada::int32_T::int32_T():
-  inherited("int32_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::int32_T::int32_T(int32_t i):
-  inherited("int32_T",i)
+  inherited(i)
 {}
 
 intifada::int32_T::int32_T(const int32_T& rhs):
   inherited(rhs)
-{}
+{
+	this->set_type_id();
+}
+
 
 intifada::int32_T::int32_T(const Type&rhs):
   inherited(dynamic_cast<const int32_T&>(rhs))
@@ -364,6 +388,11 @@ intifada::int32_T& intifada::int32_T::operator=(const Type&rhs)
   {
     return this->operator=(dynamic_cast<const int32_T&>(rhs));
   }
+
+std::string intifada::int32_T::get_type_id()const
+{
+	return "int32_T";
+}
 
 intifada::int32_T&
 intifada::int32_T::operator=(const int32_T& rhs)
@@ -382,29 +411,32 @@ intifada::int32_T::clone()const
   return ret;
 }
 
-intifada::int32_T::int32_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::int32_T::int32_T(const std::string& n,int32_t i):
-  inherited(n,i)
-{}
-
-
 intifada::int64_T::int64_T():
-  inherited("int64_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::int64_T::int64_T(int64_t i):
-  inherited("int64_T",i)
+  inherited(i)
 {}
 
 intifada::int64_T::int64_T(const int64_T& rhs):
   inherited(rhs)
-{}
+{
+	this->set_type_id();
+}
+
 
 intifada::int64_T::int64_T(const Type&rhs):
   inherited(dynamic_cast<const int64_T&>(rhs))
 {}
+
+std::string intifada::int64_T::get_type_id()const
+{
+	return "int64_T";
+}
 
 intifada::int64_T& intifada::int64_T::operator=(const Type&rhs)
   {
@@ -428,29 +460,32 @@ intifada::int64_T::clone()const
   return ret;
 }
 
-intifada::int64_T::int64_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::int64_T::int64_T(const std::string& n,int64_t i):
-  inherited(n,i)
-{}
-
-
 intifada::oct_T::oct_T():
-  inherited("oct_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::oct_T::oct_T(uint16_t i):
-  inherited("oct_T",i)
+  inherited(i)
 {}
 
 intifada::oct_T::oct_T(const oct_T& rhs):
   inherited(rhs)
-{}
+{
+	this->set_type_id();
+}
+
 
 intifada::oct_T::oct_T(const Type&rhs):
   inherited(dynamic_cast<const oct_T&>(rhs))
 {}
+
+std::string intifada::oct_T::get_type_id()const
+{
+	return "oct_T";
+}
 
 intifada::oct_T& intifada::oct_T::operator=(const Type&rhs)
   {
@@ -474,45 +509,48 @@ intifada::oct_T::clone()const
   return ret;
 }
 
-intifada::oct_T::oct_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::oct_T::oct_T(const std::string& n,uint16_t i):
-  inherited(n,i)
-{}
-
 intifada::oct_T::value_type
 intifada::oct_T::stream_to_internal(const value_type&v,int)const
 {
-  // Get from xxx|xxx|xxx|xxx
-  uint16_t internal=0;
-
- internal += ( (v & 0xe00) >> 9 ) * 1000;	// 4th digit
- internal += ( (v & 0x1c0) >> 6) * 100;		// 3rd digit
- internal += ((v & 0x38) >> 3) * 10;		// 2nd digit
- internal += (v & 0x07);			// 1st digit
- return internal;
+	return v;
 }
 
 intifada::oct_T::value_type
 intifada::oct_T::internal_to_stream(const value_type&v,int)const
 {
-  uint16_t external=0;
-  external |= ((v/1000) & 0x07) << 9;			// 4th digit
-  external |= (((v%1000)/100) & 0x07) << 6;		// 3rd digit
-  external |= (((v % 1000 % 100)/10) & 0x07) << 3;	// 2nd digit
-  external |= ((v % 1000 % 100 % 10) & 0x07);		// 1st digit
+	value_type decnum=v;
+	uint16_t external=0;
+	int shift=0;
+	while(decnum > 0)
+	{
+		external |= (decnum%8) << shift;
+		decnum/=8;
+		shift+=3;
+	}
   return external;
 }
 
+std::string intifada::oct_T::get_to_string()const
+{
+	value_type v=*this;
+	std::ostringstream os;
+	os << std::oct << v;
+	return os.str();
+}
 
 intifada::gray_T::gray_T():
-  inherited("gray_T"){}
+  inherited()
+{
+	this->set_type_id();
+}
+
 
 intifada::gray_T::gray_T(int16_t i):
-  inherited("gray_T",i)
-{}
+  inherited(i)
+{
+	this->set_type_id();
+}
+
 
 intifada::gray_T::gray_T(const gray_T& rhs):
   inherited(rhs)
@@ -521,6 +559,11 @@ intifada::gray_T::gray_T(const gray_T& rhs):
 intifada::gray_T::gray_T(const Type&rhs):
   inherited(dynamic_cast<const gray_T&>(rhs))
 {}
+
+std::string intifada::gray_T::get_type_id()const
+{
+	return "gray_T";
+}
 
 intifada::gray_T& intifada::gray_T::operator=(const Type&rhs)
   {
@@ -542,14 +585,6 @@ intifada::gray_T::clone()const
   *ret=*this;
   return ret;
 }
-
-intifada::gray_T::gray_T(const std::string& n):
-  inherited(n)
-{}
-
-intifada::gray_T::gray_T(const std::string& n,int16_t i):
-  inherited(n,i)
-{}
 
 intifada::gray_T::value_type
 intifada::gray_T::stream_to_internal(const value_type&v,int)const

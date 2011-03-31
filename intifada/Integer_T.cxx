@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -21,15 +21,15 @@
 #include <limits>
 
 template <typename T_>
-intifada::Integer_T<T_>::Integer_T(const std::string& name):
-  inherited(name)
+intifada::Integer_T<T_>::Integer_T():
+  inherited()
   ,value_(0)
   ,base_value_(0)
 {}
 
 template <typename T_>
-intifada::Integer_T<T_>::Integer_T(const std::string& name,T_ i):
-  inherited(name)
+intifada::Integer_T<T_>::Integer_T(T_ i):
+  inherited()
   ,value_(i)
 ,base_value_(i)
 {}
@@ -175,7 +175,7 @@ T_&
 intifada::Integer_T<T_>::operator=(const T_& rhs){if(this != &rhs) value_=rhs; return *this;}
 
 template <typename T_>
-intifada::Integer_T<T_>::operator T_() {return value_;}
+intifada::Integer_T<T_>::operator T_()const {return value_;}
 
 template <typename T_>
 intifada::Integer_T<T_>& intifada::Integer_T<T_>::operator+=(const T_& rhs)

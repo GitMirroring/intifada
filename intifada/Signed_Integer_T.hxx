@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -32,8 +32,8 @@ namespace intifada
 
   public:
 
-    Signed_Integer_T(const std::string& name);
-    Signed_Integer_T(const std::string& name,T_ i);
+    Signed_Integer_T();
+    Signed_Integer_T(T_ i);
 
   private:
 

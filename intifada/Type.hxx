@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -33,10 +33,19 @@ namespace intifada
   public:
     typedef Properties inherited;
   public:
-    Type(const std::string& name);
+
+    /// Default ctor
+    /**
+     * This ctor explicitly call the pure virtual function get_type_id() which
+     * must set type identification
+     */
+    Type();
 
     /// Copy constructor
     Type(const Type&rhs);
+
+    /// return the type identification
+    virtual std::string get_type_id()const=0;
 
     /// Copy operator
     virtual Type& operator=(const Type&rhs);
@@ -125,6 +134,8 @@ namespace intifada
     virtual void to_stream(Stream::reverse_iterator b,int start,int size)const=0;
 
   protected:
+    /// Call this to setup type identification
+    void set_type_id();
 
     /// Put a stream into another stream
     /**
