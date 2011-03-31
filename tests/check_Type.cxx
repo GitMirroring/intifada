@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -45,6 +45,20 @@ int check_stream2stream(
 
 int main()
   {
+	// preliminary check on octal
+	uint16_t dv=3954; // 7562 octal
+	intifada::oct_T ov=dv;
+	if(ov!=dv)
+	{
+		std::cerr << "Error on octal type" << std::endl;
+		exit(1);
+	}
+	std::string ovs=ov.get_to_string();
+	if(ovs!="7562")
+	{
+		std::cerr << "Error on octal type (string)" << std::endl;
+				exit(1);
+	}
 
     intifada::Stream buf(14);
     // 43333333 33322222 22222111 11111110 00000000
@@ -115,8 +129,7 @@ int main()
     buf.resize(2);
     buf[0]=0x0f;
     buf[1]=0x54;
-    check_stream2stream<intifada::oct_T>(buf,1,12,7524,12);
-
+    check_stream2stream<intifada::oct_T>(buf,1,12,3924,12);
     // Check types
     intifada::int32_T num=5;
     num+=1;
@@ -151,5 +164,6 @@ int main()
       {
         exit(EXIT_FAILURE);
       }
+
     exit(0);
   }

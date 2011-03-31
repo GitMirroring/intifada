@@ -99,7 +99,7 @@ check_advanced()
   }
 
   intifada::oct_T val=modea_field("val");
-  if(2671!=val){
+  if(1465!=val){
     std::cerr << "error 3 (" << val << ")" << std::endl;
   }
   val=0x5c9;
