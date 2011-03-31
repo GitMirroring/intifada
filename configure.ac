@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009, 2010  Stephane Pion
+#  Copyright (C) 2009, 2010, 2011  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
-AC_INIT(intifada, 1.0.6, stephane.pion@free.fr)
+AC_INIT(intifada, 1.0.7, stephane.pion@free.fr)
 
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([asterix.dtd])
