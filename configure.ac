@@ -20,7 +20,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
-AC_INIT(intifada, 1.0.7, stephane.pion@free.fr)
+AC_INIT(intifada, 1.1.0, stephane.pion@free.fr)
 
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([asterix.dtd])
@@ -153,13 +153,30 @@ AM_CONDITIONAL([INTIFADA_HAVE_PCAP],[test x"$INTIFADA_HAVE_PCAP" = xyes])
 
 PKG_CHECK_MODULES([INTIFADA_XML],[libxml-2.0])
 
-
-
+PKG_CHECK_MODULES([INTIFADA_GMODULE],[gmodule-2.0],,disable_wireshark=yes)
 # Checks for header files.
 
 # Check stdint.h and inttypes.h
 AC_CHECK_HEADERS([stdint.h inttypes.h])
 
+# Check for wireshark includes presence
+WIRESHARK_CPPFLAGS=-I/usr/include/wireshark
+WIRESHARK_PLUGINS=/usr/lib/wireshark/plugins
+AC_ARG_VAR([WIRESHARK_CPPFLAGS],[processor compiler flags for wireshark])
+AC_ARG_VAR([WIRESHARK_PLUGINS],[plugin directory installation for wireshark])
+AC_SUBST([WIRESHARK_CPPFLAGS])
+AC_SUBST([WIRESHARK_PLUGINS])
+SAVED_CPPFLAGS=$CPPFLAGS
+CPPFLAGS="$CPPFLAGS $WIRESHARK_CPPFLAGS $INTIFADA_GMODULE_CFLAGS $WIRESHARK_PLUGIN_CFLAGS"
+AC_LANG_PUSH([C])
+AC_CHECK_HEADERS([epan/value_string.h epan/uat.h epan/packet_info.h epan/proto.h epan/packet.h epan/tvbuff.h epan/emem.h epan/report_err.h],,[disable_wireshark=yes],
+[
+#include <wireshark/config.h>
+#include <epan/prefs.h>
+])
+AM_CONDITIONAL([INTIFADA_HAVE_WIRESHARK],[test "x$disable_wireshark" != xyes])
+AC_LANG_POP([C])
+CPPFLAGS=$SAVED_CPPFLAGS
 #
 # Checks for typedefs, structures, and compiler characteristics.
 #
@@ -237,6 +254,7 @@ AC_CONFIG_FILES([
 	tests/Makefile
 	utils/Makefile
 	utils/imc/Makefile
+	utils/wireshark/Makefile
 	intifada.spec
     intifada.pc
     intifada-uninstalled.pc
