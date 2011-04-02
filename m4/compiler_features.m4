@@ -88,6 +88,9 @@ case $CC in
 		test x$intifada_werror = xyes && CC="$CC -Werror"
 		test x$intifada_pedantic = xyes && CC="$CC -pedantic"
 		test x$intifada_profile = xyes && CFLAGS="$CFLAGS -pg"
+		# just for wireshark plugin
+		WIRESHARK_PLUGIN_CFLAGS="$CFLAGS -D_U_=\"__attribute__((unused))\""
+		AC_SUBST([WIRESHARK_PLUGIN_CFLAGS])
 	;;
 esac
 # setting C++ compiler caracteristics
