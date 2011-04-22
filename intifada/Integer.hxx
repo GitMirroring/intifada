@@ -326,7 +326,7 @@ public:
 	/**
 	 * \return internal value
 	 */
-	virtual std::string get_to_string()const;
+	//virtual std::string get_to_string()const;
 };
 
 class gray_T : public Signed_Integer_T<int16_t>

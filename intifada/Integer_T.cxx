@@ -19,6 +19,7 @@
 #include <cstdlib>
 #include <sstream>
 #include <limits>
+#include <intifada/Unit_Converter.hxx>
 
 template <typename T_>
 intifada::Integer_T<T_>::Integer_T():
@@ -113,14 +114,25 @@ template <typename T_>
 std::string
 intifada::Integer_T<T_>::get_to_string()const
 {
-  std::ostringstream os;
+	const Unit_Converter_Base_Type<T_> *converter=dynamic_cast<const Unit_Converter_Base_Type<T_> *>(this->get_unit_converter());
 
-  if(sizeof(value_)==1){
-    os << static_cast<int>(value_);
-  }else{
-    os << value_;
-  }
-  return os.str();
+	std::string ret;
+	if(converter!=NULL)
+	{
+		ret=converter->get(value_);
+	}
+	else
+	{
+		std::ostringstream os;
+
+		if(sizeof(value_)==1){
+			os << static_cast<int>(value_);
+		}else{
+			os << value_;
+		}
+		ret=os.str();
+	}
+	return ret;
 }
 
 template <typename T_>

@@ -249,7 +249,13 @@ int intifada::Configuration_XML_Reader::process_node(intifada::Record*&r,xmlNode
         this->pop_element();
         //reference_.pop_back();
       }
-    } else if(name=="property"){
+    }else if(name=="converter"){
+    	if(type==XML_READER_TYPE_ELEMENT){
+    		std::string type=get_attribute(cur_node,"type");
+    		this->set_item_converter(type);
+    	}else if(type==XML_READER_TYPE_END_ELEMENT){}
+
+    }else if(name=="property"){
       if(type==XML_READER_TYPE_ELEMENT){
         std::string p=get_text(cur_node);
         std::string::size_type eqpos=p.find_first_of('=');

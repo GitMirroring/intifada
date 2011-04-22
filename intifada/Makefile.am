@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009  Stephane Pion
+#  Copyright (C) 2009, 2011  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -141,9 +141,13 @@ libintifada_la_SOURCES= \
 	Structure_Functor.cxx \
 	Explicit_Stream.cxx \
 	Type.cxx \
+	Unit_Converter.cxx \
+	FL_Converter.cxx \
+	Octal_Converter.cxx \
 	Integer.cxx \
 	String_Type.cxx \
 	Type_Repository.cxx \
+	Unit_Converter_Repository.cxx \
 	Dynamic_Loader.cxx \
 	Dump_Item_Iterator.cxx \
 	Dump_Iterator.cxx
@@ -153,7 +157,8 @@ libxmlintifada_la_SOURCES= \
 
 templates_SOURCES = \
 	Stream.txx \
-	Type_Repository.txx
+	Type_Repository.txx \
+	Unit_Converter_Repository.txx
 
 inline_SOURCES =
 
@@ -177,9 +182,12 @@ intifada_include_HEADERS = \
 	User_Application_Profile.hxx \
 	Structure_Functor.hxx \
 	Explicit_Stream.hxx \
+	FL_Converter.hxx \
+	Octal_Converter.hxx \
 	Type.hxx \
 	Type.ixx \
 	Type.txx \
+	Unit_Converter.hxx \
 	Integer_T.hxx \
 	Integer_T.cxx \
 	Unsigned_Integer_T.hxx \
@@ -189,6 +197,7 @@ intifada_include_HEADERS = \
 	Integer.hxx \
 	String_Type.hxx \
 	Type_Repository.hxx \
+	Unit_Converter_Repository.hxx \
 	Dynamic_Loader.hxx \
 	$(templates_SOURCES) \
 	$(builtintypes_la_INCLUDES) \

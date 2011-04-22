@@ -84,6 +84,8 @@ namespace intifada
 
     void set_property(const std::string& prop,const std::string& val)throw(std::domain_error);
 
+    void set_converter(const std::string& converter)throw(std::domain_error);
+
     uint8_t size()const;
     uint8_t shift()const;
 

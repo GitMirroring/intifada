@@ -18,6 +18,7 @@
 
 #include <intifada/Integer.hxx>
 #include <intifada/Type_Repository.hxx>
+#include <intifada/Octal_Converter.hxx>
 
 intifada::uint8_T::uint8_T():
   inherited()
@@ -464,12 +465,16 @@ intifada::oct_T::oct_T():
   inherited()
 {
 	this->set_type_id();
+	this->set_unit_converter<Octal_Converter_T<uint16_t> >();
 }
 
 
 intifada::oct_T::oct_T(uint16_t i):
   inherited(i)
-{}
+{
+	this->set_type_id();
+	this->set_unit_converter<Octal_Converter_T<uint16_t> >();
+}
 
 intifada::oct_T::oct_T(const oct_T& rhs):
   inherited(rhs)
@@ -530,13 +535,13 @@ intifada::oct_T::internal_to_stream(const value_type&v,int)const
   return external;
 }
 
-std::string intifada::oct_T::get_to_string()const
-{
-	value_type v=*this;
-	std::ostringstream os;
-	os << std::oct << v;
-	return os.str();
-}
+//std::string intifada::oct_T::get_to_string()const
+//{
+//	value_type v=*this;
+//	std::ostringstream os;
+//	os << std::oct << v;
+//	return os.str();
+//}
 
 intifada::gray_T::gray_T():
   inherited()
