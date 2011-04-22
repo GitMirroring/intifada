@@ -60,8 +60,11 @@ forcepresence CDATA "false"
 <!ATTLIST compound
 length CDATA #REQUIRED
 >
-
-<!ELEMENT part (properties?)>
+<!ELEMENT converter (properties?)>
+<!ATTLIST converter
+type CDATA ""
+>
+<!ELEMENT part (properties?,converter?)>
 <!ATTLIST part
 type CDATA "data"
 name CDATA ""

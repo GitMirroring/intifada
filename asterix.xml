@@ -291,6 +291,7 @@
 				<part type="bool_T" name="G" start="15" size="1">
 				</part>
 				<part type="int16_T" name="Flight Level" start="1" size="14">
+					<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -860,7 +861,9 @@
 				</properties>
 				<part type="bool_T" name="V" start="16" size="1"></part>
 				<part type="bool_T" name="G" start="15" size="1"></part>
-				<part type="int16_T" name="Flight Level" start="1" size="14"></part>
+				<part type="int16_T" name="Flight Level" start="1" size="14">
+				<converter type="FL_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Measured Height" reference="091">
@@ -1161,8 +1164,9 @@
 				<properties>
 					<property>size=2</property>
 				</properties>
-				<part type="int16_T" name="Measured Flight Level" start="1"
-					size="16"></part>
+				<part type="int16_T" name="Measured Flight Level" start="1" size="16">
+				<converter type="FL_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 
@@ -1684,7 +1688,9 @@
 							<property>force_presence=false</property>
 							<property>size=2</property>
 						</properties>
-						<part type="uint16_T" name="Value" start="1" size="16"></part>
+						<part type="uint16_T" name="Value" start="1" size="16">
+						<converter type="FL_Unsigned_Converter"></converter>
+						</part>
 					</fixed>
 				</item>
 				<item name="Current Control Position" reference="CTL">
@@ -2223,7 +2229,9 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="int16_T" name="Flight Level" start="1" size="16"></part>
+				<part type="int16_T" name="Flight Level" start="1" size="16">
+				<converter type="FL_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Intermediate State Selected Altitude" reference="146">
@@ -2936,7 +2944,9 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="int16_T" name="Flight Level" start="1" size="16"></part>
+				<part type="int16_T" name="Flight Level" start="1" size="16">
+				<converter type="FL_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Intermediate State Selected Altitude" reference="146">
@@ -3511,7 +3521,9 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="int16_T" name="Flight Level" start="1" size="16"></part>
+				<part type="int16_T" name="Flight Level" start="1" size="16">
+				<converter type="FL_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Intermediate State Selected Altitude" reference="146">
@@ -4492,8 +4504,8 @@
 				</properties>
 				<part type="bool_T" name="QNC" start="15" size="1">
 				</part>
-				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL"
-					start="1" size="14">
+				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL" start="1" size="14">
+				<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -5279,6 +5291,7 @@
 					<property>size=2</property>
 				</properties>
 				<part type="int16_T" name="FLIGHT LEVEL" start="1" size="16">
+				<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -5834,6 +5847,7 @@
 				<part type="bool_T" name="G" start="15" size="1">
 				</part>
 				<part type="int16_T" name="Flight Level" start="1" size="14">
+				<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -6627,6 +6641,7 @@
 				</properties>
 				<part type="int16_T" name="Measured Flight Level" start="1"
 					size="16">
+					<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -7733,6 +7748,7 @@
 							<property>size=2</property>
 						</properties>
 						<part type="uint16_T" name="VALUE" start="1" size="16">
+						<converter type="FL_Unsigned_Converter"></converter>
 						</part>
 					</fixed>
 				</item>
@@ -9320,6 +9336,7 @@
 				</part>
 				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL"
 					start="1" size="14">
+					<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -9976,6 +9993,7 @@
 				</part>
 				<part type="int16_T" name="CALCULATED TRACK FLIGHT LEVEL"
 					start="1" size="14">
+					<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -9991,6 +10009,7 @@
 				</part>
 				<part type="int16_T" name="MEASURED TRACK FLIGHT LEVEL" start="1"
 					size="14">
+					<converter type="FL_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
