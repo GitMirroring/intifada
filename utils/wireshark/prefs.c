@@ -1,10 +1,10 @@
 #include <prefs.h>
-
 #include <epan/uat.h>
 #include <epan/emem.h>
 #include <epan/report_err.h>
 #include <string.h>
 #include <intifada_wrapper.h>
+#include <macros.h>
 
 static void user_asterix_update_cb(void* r _U_, const char** err _U_);
 
@@ -42,12 +42,9 @@ static value_string toggle_enabled_disabled[] = {
 
 
 static uat_field_t user_flds[] = {
-		//UAT_FLD_VS(user_asterix,family,asterix_families,"The known asterix families"),
-		UAT_FLD_VS(user_asterix,family,"Families",asterix_families,"The known asterix families"),
-		// UAT_FLD_CSTRING_ISPRINT(user_asterix,macaddr,"mac address","The mac address.\n" "Mac address format : hh:hh:hh:hh:hh:hh"),
-		UAT_FLD_CSTRING_ISPRINT(user_asterix,macaddr,"mac address","The mac address.\n" "Mac address format : hh:hh:hh:hh:hh:hh"),
-		//UAT_FLD_VS(user_asterix,enabled,toggle_enabled_disabled,"Enable Listen on"),
-		UAT_FLD_VS(user_asterix,enabled,"Listen",toggle_enabled_disabled,"Enable Listen on"),
+		INTIFADA_UAT_FLD_VS(user_asterix,family,"Families",asterix_families,"The known asterix families"),
+		INTIFADA_UAT_FLD_CSTRING_ISPRINT(user_asterix,macaddr,"mac address","The mac address.\n" "Mac address format : hh:hh:hh:hh:hh:hh"),
+		INTIFADA_UAT_FLD_VS(user_asterix,enabled,"Listen",toggle_enabled_disabled,"Enable Listen on"),
 		UAT_END_FIELDS
 };
 
@@ -59,7 +56,7 @@ void register_preferences(int proto)
 
 	prefs_register_static_text_preference(module
 			,"license"
-			,"Copyright 2009 .\n\
+			,"Copyright 2009,2011 .\n\
 			Have fun"
 			,"stephane.pion@free.fr");
 
@@ -150,21 +147,7 @@ void uat_creation(module_t *m)
 	char *err=NULL;
 	if(mac_uat==NULL)
 	{
-#if 0
-		mac_uat = uat_new("MAC/Asterix association Table",
-				sizeof(mac_tap_t),
-				"user_asterix",
-				TRUE,
-				(void**) &macline,
-				&num_macline,
-				UAT_CAT_GENERAL,
-				"ChUserAsterixSection",
-				user_asterix_copy_cb,
-				user_asterix_update_cb,
-				user_asterix_free_cb,
-				user_flds );
-#else
-		mac_uat = uat_new("MAC/Asterix association Table",
+		mac_uat = intifada_uat_new("MAC/Asterix association Table",
 				sizeof(mac_tap_t),
 				"user_asterix",
 				TRUE,
@@ -177,7 +160,6 @@ void uat_creation(module_t *m)
 				user_asterix_free_cb,
 				NULL,
 				user_flds );
-#endif
 		prefs_register_uat_preference(m,"mac_table","MAC Addresses Table",
 				"A table that handle MAC addresses which be tap",
 				mac_uat);

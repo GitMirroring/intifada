@@ -63,13 +63,14 @@ asterix_la_SOURCES = \
 asterix_la_CFLAGS=@WIRESHARK_PLUGIN_CFLAGS@
 asterix_la_CPPFLAGS = @WIRESHARK_CPPFLAGS@ -DHAVE_CONFIG_H @INTIFADA_GMODULE_CFLAGS@ -I@INTIFADA_INCLUDEPREDIR@ \
 	-I@INTIFADA_PLATFORM_INCLUDEPREDIR@ @INTIFADA_XML_CFLAGS@
-asterix_la_LDFLAGS = -module -avoid-version ../../intifada/libintifada.la ../../intifada/libxmlintifada.la 
-## asterix_la_LIBADD = @PLUGIN_LIBS@
+asterix_la_LDFLAGS = -module -avoid-version
+asterix_la_LIBADD = $(abs_top_builddir)/intifada/libintifada.la $(abs_top_builddir)/intifada/libxmlintifada.la
+## asterix_la_LIBADD = @PLUGIN_LIBS@ $(abs_top_builddir)/intifada/libintifada.la $(abs_top_builddir)/intifada/libxmlintifada.la
 
 # Libs must be cleared, or else libtool won't create a shared module.
 # If your module needs to be linked against any particular libraries,
 # add them here.
-LIBS =
+# LIBS =
 
 #
 # Build plugin.c, which contains the plugin version[] string, a
