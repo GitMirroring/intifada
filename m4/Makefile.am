@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009  Stephane Pion
+#  Copyright (C) 2009, 2011  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -20,5 +20,7 @@ EXTRA_DIST= \
 	os_inttypes.m4 \
 	os_map.m4 \
 	build_configuration.m4 \
-	compiler_features.m4
+	compiler_features.m4 \
+	wireshark_configuration.m4 \
+	wireshark_macros.m4
 
