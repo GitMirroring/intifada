@@ -1,3 +1,21 @@
+/*
+   Copyright (C) 2011  Stephane Pion
+   This file is part of Intifada.
+
+    Intifada is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Intifada is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 #ifndef ASTERIX_PREFS_H
 # define ASTERIX_PREFS_H
 
@@ -13,18 +31,13 @@ extern "C" {
 # include <epan/prefs.h>
 # include <epan/value_string.h>
 # include <epan/uat.h>
-
-typedef struct {
-	guint family;
-	char* macaddr;
-	guint enabled;
-} mac_tap_t;
+# include <asterix_parameters_type.h>
 
 extern void register_preferences(int proto);
 
 extern value_string* get_asterix_families();
 
-extern void get_mac_adresses(mac_tap_t** macline,guint* num_macline);
+extern void get_listen_addresses(asterix_parameters_type** parameters,guint* size);
 
 extern gboolean is_dump_all();
 

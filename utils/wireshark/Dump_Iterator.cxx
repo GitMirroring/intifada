@@ -39,7 +39,7 @@ int Dump_Iterator::operator()(
 			      const intifada::Block::record_list_size_t& r)
 {
   proto_tree* bloc_tree = proto_item_add_subtree(item_cat_, idx_);
-  item_bloc_=proto_tree_add_text(bloc_tree, tvb_, 16,-1,"bloc %lu record %lu",b,r);
+  item_bloc_=proto_tree_add_text(bloc_tree, tvb_, 16,-1,"bloc %u record %u",b,r);
   proto_tree* record_tree = proto_item_add_subtree(item_bloc_,idx_);
   it_.set_tree(record_tree);
   i.foreach(it_,intifada::Path_Name());

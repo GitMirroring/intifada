@@ -1,3 +1,21 @@
+/*
+   Copyright (C) 2011  Stephane Pion
+   This file is part of Intifada.
+
+    Intifada is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Intifada is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 #include <prefs.h>
 #include <epan/uat.h>
 #include <epan/emem.h>
@@ -5,6 +23,9 @@
 #include <string.h>
 #include <intifada_wrapper.h>
 #include <macros.h>
+#include <register_dissector.h>
+#include <dissect_mac_asterix.h>
+#include <dissect_udp_asterix.h>
 
 static void user_asterix_update_cb(void* r _U_, const char** err _U_);
 
@@ -26,11 +47,13 @@ static const char *asterix_description = NULL;
 static uat_t* mac_uat=NULL;
 
 static value_string *asterix_families = NULL;
-UAT_VS_DEF(user_asterix, family, mac_tap_t, 0, "")
-UAT_CSTRING_CB_DEF(user_asterix,macaddr,mac_tap_t)
-UAT_VS_DEF(user_asterix, enabled, mac_tap_t, 0, "enabled")
+UAT_VS_DEF(user_asterix, family, asterix_parameters_type, 0, "")
+// network type choice
+UAT_VS_DEF(user_asterix, layer, asterix_parameters_type, 0, "")
+UAT_CSTRING_CB_DEF(user_asterix,addr,asterix_parameters_type)
+UAT_VS_DEF(user_asterix, enabled, asterix_parameters_type, 0, "enabled")
 
-static mac_tap_t* macline = NULL;
+static asterix_parameters_type* macline = NULL;
 static guint num_macline = 0;
 
 
@@ -39,11 +62,16 @@ static value_string toggle_enabled_disabled[] = {
 		{ 0x01        , "disabled" },
 		{ 0x00        , NULL }
 };
-
+static value_string toggle_network_layer[] = {
+		{ 0x00        , "MAC/LLC" },
+		{ 0x01        , "UDP" },
+		{ 0x00        , NULL }
+};
 
 static uat_field_t user_flds[] = {
 		INTIFADA_UAT_FLD_VS(user_asterix,family,"Families",asterix_families,"The known asterix families"),
-		INTIFADA_UAT_FLD_CSTRING_ISPRINT(user_asterix,macaddr,"mac address","The mac address.\n" "Mac address format : hh:hh:hh:hh:hh:hh"),
+		INTIFADA_UAT_FLD_VS(user_asterix,layer,"Network layer",toggle_network_layer,"Network protocol"),
+		INTIFADA_UAT_FLD_CSTRING_ISPRINT(user_asterix,addr,"network address","The network address.\n" "Mac address format : hh:hh:hh:hh:hh:hh \nUDP address format : PORT"),
 		INTIFADA_UAT_FLD_VS(user_asterix,enabled,"Listen",toggle_enabled_disabled,"Enable Listen on"),
 		UAT_END_FIELDS
 };
@@ -70,11 +98,11 @@ void register_preferences(int proto)
 }
 
 value_string* get_asterix_families()
-		{
+						{
 	return asterix_families;
-		}
+						}
 
-void get_mac_adresses(mac_tap_t** m,guint* l)
+void get_listen_addresses(asterix_parameters_type** m,guint* l)
 {
 	*m=macline;
 	*l=num_macline;
@@ -97,20 +125,20 @@ void user_asterix_update_cb(void* r _U_, const char** err _U_)
 }
 
 void* user_asterix_copy_cb(void* dest, const void* orig, unsigned len _U_)
-		{
-	mac_tap_t* d = (mac_tap_t *)dest;
-	const mac_tap_t* o = (const mac_tap_t *)orig;
+{
+	asterix_parameters_type* d = (asterix_parameters_type *)dest;
+	const asterix_parameters_type* o = (const asterix_parameters_type *)orig;
 
 	d->family = o->family;
-	d->macaddr = g_strdup(o->macaddr);
+	d->addr = g_strdup(o->addr);
 	d->enabled = o->enabled;
 	return dest;
-		}
+}
 
 void user_asterix_free_cb(void* r)
 {
-	mac_tap_t* h = (mac_tap_t*)r;
-	if (h->macaddr) g_free(h->macaddr);
+	asterix_parameters_type* h = (asterix_parameters_type*)r;
+	if (h->addr) g_free(h->addr);
 }
 
 void change_cb()
@@ -125,6 +153,13 @@ void change_cb()
 		uat_update_vs();
 		//uat_destroy(mac_uat);
 		uat_creation(module);
+
+		// update dissectors load
+		// first step, clean up and then, reload
+		asterix_parameters_type* parameters;
+		guint size;
+		get_listen_addresses(&parameters,&size);
+		update_dissectors(parameters,size,dissect_mac_asterix,dissect_udp_asterix);
 	}
 	else
 	{
@@ -135,7 +170,7 @@ void change_cb()
 
 void uat_update_vs()
 {
-	if(debug==TRUE)printf("uat_update_vs:change families from 0x%p -> 0x%p\n",(void*)&user_flds,(void*)&asterix_families);
+	if(debug!=TRUE)printf("uat_update_vs:change families from 0x%p -> 0x%p\n",(void*)&user_flds,(void*)&asterix_families);
 	user_flds[0].cbdata.chk=&asterix_families[0];
 	user_flds[0].cbdata.set=&asterix_families[0];
 	user_flds[0].cbdata.tostr=&asterix_families[0];
@@ -147,8 +182,8 @@ void uat_creation(module_t *m)
 	char *err=NULL;
 	if(mac_uat==NULL)
 	{
-		mac_uat = intifada_uat_new("MAC/Asterix association Table",
-				sizeof(mac_tap_t),
+		mac_uat = intifada_uat_new("Asterix association Table",
+				sizeof(asterix_parameters_type),
 				"user_asterix",
 				TRUE,
 				(void**) &macline,
@@ -160,14 +195,12 @@ void uat_creation(module_t *m)
 				user_asterix_free_cb,
 				NULL,
 				user_flds );
-		prefs_register_uat_preference(m,"mac_table","MAC Addresses Table",
-				"A table that handle MAC addresses which be tap",
-				mac_uat);
+		prefs_register_uat_preference(m,"mac_table","Addresses Table","A table that handle addresses which be tap",mac_uat);
 		uat_load(mac_uat,&err);
 		if(err!=NULL)
 		{
 			report_failure("Error loading table :%s (Suppress above line from user_asterix. Update it, you certainly change description file)",err);
-			//g_free(err);
+			g_free(err);
 		}
 	}
 }
