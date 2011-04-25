@@ -105,6 +105,6 @@ _EOF_
 ],[
 	uat_fld_vs_args=$uat_fld_vs_args
 	uat_fld_cstring_isprint_args=$uat_fld_cstring_isprint_args
-	ac_cv_type_uat_post_update_cb_t=ac_cv_type_uat_post_update_cb_t
+	ac_cv_type_uat_post_update_cb_t=$ac_cv_type_uat_post_update_cb_t
 ])
 ])
