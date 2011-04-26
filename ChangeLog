@@ -44,6 +44,10 @@
 	+ cendl and cend log system suppression (use std::endl instead)
 	+ add release_on_clear(bool) on Message and Block to avoid memory release of subsequent parts
 	+ Block::clear() stop erase reference to record model
-1.0.6->1.1.0
+1.0.6->1.0.7
+	+ oct_T inputs and outputs are in decimal instead octal
+	+ String_Type have constructor from std::string (before, constructor from
+	  string was used to identify the type)
+1.0.7->1.1.0
 	+ add full wireshark versions support (Don't forget to put wireshark plugin directory WIRESHARK_PLUGINS)
 	+ add functionnal unit converter system
