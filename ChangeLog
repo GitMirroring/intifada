@@ -50,4 +50,5 @@
 	  string was used to identify the type)
 1.0.7->1.1.0
 	+ add full wireshark versions support (Don't forget to put wireshark plugin directory WIRESHARK_PLUGINS)
+	+ add UDP wireshark version support
 	+ add functionnal unit converter system
