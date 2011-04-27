@@ -27,59 +27,84 @@ typedef guint32_list_type::iterator guint32_list_iterator_type;
 
 static guint32_list_type udp_ports;
 
-gboolean match_macaddr(gchar ** f,asterix_parameters_type* macline,guint num_macline,tvbuff_t *tvb)
+gboolean match_macaddr(gchar ** f,tvbuff_t *tvb)
 {
-  typedef std::vector<int> tab_int_type;
-	
-  tab_int_type tvbmac;
+	typedef std::vector<int> tab_int_type;
 
-  for(int i=0;i<6;++i)
-    {
-      tvbmac.push_back(tvb_get_guint8(tvb,i));
-    }
-  gboolean match=FALSE;
-  //tab_int_type mac;
-  for(guint i=0;i<num_macline;++i)
-    {
-      asterix_parameters_type& l = macline[i];
-      if(l.enabled==0)
+	tab_int_type tvbmac;
+
+	for(int i=0;i<6;++i)
 	{
-	  std::string smac=l.addr;
-	  std::string::size_type spos=0;
-	  tab_int_type mac;
-	  for(int p = 0;p<6;++p)
-	    {
-	      std::string::size_type sep=smac.find_first_of(':',spos);
-	      std::string::size_type size=sep;
-	      if(size!=std::string::npos){
-		size-=spos;
-	      }
-
-	      std::istringstream is(smac.substr(spos,size));
-	      int part;
-	      is >> std::hex >> part;
-	      mac.push_back(part);
-
-	      spos=sep+1;
-
-	    }
-	  if(mac==tvbmac)
-	    {
-	      match=TRUE;
-	      std::string family=match_strval(l.family,get_asterix_families());
-	      *f=g_strdup(family.c_str());
-	      break;
-	    }
+		tvbmac.push_back(tvb_get_guint8(tvb,i));
 	}
-    }
-  return match;
-		
+	gboolean match=FALSE;
+	//tab_int_type mac;
+
+	asterix_parameters_type* macline;
+	guint num_macline;
+	get_listen_addresses(&macline,&num_macline);
+
+	for(guint i=0;i<num_macline;++i)
+	{
+		asterix_parameters_type& l = macline[i];
+		if(l.enabled==ENABLED_FLAG && l.layer==MACLLC_TYPE)
+		{
+			std::string smac=l.addr;
+			std::string::size_type spos=0;
+			tab_int_type mac;
+			for(int p = 0;p<6;++p)
+			{
+				std::string::size_type sep=smac.find_first_of(':',spos);
+				std::string::size_type size=sep;
+				if(size!=std::string::npos){
+					size-=spos;
+				}
+
+				std::istringstream is(smac.substr(spos,size));
+				int part;
+				is >> std::hex >> part;
+				mac.push_back(part);
+
+				spos=sep+1;
+
+			}
+			if(mac==tvbmac)
+			{
+				match=TRUE;
+				std::string family=match_strval(l.family,get_asterix_families());
+				*f=g_strdup(family.c_str());
+				break;
+			}
+		}
+	}
+	return match;
+
 }
 
-gboolean match_udp(gchar** f)
+gboolean match_udp(gchar** f,guint32 port)
 {
-	*f=g_strdup("eurocontrol");
-	return TRUE;
+	asterix_parameters_type* macline;
+	guint num_macline;
+	get_listen_addresses(&macline,&num_macline);
+
+	for(guint i=0;i<num_macline;++i)
+		{
+			asterix_parameters_type& l = macline[i];
+			if(l.enabled==ENABLED_FLAG && l.layer==UDP_TYPE)
+			{
+				std::istringstream is(l.addr);
+				guint32 enabled_port;
+				is >> enabled_port;
+				if(enabled_port==port)
+				{
+					std::string family=match_strval(l.family,get_asterix_families());
+					*f=g_strdup(family.c_str());
+					return TRUE;
+				}
+			}
+		}
+
+	return FALSE;
 }
 
 void push_udp_port(const guint32 pattern)

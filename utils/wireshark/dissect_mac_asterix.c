@@ -28,11 +28,8 @@ gboolean dissect_mac_asterix(tvbuff_t *tvb, packet_info *pinfo, proto_tree *tree
 {
 	gchar* family=NULL;
 	gboolean match;
-	asterix_parameters_type* macline;
-	guint num_macline;
-	get_listen_addresses(&macline,&num_macline);
 
-	match = match_macaddr(&family,macline,num_macline,tvb);
+	match = match_macaddr(&family,tvb);
 	if(match==TRUE)
 	{
 		if (check_col(pinfo->cinfo, COL_PROTOCOL)) {

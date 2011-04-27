@@ -29,7 +29,7 @@ void dissect_udp_asterix(tvbuff_t *tvb, packet_info *pinfo, proto_tree *tree)
 	gchar* family=NULL;
 	gboolean match=FALSE;
 
-	match=match_udp(&family);
+	match=match_udp(&family,pinfo->destport);
 	if(match==TRUE)
 	{
 		if (check_col(pinfo->cinfo, COL_PROTOCOL)) {

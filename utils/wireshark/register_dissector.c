@@ -74,12 +74,11 @@ void remove_mac_dissector()
 
 void register_udp_dissector(dissector_t dissector,const guint32 pattern)
 {
-	printf("register udp %u\n",pattern);
+	if(is_debug()==TRUE)printf("register udp %u\n",pattern);
 	if(udp_asterix_handle_registered==FALSE)
 	{
 		udp_asterix_handle_registered=TRUE;
 		udp_asterix_handle = create_dissector_handle(dissector, proto_asterix);
-		//udp_ports=g_sequence_new(NULL);
 	}
 	dissector_add("udp.port", pattern, udp_asterix_handle);
 	push_udp_port(pattern);
@@ -120,6 +119,6 @@ void update_dissectors(asterix_parameters_type* parameters, guint size, heur_dis
 			}
 			break;
 		}
-		printf("layer:%d enabled=%u addr=%s family=%d\n",parameters[i].layer,parameters[i].enabled,parameters[i].addr,parameters[i].family);
+		if(is_debug()==TRUE)printf("layer:%d enabled=%u addr=%s family=%d\n",parameters[i].layer,parameters[i].enabled,parameters[i].addr,parameters[i].family);
 	}
 }

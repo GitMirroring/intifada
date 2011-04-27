@@ -30,8 +30,8 @@ extern "C" {
 # include <epan/tvbuff.h>
 # include <prefs.h>
 
-extern gboolean match_macaddr(gchar** family,asterix_parameters_type* macline,guint num_macline,tvbuff_t *tvb);
-extern gboolean match_udp(gchar** family);
+extern gboolean match_macaddr(gchar** family,tvbuff_t *tvb);
+extern gboolean match_udp(gchar** f,guint32 port);
 
 extern void push_udp_port(const guint32 pattern);
 extern gboolean udp_empty();

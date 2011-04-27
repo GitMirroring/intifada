@@ -33,7 +33,7 @@ void proto_register_asterix(void)
 
 void proto_reg_handoff_asterix(void)
 {
-	printf("proto_reg_handoff_asterix\n");
+	if(is_debug()==TRUE)printf("proto_reg_handoff_asterix\n");
 	static int prefs_initialized = FALSE;
 	if (!prefs_initialized) {
 		apply_prefs();

@@ -58,13 +58,13 @@ static guint num_macline = 0;
 
 
 static value_string toggle_enabled_disabled[] = {
-		{ 0x00        , "enabled" },
-		{ 0x01        , "disabled" },
+		{ ENABLED_FLAG        , "enabled" },
+		{ DISABLED_FLAG        , "disabled" },
 		{ 0x00        , NULL }
 };
 static value_string toggle_network_layer[] = {
-		{ 0x00        , "MAC/LLC" },
-		{ 0x01        , "UDP" },
+		{ MACLLC_TYPE        , "MAC/LLC" },
+		{ UDP_TYPE        , "UDP" },
 		{ 0x00        , NULL }
 };
 
@@ -170,7 +170,7 @@ void change_cb()
 
 void uat_update_vs()
 {
-	if(debug!=TRUE)printf("uat_update_vs:change families from 0x%p -> 0x%p\n",(void*)&user_flds,(void*)&asterix_families);
+	if(debug==TRUE)printf("uat_update_vs:change families from 0x%p -> 0x%p\n",(void*)&user_flds,(void*)&asterix_families);
 	user_flds[0].cbdata.chk=&asterix_families[0];
 	user_flds[0].cbdata.set=&asterix_families[0];
 	user_flds[0].cbdata.tostr=&asterix_families[0];

@@ -45,6 +45,11 @@ extern gboolean is_debug();
 
 extern void uat_destroy(uat_t* uat);
 
+#define ENABLED_FLAG 0
+#define DISABLED_FLAG 1
+#define MACLLC_TYPE 0
+#define UDP_TYPE 1
+
 #ifdef __cplusplus
 }
 #endif
