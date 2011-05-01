@@ -85,8 +85,13 @@ item's data description:
 +verbatim+
 <part type="type" name="name" start="first bit" size="size in bits"></part>
 -verbatim-
+
 'start' is the position of 'name' lsb. It is counted from the lsb bit of the item. It begin at 1
-'part' node could have a sub field, <converter type="converter object identification"></converter>
+'part' node could have a sub field,
++verbatim+
+<converter type="converter object identification"></converter>
+-verbatim-
+
 which handle conversion of asterix units in human units. Converter is only called when string conversion
 is required
 === Extended data item ===
