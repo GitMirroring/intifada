@@ -147,32 +147,23 @@ int Options::get_loop()const
 
 void help(Options& options)
 {
-	std::cout << "usage: -h -f <asterix description file> -c asterix type -i idx -s source -t source type\n";
+	std::cout << "usage:imc -h -f <asterix description file> -c asterix type -i idx -s source -t source type\n";
 	std::cout << "\t-h  short help" << std::endl;
 	std::cout << "\t-f asterix description file" << std::endl;
-	std::cout << "\t-c associated asterix type (only for INTERNAL match id lines)" << std::endl;
+	std::cout << "\t-c associated asterix type (only for INTERNAL. match 'id=' lines in .dbt files)" << std::endl;
 	std::cout << "\t-i index if applicable" << std::endl;
 	std::cout << "\t-m memory check (loop around operations default <<" << options.get_loop() << "). if specified, don't put a space between this option and argument" << std::endl;
 	std::cout << "\t-s source file ('-' means stdin)" << std::endl;
-	std::cout << "\t-t source type (INTERNAL|PURE|";
-#ifdef INTIFADA_HAVE_PCAP
-	std::cout << "PCAP|";
-#endif
-	std::cout << "LIMITED_PCAP)" << std::endl;
-	std::cout << "\t-F family if applicable (for PURE|PCAP|LIMITED_PCAP)" << std::endl;
+	std::cout << "\t-t source type (INTERNAL|PURE|PCAP)" << std::endl;
+	std::cout << "\t-F family if applicable (for PURE|PCAP)" << std::endl;
 	std::cout << "\t-d ALL|NOTNULL dump (if NOTNULL no null values are printed)" << std::endl;
 	std::cout << "\t-u user data text" << std::endl;
 	std::cout << "\tif -t and -s aren't specified, messages are taken from internal" << std::endl;
 	std::cout << "\tmessage database" << std::endl << std::endl;
 	std::cout << "source type:INTERNAL. index is applicable"<<std::endl;
-	std::cout << "\tPURE|";
-#ifdef INTIFADA_HAVE_PCAP
-	std::cout << "PCAP|";
-#endif
-	std::cout << "LIMITED_PCAP. index isn't applicable, but family is" << std::endl;
+	std::cout << "\tPURE|PCAP. index isn't applicable, but family is" << std::endl;
 	std::cout << "\tassociated asterix type:001-002|034-048|ARTAS|STRODS|MAESTRO|062-065" << std::endl;
 	std::cout << "\tuser data is transmitted to code which handle source type if applicable" << std::endl;
-	std::cout << "\n\tLIMITED_PCAP have limited filtering support (just ether dst|src mac addr)" << std::endl;
 	std::cout << "\n\tif INTERNAL is selected and no source file is selected, source is " << Options::get_internal_source_default() << std::endl;
 	std::cout << "\n\tif -d isn't specified, check mecanism is activated" << std::endl;
 

@@ -27,6 +27,14 @@
 
 class Operation;
 
+/// Pcap frame analysis
+/**
+ * Guess a frame nature:
+ * eth.type=0x8000 (IP packet), size for 802.3 (offset=12)
+ * ip.proto=0x11 (UDP packet) (offset=23)
+ * ip.flags |=0x02 (unfragmented) (offset=20)
+ * udp packet:asterix start at 0x2a
+ */
 class PCAP_Asterix_Source : public Source_Reader
 {
 public:

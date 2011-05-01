@@ -33,7 +33,6 @@
 #ifdef INTIFADA_HAVE_PCAP
 # include <PCAP_Asterix_Source.hxx>
 #endif
-#include <Standalone_PCAP_Asterix_Source.hxx>
 #include <Message_Database_Source.hxx>
 #include <errno.h>
 
@@ -171,11 +170,8 @@ main(int argc, char**argv)
 			}else if(options.get_type()=="PCAP"){
 				source_type=new PCAP_Asterix_Source(options.get_source(),options.get_family(),*op_asterix);
 #endif
-			}else if(options.get_type()=="LIMITED_PCAP"){
-				open_input_stream(input_stream,options.get_source());
-				source_type=new Standalone_PCAP_Asterix_Source(input_stream,options.get_family(),*op_asterix);
 			}else{
-				std::cout << "type:"<<options.get_type()<< " not yet implemented" << std::endl;
+				std::cout << "type:"<<options.get_type()<< " not implemented" << std::endl;
 			}
 			if(source_type!=NULL)
 			{
