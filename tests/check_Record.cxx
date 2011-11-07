@@ -99,6 +99,7 @@ void create_001_eurocontrol(bool xml=false)
 
       rep->insert("eurocontrol","eurocontrol_V1_001");
       rep->insert(r,"plots bruts/pistés","eurocontrol_V1_001",1);
+      r->set_identity("plots bruts/pistés","eurocontrol_V1_001",1);
 
       r->insert(1,"010");
       r->insert(2,"020");
@@ -334,6 +335,7 @@ void create_001_eurocontrol(bool xml=false)
 
       /* oto */
       p.parse(intifada::Record_Repository::instance());
+      p.release();
     }
   }
 
@@ -411,7 +413,7 @@ void load_repository(bool xml)
     create_001_eurocontrol(xml);
   }
 
-void check()
+void check(bool half)
   {
     intifada::Record_Repository* rep=intifada::Record_Repository::instance();
 
@@ -422,34 +424,41 @@ void check()
       exit(1);
     }
     check_from_scratch(r);
-    intifada::Record *rc=new intifada::Record;
-    rc->clone(r);
-    check_from_scratch(rc);
+    if(half==true)
+    {
+    	intifada::Record *rc=new intifada::Record;
+    	rc->clone(r);
+    	check_from_scratch(rc);
 
-    // Check if pointers are different pointer sense
-    intifada::Type &rsic=r->get_value("010.SIC");
-    intifada::Type &rcsic=rc->get_value("010.SIC");
-    if(&rsic==&rcsic)
-      {
-        std::cerr << "Error Rewrite code, data pointers are same between records" << std::endl;
-        exit(EXIT_FAILURE);
-      }
-
+    	// Check if pointers are different pointer sense
+    	intifada::Type &rsic=r->get_value("010.SIC");
+    	intifada::Type &rcsic=rc->get_value("010.SIC");
+    	if(&rsic==&rcsic)
+    	{
+    		std::cerr << "Error Rewrite code, data pointers are same between records" << std::endl;
+    		exit(EXIT_FAILURE);
+    	}
+    	delete rc;
+    }
     delete r;
-    delete rc;
   }
 
 int main()
   {
     // register used types
     // register_builtintypes();
-
-    for(int i=0;i<10;++i)
+	bool xml=true;
+	//clog.insert_mask("Configuration_XML_Reader");
+	//clog.insert_mask("Configuration_Reader");
+	//clog.insert_mask("Memory_Allocation");
+	load_repository(xml);
+    for(int i=0;i<1000;++i)
       {
-        load_repository(false);
-        check();
+    	bool half=true;
+        check(half);
 
-        load_repository(true);
-        check();
+        //load_repository(true);
+        //check();
       }
+    intifada::Record_Repository::instance()->release();
   }
