@@ -143,7 +143,7 @@ if test "x$INTIFADA_HAVE_PCAP" != "xno"; then
 		if test "x$INTIFADA_HAVE_PCAP" != "xno"; then
 			AC_DEFINE([INTIFADA_HAVE_PCAP],,[intifada have pcap capabilities])
 		else
-			AC_MSG_WARN([unable to find libpcap library])
+			AC_MSG_ERROR([unable to find libpcap library])
 		fi
 	fi
 fi

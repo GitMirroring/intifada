@@ -245,6 +245,7 @@
 				<part type="bool_T" name="L" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -851,7 +852,9 @@
 				<part type="bool_T" name="V" start="16" size="1"></part>
 				<part type="bool_T" name="G" start="15" size="1"></part>
 				<part type="bool_T" name="C" start="14" size="1"></part>
-				<part type="oct_T" name="Mode-3/A" start="1" size="12"></part>
+				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Flight Level in Binary Representation" reference="090">
@@ -1156,7 +1159,9 @@
 				<properties>
 					<property>size=2</property>
 				</properties>
-				<part type="oct_T" name="Mode-3/A" start="1" size="12"></part>
+				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Measured Flight Level" reference="090">
@@ -2033,7 +2038,9 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="oct_T" name="Mode-3/A" start="1" size="12"></part>
+				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Time of Applicability for Position" reference="071">
@@ -3325,7 +3332,9 @@
 					<property>force_presence=false</property>
 					<property>size=2</property>
 				</properties>
-				<part type="oct_T" name="Mode-3/A" start="1" size="12"></part>
+				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
+				</part>
 			</fixed>
 		</item>
 		<item name="Time of Applicability for Position" reference="071">
@@ -4343,6 +4352,7 @@
 				<part type="bool_T" name="C" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -4447,6 +4457,7 @@
 				<part type="bool_T" name="C" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode 2 CODE" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -4711,6 +4722,7 @@
 				<part type="bool_T" name="L" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -4896,6 +4908,7 @@
 					<property>length=2</property>
 				</properties>
 				<part type="oct_T" name="MODE-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</repetitive>
 		</item>
@@ -5168,6 +5181,7 @@
 					<property>size=2</property>
 				</properties>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -5281,6 +5295,7 @@
 					<property>length=2</property>
 				</properties>
 				<part type="oct_T" name="MODE-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</repetitive>
 		</item>
@@ -5717,6 +5732,7 @@
 				<part type="bool_T" name="C" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-2" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -5733,6 +5749,7 @@
 				<part type="bool_T" name="L" start="6" size="1">
 				</part>
 				<part type="oct_T" name="Mode-1" start="1" size="5">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -5801,6 +5818,7 @@
 				<part type="bool_T" name="L" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -6215,6 +6233,7 @@
 									<property>size=2</property>
 								</properties>
 								<part type="oct_T" name="M1" start="1" size="12">
+								<converter type="Octal_Converter"></converter>
 								</part>
 							</fixed>
 						</item>
@@ -6386,6 +6405,7 @@
 				<part type="bool_T" name="CH" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -6506,6 +6526,7 @@
 						</properties>
 						<part type="oct_T" name="Extended Mode 1 Code" start="1"
 							size="12">
+							<converter type="Octal_Converter"></converter>
 						</part>
 					</fixed>
 				</item>
@@ -6607,6 +6628,7 @@
 					<property>size=2</property>
 				</properties>
 				<part type="oct_T" name="Mode-2" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -7235,6 +7257,7 @@
 						<part type="bool_T" name="L" start="14" size="1">
 						</part>
 						<part type="oct_T" name="VALUE" start="1" size="12">
+						<converter type="Octal_Converter"></converter>
 						</part>
 					</fixed>
 				</item>
@@ -7861,6 +7884,7 @@
 						<part type="bool_T" name="VA" start="13" size="1">
 						</part>
 						<part type="oct_T" name="Mode 3/A" start="1" size="12">
+						<converter type="Octal_Converter"></converter>
 						</part>
 					</fixed>
 				</item>
@@ -8595,6 +8619,7 @@
 				<part type="bool_T" name="W4" start="13" size="1">
 				</part>
 				<part type="oct_T" name="CODE" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</repetitive>
 		</item>
@@ -9228,6 +9253,7 @@
 				<part type="bool_T" name="C" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -9601,6 +9627,7 @@
 				<part type="bool_T" name="C" start="14" size="1" byte="4">
 				</part>
 				<part type="oct_T" name="Mode/3A" start="1" size="12" byte="4">
+				<converter type="Octal_Converter"></converter>
 				</part>
 				<part type="uint16_T" name="NUMERO PLAN DE VOL CAUTRA" start="1"
 					size="16" byte="6">
@@ -9904,6 +9931,7 @@
 				<part type="bool_T" name="C" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
@@ -10479,6 +10507,7 @@
 				<part type="bool_T" name="C" start="14" size="1">
 				</part>
 				<part type="oct_T" name="Mode-3/A" start="1" size="12">
+				<converter type="Octal_Converter"></converter>
 				</part>
 			</fixed>
 		</item>
