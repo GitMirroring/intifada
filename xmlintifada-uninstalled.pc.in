@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009  Stephane Pion
+#  Copyright (C) 2009,2011  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -18,6 +18,10 @@
 
 prefix=@prefix@
 exec_prefix=${prefix}
+
+dtd_description_path=@abs_top_srcdir@
+xml_description_path=@abs_top_srcdir@
+
 Name: xmlintifada
 Description: ASTERIX encoding/decoding library xml description
 Requires: libxml-2.0, intifada-uninstalled
