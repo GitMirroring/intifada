@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -338,21 +338,6 @@ intifada::Extended_Length_Data_Field::Update_Stream_Functor::Update_Stream_Funct
           return *type;
         }
 
-#if 0
-    void intifada::Extended_Length_Data_Field::get_value(const Path_Name& n,intifada::Type& ret)const
-    {
-      const Type *t=this->get_value(n);
-      ret=*t;
-      return;
-    }
-
-    void intifada::Extended_Length_Data_Field::set_value(const Path_Name& n,const intifada::Type& ret)
-      {
-        Type*v=this->get_value(n);
-        *v=ret;
-        return;
-      }
-#endif
     intifada::Data_Field * intifada::Extended_Length_Data_Field::clone()const
     {
       return new Extended_Length_Data_Field(*this);

@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -34,6 +34,7 @@ intifada::User_Application_Profile::User_Application_Profile():
   max_size_(0),
   reversefrnorder_(false)
   {
+	clog("Memory_Allocation") << "0x" << this << ":ctor User_Application_Profile" << std::endl;
     this->register_property("reversefrnorder",reversefrnorder_);
   }
 
@@ -50,6 +51,7 @@ intifada::User_Application_Profile::User_Application_Profile(uint8_t max_size):
 
 intifada::User_Application_Profile::~User_Application_Profile()
   {
+	clog("Memory_Allocation") << "0x" << this << ":dtor User_Application_Profile" << std::endl;
     for(string_uap_iterator_t it = su_.begin();it != su_.end();++it){
       delete (*it).second;
     }

@@ -19,30 +19,35 @@
 #include <intifada/Integer.hxx>
 #include <intifada/Type_Repository.hxx>
 #include <intifada/Octal_Converter.hxx>
+#include <intifada/Logger.hxx>
 
-intifada::uint8_T::uint8_T():
-  inherited()
+intifada::uint8_T::uint8_T()
+:inherited()
 {
-	this->set_type_id();
+	clog("Memory_Allocation") << "0x" << this << ":ctor uint8_T" << std::endl;
+	this->set_type_id("uint8_T");
 }
 
-intifada::uint8_T::uint8_T(uint8_t i):
-  inherited(i)
+intifada::uint8_T::uint8_T(uint8_t i)
+:inherited(i)
 {
-	this->set_type_id();
+	clog("Memory_Allocation") << "0x" << this << ":ctor uint8_T" << std::endl;
+	this->set_type_id("uint8_T");
 }
 
-intifada::uint8_T::uint8_T(const uint8_T& rhs):
-  inherited(rhs)
+intifada::uint8_T::uint8_T(const uint8_T& rhs)
+:inherited(rhs)
 {}
 
-intifada::uint8_T::uint8_T(const Type&rhs):
-  inherited(dynamic_cast<const uint8_T&>(rhs))
-{}
-
-std::string intifada::uint8_T::get_type_id()const
+intifada::uint8_T::uint8_T(const Type&rhs)
+:inherited(dynamic_cast<const uint8_T&>(rhs))
 {
-	return "uint8_T";
+	clog("Memory_Allocation") << "0x" << this << ":ctor uint8_T" << std::endl;
+}
+
+intifada::uint8_T::~uint8_T()
+{
+	clog("Memory_Allocation") << "0x" << this << ":dtor uint8_T" << std::endl;
 }
 
 intifada::uint8_T& intifada::uint8_T::operator=(const Type&rhs)
@@ -70,14 +75,14 @@ intifada::uint8_T::clone()const
 intifada::uint16_T::uint16_T()
 :inherited()
 {
-	this->set_type_id();
+	this->set_type_id("uint16_T");
 }
 
 
 intifada::uint16_T::uint16_T(uint16_t i):
   inherited(i)
 {
-	this->set_type_id();
+	this->set_type_id("uint16_T");
 }
 
 
@@ -88,11 +93,6 @@ intifada::uint16_T::uint16_T(const uint16_T& rhs):
 intifada::uint16_T::uint16_T(const Type&rhs):
   inherited(dynamic_cast<const uint16_T&>(rhs))
 {}
-
-std::string intifada::uint16_T::get_type_id()const
-{
-	return "uint16_T";
-}
 
 intifada::uint16_T& intifada::uint16_T::operator=(const Type&rhs)
   {
@@ -119,13 +119,13 @@ intifada::uint16_T::clone()const
 intifada::uint32_T::uint32_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("uint32_T");
 }
 
 intifada::uint32_T::uint32_T(uint32_t i):
   inherited(i)
 {
-	this->set_type_id();
+	this->set_type_id("uint32_T");
 }
 
 intifada::uint32_T::uint32_T(const uint32_T& rhs):
@@ -135,11 +135,6 @@ intifada::uint32_T::uint32_T(const uint32_T& rhs):
 intifada::uint32_T::uint32_T(const Type&rhs):
   inherited(dynamic_cast<const uint32_T&>(rhs))
 {}
-
-std::string intifada::uint32_T::get_type_id()const
-{
-	return "uint32_T";
-}
 
 intifada::uint32_T& intifada::uint32_T::operator=(const Type&rhs)
   {
@@ -166,14 +161,14 @@ intifada::uint32_T::clone()const
 intifada::uint64_T::uint64_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("uint64_T");
 }
 
 
 intifada::uint64_T::uint64_T(uint64_t i):
   inherited(i)
 {
-	this->set_type_id();
+	this->set_type_id("uint64_T");
 }
 
 intifada::uint64_T::uint64_T(const uint64_T& rhs):
@@ -183,11 +178,6 @@ intifada::uint64_T::uint64_T(const uint64_T& rhs):
 intifada::uint64_T::uint64_T(const Type&rhs):
   inherited(dynamic_cast<const uint64_T&>(rhs))
 {}
-
-std::string intifada::uint64_T::get_type_id()const
-{
-	return "uint64_T";
-}
 
 intifada::uint64_T& intifada::uint64_T::operator=(const Type&rhs)
   {
@@ -214,14 +204,14 @@ intifada::uint64_T::clone()const
 intifada::bool_T::bool_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("bool_T");
 }
 
 
 intifada::bool_T::bool_T(bool i):
   inherited(i)
 {
-	this->set_type_id();
+	this->set_type_id("bool_T");
 }
 
 
@@ -232,11 +222,6 @@ intifada::bool_T::bool_T(const bool_T& rhs):
 intifada::bool_T::bool_T(const Type&rhs):
   inherited(dynamic_cast<const bool_T&>(rhs))
 {}
-
-std::string intifada::bool_T::get_type_id()const
-{
-	return "bool_T";
-}
 
 intifada::bool_T& intifada::bool_T::operator=(const Type&rhs)
   {
@@ -268,14 +253,14 @@ ssize_t intifada::bool_T::get_size()const
 intifada::int8_T::int8_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("int8_T");
 }
 
 
 intifada::int8_T::int8_T(int8_t i):
   inherited(i)
 {
-	this->set_type_id();
+	this->set_type_id("int8_T");
 }
 
 
@@ -286,11 +271,6 @@ intifada::int8_T::int8_T(const int8_T& rhs):
 intifada::int8_T::int8_T(const Type&rhs):
   inherited(dynamic_cast<const int8_T&>(rhs))
 {}
-
-std::string intifada::int8_T::get_type_id()const
-{
-	return "int8_T";
-}
 
 intifada::int8_T& intifada::int8_T::operator=(const Type&rhs)
   {
@@ -317,14 +297,14 @@ intifada::int8_T::clone()const
 intifada::int16_T::int16_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("int16_T");
 }
 
 
 intifada::int16_T::int16_T(int16_t i):
   inherited(i)
 {
-	this->set_type_id();
+	this->set_type_id("int16_T");
 }
 
 
@@ -335,11 +315,6 @@ intifada::int16_T::int16_T(const int16_T& rhs):
 intifada::int16_T::int16_T(const Type&rhs):
   inherited(dynamic_cast<const int16_T&>(rhs))
 {}
-
-std::string intifada::int16_T::get_type_id()const
-{
-	return "int16_T";
-}
 
 intifada::int16_T& intifada::int16_T::operator=(const Type&rhs)
   {
@@ -366,18 +341,19 @@ intifada::int16_T::clone()const
 intifada::int32_T::int32_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("int32_T");
 }
 
 
 intifada::int32_T::int32_T(int32_t i):
   inherited(i)
-{}
+{
+	this->set_type_id("int32_T");
+}
 
 intifada::int32_T::int32_T(const int32_T& rhs):
   inherited(rhs)
 {
-	this->set_type_id();
 }
 
 
@@ -389,11 +365,6 @@ intifada::int32_T& intifada::int32_T::operator=(const Type&rhs)
   {
     return this->operator=(dynamic_cast<const int32_T&>(rhs));
   }
-
-std::string intifada::int32_T::get_type_id()const
-{
-	return "int32_T";
-}
 
 intifada::int32_T&
 intifada::int32_T::operator=(const int32_T& rhs)
@@ -415,29 +386,24 @@ intifada::int32_T::clone()const
 intifada::int64_T::int64_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("int64_T");
 }
 
 
 intifada::int64_T::int64_T(int64_t i):
   inherited(i)
-{}
+{
+	this->set_type_id("int64_T");
+}
 
 intifada::int64_T::int64_T(const int64_T& rhs):
   inherited(rhs)
-{
-	this->set_type_id();
-}
+{}
 
 
 intifada::int64_T::int64_T(const Type&rhs):
   inherited(dynamic_cast<const int64_T&>(rhs))
 {}
-
-std::string intifada::int64_T::get_type_id()const
-{
-	return "int64_T";
-}
 
 intifada::int64_T& intifada::int64_T::operator=(const Type&rhs)
   {
@@ -460,37 +426,31 @@ intifada::int64_T::clone()const
   *ret=*this;
   return ret;
 }
-
 intifada::oct_T::oct_T():
   inherited()
 {
-	this->set_type_id();
-	this->set_unit_converter<Octal_Converter_T<uint16_t> >();
+	this->set_type_id("oct_T");
+#warning memory leak code disabled, permanent unit converter unavaible
+	//this->set_unit_converter<Octal_Converter_T<uint16_t> >();
 }
 
 
 intifada::oct_T::oct_T(uint16_t i):
   inherited(i)
 {
-	this->set_type_id();
-	this->set_unit_converter<Octal_Converter_T<uint16_t> >();
+	this->set_type_id("oct_T");
+#warning memory leak code disabled, permanent unit converter unavaible
+	// this->set_unit_converter<Octal_Converter_T<uint16_t> >();
 }
 
 intifada::oct_T::oct_T(const oct_T& rhs):
   inherited(rhs)
-{
-	this->set_type_id();
-}
+{}
 
 
 intifada::oct_T::oct_T(const Type&rhs):
   inherited(dynamic_cast<const oct_T&>(rhs))
 {}
-
-std::string intifada::oct_T::get_type_id()const
-{
-	return "oct_T";
-}
 
 intifada::oct_T& intifada::oct_T::operator=(const Type&rhs)
   {
@@ -546,14 +506,14 @@ intifada::oct_T::internal_to_stream(const value_type&v,int)const
 intifada::gray_T::gray_T():
   inherited()
 {
-	this->set_type_id();
+	this->set_type_id("gray_T");
 }
 
 
 intifada::gray_T::gray_T(int16_t i):
   inherited(i)
 {
-	this->set_type_id();
+	this->set_type_id("gray_T");
 }
 
 
@@ -564,11 +524,6 @@ intifada::gray_T::gray_T(const gray_T& rhs):
 intifada::gray_T::gray_T(const Type&rhs):
   inherited(dynamic_cast<const gray_T&>(rhs))
 {}
-
-std::string intifada::gray_T::get_type_id()const
-{
-	return "gray_T";
-}
 
 intifada::gray_T& intifada::gray_T::operator=(const Type&rhs)
   {
@@ -659,7 +614,7 @@ intifada::gray_T::internal_to_stream(const value_type&v,int)const
    short z = v / 4;
    char vernier = z % 5;
    // Calcul du vernier
-   // Le vernier est extrait de la mani-b�re suivante:-A
+   // Le vernier est extrait de la manière suivante:
    // 0 -> 0 FL    (C2)
    // 1 -> 1 FL    (C2 C4)
    // 2 -> 2 FL    (C4)
@@ -704,7 +659,7 @@ intifada::gray_T::internal_to_stream(const value_type&v,int)const
            break;
    }
    //ivs::gray_short alt = ((z - vernier) / 5) + 2;
-   // On est en mesure d'extraire l'altitude d-b�cimale-A
+   // On est en mesure d'extraire l'altitude décimale
    // ivs::gray_short::gray_type alt_gray = alt.gray();
    value_type alt_gray=0;
    if (alt_gray & 0x01)

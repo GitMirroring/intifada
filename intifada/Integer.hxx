@@ -36,8 +36,7 @@ public:
 
 	uint8_T(const Type&rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
+	virtual ~uint8_T();
 
 	/// Copy operator
 	/**
@@ -63,9 +62,6 @@ public:
 
 	uint16_T(const Type&rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
-
 	/// Copy operator
 	/**
 	 * Used to operate affectations from Type
@@ -90,9 +86,6 @@ public:
 
 	uint32_T(const Type&rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
-
 	/// Copy operator
 	/**
 	 * Used to operate affectations from Type
@@ -116,9 +109,6 @@ public:
 
 	uint64_T(const Type&rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
-
 	/// Copy operator
 	/**
 	 * Used to operate affectations from Type
@@ -141,9 +131,6 @@ public:
 	bool_T(const bool_T& rhs);
 
 	bool_T(const Type&rhs);
-
-	/// return the type identification
-	virtual std::string get_type_id()const;
 
 	/// Copy operator
 	/**
@@ -175,9 +162,6 @@ public:
 
 	int8_T(const Type&rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
-
 	/// Copy operator
 	/**
 	 * Used to operate affectations from Type
@@ -200,9 +184,6 @@ public:
 	int16_T(const int16_T& rhs);
 
 	int16_T(const Type&rhs);
-
-	/// return the type identification
-	virtual std::string get_type_id()const;
 
 	/// Copy operator
 	/**
@@ -227,9 +208,6 @@ public:
 
 	int32_T(const Type&rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
-
 	/// Copy operator
 	/**
 	 * Used to operate affectations from Type
@@ -252,9 +230,6 @@ public:
 	int64_T(const int64_T& rhs);
 
 	int64_T(const Type&rhs);
-
-	/// return the type identification
-	virtual std::string get_type_id()const;
 
 	/// Copy operator
 	/**
@@ -279,9 +254,6 @@ public:
 	oct_T(const oct_T& rhs);
 
 	oct_T(const Type&rhs);
-
-	/// return the type identification
-	virtual std::string get_type_id()const;
 
 	/// Copy operator
 	/**
@@ -341,9 +313,6 @@ public:
 
 	gray_T(const Type&rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
-
 	/// Copy operator
 	/**
 	 * Used to operate affectations from Type
@@ -382,8 +351,6 @@ private:
 	virtual value_type internal_to_stream(const value_type&v,int size)const;
 };
 }
-
-
 
 extern "C"{
 /// Function used to register types

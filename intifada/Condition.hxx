@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -34,6 +34,9 @@ namespace intifada
           const std::string& value);
 
       Condition(const Condition&rhs);
+
+      virtual ~Condition();
+
       Condition& operator=(const Condition&rhs);
 
       // bool operator()()const;

@@ -60,9 +60,6 @@ public:
 
 	String_Type(const Type& rhs);
 
-	/// return the type identification
-	virtual std::string get_type_id()const;
-
 	virtual String_Type& operator=(const Type&rhs);
 
 	/// Copy operator
@@ -171,6 +168,8 @@ public:
 	// String_Type& operator=(const std::string& rhs);
 
 	operator std::string();
+private:
+	std::string trim_trailing_spaces(const std::string& v)const;
 
 private:
 	encoding code_;

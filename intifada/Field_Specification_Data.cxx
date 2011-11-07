@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -110,20 +110,13 @@ intifada::Field_Specification_Data::get_max_size()const
   return max_size_;
 }
 
-intifada::Condition_List::size_type
-intifada::Field_Specification_Data::insert_cond(const Condition* c)
-  {
-    return uap_->insert_cond(c);
-  }
-
-
 int
 intifada::Field_Specification_Data::insert(
     uint8_t pos
     ,const Path_Name& name
     ,const Condition* cond)
   {
-    Condition_List::size_type idx=insert_cond(cond);
+    Condition_List::size_type idx=uap_->insert_cond(cond);
     return uap_->insert(pos,name,idx);
   }
 

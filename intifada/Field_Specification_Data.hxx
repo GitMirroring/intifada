@@ -108,11 +108,6 @@ namespace intifada
        */
       uint8_t get_max_size()const;
 
-    private:
-      Condition_List::size_type insert_cond(const Condition* c);
-
-    public:
-
       /// create an UAP with a condition
       /**
        * \param pos position in field specification (msb of last field specification byte is 1)

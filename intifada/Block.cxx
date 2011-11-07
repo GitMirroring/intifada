@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -137,8 +137,7 @@ DATA_SET_STREAM_THROW
 		clog("size debug") << "Block::set_stream:block end="<<block_end_size << std::endl;
 		Record *r= get_new_record();
 		assert(r!=NULL);
-		int size= r->set_stream(s,stream_pos,block_end_size);
-
+		int size=r->set_stream(s,stream_pos,block_end_size);
 		block_writed_size+=size;
 		stream_pos+=size;
 		clog("size debug") << "Block::set_stream:new pos="<<stream_pos << std::endl;

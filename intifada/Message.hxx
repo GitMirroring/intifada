@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -46,6 +46,18 @@ public:
 	Message(const intifada::Record_Repository* rep, const std::string& family);
 
 	Message(const intifada::Record_Repository* rep);
+
+	/// constructor
+	/**
+	 * setup message with the standard Record_Repository singleton
+	 */
+	Message(const std::string& family);
+
+	/// constructor
+	/**
+	 * setup message with the standard Record_Repository singleton
+	 */
+	Message();
 
 	/// set the policy release
 	/**

@@ -20,6 +20,8 @@
 # define INTIFADA_OCTAL_CONVERTER_HXX
 
 # include <intifada/Unit_Converter.hxx>
+# include <intifada/Logger.hxx>
+
 namespace intifada
 {
 /// Class handling types and transferts to/from streams
@@ -33,12 +35,20 @@ public:
 
 	/// Default ctor
 	Octal_Converter_T()
-	:inherited(){}
+	:inherited()
+	{
+		clog("Memory_Allocation") << "0x" << this << ":ctor Octal_Converter_T" << std::endl;
+	}
 
 	/// Copy constructor
 	Octal_Converter_T(const Octal_Converter_T&rhs)
 	:inherited(rhs)
 	{}
+
+	virtual ~Octal_Converter_T()
+	{
+		clog("Memory_Allocation") << "0x" << this << ":dtor Octal_Converter_T" << std::endl;
+	}
 
 	/// return the type identification
 	virtual std::string get(const T& v)const

@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -97,13 +97,16 @@ intifada::Data_Field_Characteristics_List::~Data_Field_Characteristics_List()
 intifada::Data_Field_Characteristics*
 intifada::Data_Field_Characteristics_List::get_new_description(/*const Data_Field_Characteristics::type &t*/)const
   {
-    return new Data_Field_Characteristics;
+	intifada::Data_Field_Characteristics* ret=new Data_Field_Characteristics;
+	clog("Memory_Allocation") << "0x" << ret << ":dynamic allocation Data_Field_Characteristics" << std::endl;
+	return ret;
   }
 
 void
 intifada::Data_Field_Characteristics_List::release_description(Data_Field_Characteristics* d)const
   {
-    delete d;
+	clog("Memory_Allocation") << "0x" << this << ":dynamic release Data_Field_Characteristics" << std::endl;
+	delete d;
   }
 
 void intifada::Data_Field_Characteristics_List::insert(const Path_Name& name,Data_Field_Characteristics* item_desc, const part_size_type& part)

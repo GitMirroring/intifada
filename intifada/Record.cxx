@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -192,7 +192,7 @@ intifada::Record::Record():
   ,compound_(false)
   ,basicexplicit_(false)
   ,indicatorlength_(false){
-    clog("Memory_Allocation") << "0x" << this << ":allocate Record" << std::endl;
+    clog("Memory_Allocation") << "0x" << this << ":ctor Record" << std::endl;
     this->register_property("compound",compound_);
     this->register_property("basicexplicit",basicexplicit_);
     this->register_property("indicatorlength",indicatorlength_);
@@ -210,7 +210,7 @@ intifada::Record::Record(const Path_Name& compound_name):
   ,compound_(false)
   ,basicexplicit_(false)
   ,indicatorlength_(false){
-    clog("Memory_Allocation") << "0x" << this << ":allocate Record(" << compound_name << ")" << std::endl;
+    clog("Memory_Allocation") << "0x" << this << ":ctor Record(" << compound_name << ")" << std::endl;
     this->register_property("compound",compound_);
     this->register_property("basicexplicit",basicexplicit_);
     this->register_property("indicatorlength",indicatorlength_);
@@ -228,7 +228,7 @@ intifada::Record::Record(uint8_t max_size,const Path_Name& compound_name):
   ,compound_(false)
   ,basicexplicit_(false)
   ,indicatorlength_(false){
-    clog("Memory_Allocation") << "0x" << this << ":allocate Record(" << (int)max_size << "," << compound_name << ")" << std::endl;
+    clog("Memory_Allocation") << "0x" << this << ":ctor Record(" << (int)max_size << "," << compound_name << ")" << std::endl;
     this->register_property("compound",compound_);
     this->register_property("basicexplicit",basicexplicit_);
     this->register_property("indicatorlength",indicatorlength_);
@@ -256,13 +256,13 @@ intifada::Record::Record(const Record&rhs):
       const Path_Name &rhs_name=(*it).first;
       string_string_list_const_iterator_t it_longname=rhs.longname_list_.find(rhs_name);
       Data_Field *d = (*it).second->clone();
-      insert(rhs_name,(*it_longname).second,d);
+      this->insert(rhs_name,(*it_longname).second,d);
     }
 }
 
 intifada::Record::~Record()
   {
-    clog("Memory_Allocation") << "0x" << this << ":release Record" << std::endl;
+    clog("Memory_Allocation") << "0x" << this << ":dtor Record" << std::endl;
     this->clear();
   }
 
@@ -526,9 +526,17 @@ intifada::Record* intifada::Record::clone(const Record*rhs)
       // copy flags
       this->Properties::operator=(*rhs);
 
+      description_=rhs->description_;
+      identity_=rhs->identity_;
+      category_=rhs->category_;
+      presence_=rhs->presence_;
+
       // relink properties
       this->relink_property("compound",compound_);
       this->relink_property("basicexplicit",basicexplicit_);
+
+      // 2/11/2011
+      this->relink_property("indicatorlength",indicatorlength_);
 
       // Cloning field specification
       fspec_.clone(rhs->fspec_);

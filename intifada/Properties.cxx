@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -17,10 +17,19 @@
  */
 
 #include <intifada/Properties.hxx>
+#include <intifada/Logger.hxx>
 
 #include <algorithm>
 
-Property_Type::~Property_Type(){}
+Property_Type::Property_Type()
+{
+	clog("Memory_Allocation") << "0x" << this << ":ctor Property_Type" << std::endl;
+}
+
+Property_Type::~Property_Type()
+{
+	clog("Memory_Allocation") << "0x" << this << ":dtor Property_Type" << std::endl;
+}
 
 bool Property_Type::operator!=(const std::string& rhs)const
 {

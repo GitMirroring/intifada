@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -29,11 +29,24 @@ intifada::Message::Message(const intifada::Record_Repository* rep, const std::st
  family_(family),
  blocks_(),
  delete_blocks_(true)
-{
-}
+{}
 
 intifada::Message::Message(const intifada::Record_Repository* rep)
 :record_repository_(rep),
+ family_(),
+ blocks_(),
+ delete_blocks_(true)
+{}
+
+intifada::Message::Message(const std::string& family)
+:record_repository_(intifada::Record_Repository::instance()),
+ family_(family),
+ blocks_(),
+ delete_blocks_(true)
+{}
+
+intifada::Message::Message()
+:record_repository_(intifada::Record_Repository::instance()),
  family_(),
  blocks_(),
  delete_blocks_(true)
@@ -86,8 +99,9 @@ const std::string& intifada::Message::get_family()const
 	return family_;
 }
 
-intifada::Stream::size_type intifada::Message::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m) DATA_SET_STREAM_THROW
-		{
+intifada::Stream::size_type
+intifada::Message::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m) DATA_SET_STREAM_THROW
+{
 	// o is the offset from the start of the stream s. m is the maximum index
 	clog("size debug") << "Message::set_stream(0x"<<s<<","<<o<<","<< m << ")" << std::endl;
 	unsigned int stream_pos=o;
@@ -96,8 +110,10 @@ intifada::Stream::size_type intifada::Message::set_stream(const uint8_t *s, cons
 	{
 		Block *b= new Block(record_repository_,family_);
 		int size = b->set_stream(s,stream_pos,m);
+
 		if(size==0)
 		{
+			delete b;
 			// Potentially an error on stream
 			throw Parsing_Input_Length_Exception(0,0);
 		}
@@ -108,7 +124,7 @@ intifada::Stream::size_type intifada::Message::set_stream(const uint8_t *s, cons
 	}
 	clog("size debug") << "Message::set_stream:return:"<<stream_pos << std::endl;
 	return stream_pos;
-		}
+}
 
 intifada::Stream::size_type intifada::Message::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const DATA_GET_STREAM_THROW
 		{

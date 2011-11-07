@@ -42,9 +42,11 @@ public:
 	/// Copy constructor
 	Type(const Type&rhs);
 
+protected:
 	/// return the type identification
-	virtual std::string get_type_id()const=0;
+	//virtual std::string get_type_id()const=0;
 
+public:
 	/// set the unit converter object
 	template <typename T>
 	const Unit_Converter* set_unit_converter();
@@ -55,6 +57,7 @@ public:
 	 *
 	 * @attention, Type instance have de free converter responsability
 	 */
+
 	void set_unit_converter(const Unit_Converter*converter);
 
 	/// Copy operator
@@ -145,7 +148,7 @@ public:
 
 protected:
 	/// Call this to setup type identification
-	void set_type_id();
+	void set_type_id(const std::string& v);
 
 	/// Put a stream into another stream
 	/**

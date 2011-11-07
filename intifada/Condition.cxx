@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -22,75 +22,83 @@
 #include <intifada/Logger.hxx>
 
 intifada::Condition::Condition(
-    const std::string& data_item,
-    const std::string& value):
-      data_item_(data_item)
-      ,svalue_(value)
-  {}
+		const std::string& data_item,
+		const std::string& value):
+		data_item_(data_item)
+,svalue_(value)
+{
+	clog("Memory_Allocation") << "0x" << this << ":ctor Condition" << std::endl;
+}
 
-    intifada::Condition::Condition(const Condition&rhs)
-      {
-        copy(rhs);
-      }
+intifada::Condition::Condition(const Condition&rhs)
+{
+	this->copy(rhs);
+}
 
-    intifada::Condition&
-    intifada::Condition::operator=(const Condition&rhs)
-      {
-        return copy(rhs);
-      }
+intifada::Condition::~Condition()
+{
+	clog("Memory_Allocation") << "0x" << this << ":dtor Condition" << std::endl;
+}
 
-    bool intifada::Condition::operator()(const intifada::Data_Field* msg)const
-    {
-      clog("Condition") << "operator()():" << std::endl;
-      const intifada::Type &pvalue=(*msg)(data_item_);
-      clog("Condition") << "operator()():" << data_item_<<"=" << pvalue.get_to_string() << std::endl;
-      bool ret=false;
+intifada::Condition&
+intifada::Condition::operator=(const Condition&rhs)
+{
+	return copy(rhs);
+}
 
-          ret=pvalue.get_to_string()==svalue_;
-          clog("Condition") << "operator()():"<< pvalue.get_to_string() << "==" << svalue_ << "=" << ret << std::endl;
+bool intifada::Condition::operator()(const intifada::Data_Field* msg)const
+{
+	clog("Condition") << "operator()():" << std::endl;
+	const intifada::Type &pvalue=(*msg)(data_item_);
+	clog("Condition") << "operator()():" << data_item_<<"=" << pvalue.get_to_string() << std::endl;
+	bool ret=false;
 
-      return ret;
-    }
+	ret=pvalue.get_to_string()==svalue_;
+	clog("Condition") << "operator()():"<< pvalue.get_to_string() << "==" << svalue_ << "=" << ret << std::endl;
 
-    intifada::Condition* intifada::Condition::clone()const
-    {
-      return new Condition(data_item_,svalue_);
-    }
+	return ret;
+}
 
-    void
-    intifada::Condition::close()
-      {
-        delete this;
-      }
+intifada::Condition* intifada::Condition::clone()const
+{
+	clog("Condition") << "clone" << std::endl;
+	return new Condition(data_item_,svalue_);
+}
 
-    std::string
-    intifada::Condition::get()const
-    {
-      std::string ret=data_item_;
-      ret+="=";
-      ret+=svalue_;
-      return ret;
-    }
+void
+intifada::Condition::close()
+{
+	delete this;
+}
 
-    const std::string&
-    intifada::Condition::get_lvalue()const
-    {
-      return data_item_;
-    }
+std::string
+intifada::Condition::get()const
+{
+	std::string ret=data_item_;
+	ret+="=";
+	ret+=svalue_;
+	return ret;
+}
 
-    const std::string&
-    intifada::Condition::get_rvalue()const
-    {
-      return svalue_;
-    }
+const std::string&
+intifada::Condition::get_lvalue()const
+{
+	return data_item_;
+}
 
-    intifada::Condition&
-    intifada::Condition::copy(const Condition& rhs)
-      {
-        if(this!=&rhs){
-          data_item_=rhs.data_item_;
-          svalue_=rhs.svalue_;
-          //value_=rhs.value_;
-        }
-        return *this;
-      }
+const std::string&
+intifada::Condition::get_rvalue()const
+{
+	return svalue_;
+}
+
+intifada::Condition&
+intifada::Condition::copy(const Condition& rhs)
+{
+	if(this!=&rhs){
+		data_item_=rhs.data_item_;
+		svalue_=rhs.svalue_;
+		//value_=rhs.value_;
+	}
+	return *this;
+}
