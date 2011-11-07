@@ -1,5 +1,5 @@
 * prendre en compte l'architecture mémoire de la station
-* coder le transfert d'un type numerique -> flux
+* coder le transfert d'un type numerique->flux
 
 * supprimer les erreurs de construction de paquets
 W: intifada source: dh-make-template-in-source debian/intifada.doc-base.EX
