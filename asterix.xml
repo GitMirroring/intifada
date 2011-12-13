@@ -6675,7 +6675,7 @@
 				</properties>
 				<part type="int16_T" name="Vx" start="17" size="16">
 				</part>
-				<part type="int16_T" name="Y" start="1" size="16">
+				<part type="int16_T" name="Vy" start="1" size="16">
 				</part>
 			</fixed>
 		</item>
@@ -7282,9 +7282,9 @@
 							<property>force_presence=false</property>
 							<property>size=2</property>
 						</properties>
-						<part type="uint8_T" name="RHO" start="9" size="8">
+						<part type="uint16_T" name="RHO" start="9" size="8">
 						</part>
-						<part type="uint8_T" name="THETA" start="1" size="8">
+						<part type="uint16_T" name="THETA" start="1" size="8">
 						</part>
 					</fixed>
 				</item>
