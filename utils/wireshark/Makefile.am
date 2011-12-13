@@ -60,6 +60,7 @@ asterix_la_SOURCES = \
 	$(DISSECTOR_SRC) \
 	$(DISSECTOR_SUPPORT_SRC) \
 	$(DISSECTOR_INCLUDES)
+
 asterix_la_CFLAGS=@WIRESHARK_PLUGIN_CFLAGS@
 asterix_la_CPPFLAGS = @WIRESHARK_CPPFLAGS@ -DHAVE_CONFIG_H @INTIFADA_GMODULE_CFLAGS@ -I@INTIFADA_INCLUDEPREDIR@ \
 	-I@INTIFADA_PLATFORM_INCLUDEPREDIR@ @INTIFADA_XML_CFLAGS@
@@ -69,3 +70,16 @@ asterix_la_LIBADD = $(abs_top_builddir)/intifada/libintifada.la $(abs_top_buildd
 
 # Force libtool to create a module
 # LIBS =
+
+# Regenerate build-configuration.h with config.status whenever config.status changes.
+macros.h: stamp-macros
+
+stamp-macros: $(top_builddir)/config.status
+	cd $(top_builddir) \
+		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=utils/wireshark/macros.h \
+		$(SHELL) ./config.status
+	echo timestamp > $@
+
+DISTCLEANFILES=\
+	macros.h \
+	stamp-macros

@@ -52,7 +52,7 @@
 	+ add full wireshark versions support (Don't forget to put wireshark plugin directory WIRESHARK_PLUGINS)
 	+ add UDP wireshark version support
 	+ add functionnal unit converter system
-1.1.0->1.1.1-beta
+1.1.0->1.1.1
 	+ due to memory leak,remove automatic Unit Conversion for octal type. Required to put conversion type in xml file
 	+ correct some typo errors in xml file
 	+ add exception handling for Data_Field::set_presence and Data_Field::get_presence

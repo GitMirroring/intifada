@@ -430,8 +430,6 @@ intifada::oct_T::oct_T():
   inherited()
 {
 	this->set_type_id("oct_T");
-#warning memory leak code disabled, permanent unit converter unavaible
-	//this->set_unit_converter<Octal_Converter_T<uint16_t> >();
 }
 
 
@@ -439,8 +437,6 @@ intifada::oct_T::oct_T(uint16_t i):
   inherited(i)
 {
 	this->set_type_id("oct_T");
-#warning memory leak code disabled, permanent unit converter unavaible
-	// this->set_unit_converter<Octal_Converter_T<uint16_t> >();
 }
 
 intifada::oct_T::oct_T(const oct_T& rhs):

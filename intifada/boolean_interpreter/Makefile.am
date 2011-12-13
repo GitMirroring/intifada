@@ -30,6 +30,8 @@ libboolean_interpreter_la_CPPFLAGS=-I$(top_srcdir)
 libboolean_interpreter_la_LFLAGS = -olex.yy.c
 
 include_HEADERS = \
+	B_Tree.hxx \
+	B_Tree.txx \
 	parser.h \
 	scanner.h \
 	y.tab.h \

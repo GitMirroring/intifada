@@ -46,7 +46,7 @@ int check_stream2stream(
 int main()
   {
 	// preliminary check on octal
-	uint16_t dv=3954; // 7562 octal
+	uint16_t dv=7562;
 	intifada::oct_T ov=dv;
 	if(ov!=dv)
 	{
@@ -146,11 +146,13 @@ int main()
     s="foo";
     if(s!="foo")
       {
+    	std::cerr << "string copy fail" << std::endl;
         exit(EXIT_FAILURE);
       }
     intifada::String_Type ds=s;
     if(ds!=s)
       {
+    	std::cerr << "string constructor copy fail" << std::endl;
         exit(EXIT_FAILURE);
       }
 
