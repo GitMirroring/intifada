@@ -26,12 +26,14 @@ PROGRAM_LIST= \
 	check_Byte_Manipulation \
 	check_Type \
 	check_Compound_Data_Field \
+	check_filter_interpreter \
 	check_Fixed_Length_Data \
 	check_Extended_Length_Data \
 	check_Repetitive_Length_Data \
 	check_Record \
 	check_Block \
 	check_Message \
+	check_Size \
 	check_Record_Iterator \
 	check_Path_Name \
 	check_Logger \
@@ -62,6 +64,10 @@ check_Properties_LDADD=$(LIBS_LDADD)
 check_Compound_Data_Field_SOURCES=check_Compound_Data_Field.cxx
 check_Compound_Data_Field_LDADD=$(LIBS_LDADD)
 
+check_filter_interpreter_SOURCES=check_filter_interpreter.cxx
+check_filter_interpreter_CPPFLAGS=$(AM_CPPFLAGS) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
+check_filter_interpreter_LDADD=$(LIBS_XMLLDADD)
+
 check_Fixed_Length_Data_SOURCES=check_Fixed_Length_Data.cxx
 check_Fixed_Length_Data_LDADD=$(LIBS_LDADD)
 
@@ -91,6 +97,10 @@ check_Block_LDADD=$(LIBS_XMLLDADD)
 check_Message_SOURCES= check_Message.cxx
 check_Message_CPPFLAGS=$(AM_CPPFLAGS) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
 check_Message_LDADD=$(LIBS_XMLLDADD)
+
+check_Size_SOURCES= check_Size.cxx
+check_Size_CPPFLAGS=$(AM_CPPFLAGS) -DINTIFADA_TOP_SRCDIR="\"$(top_srcdir)\"" @INTIFADA_XML_CFLAGS@
+check_Size_LDADD=$(LIBS_XMLLDADD)
 
 check_Record_Iterator_SOURCES= check_Record_Iterator.cxx
 check_Record_Iterator_LDADD=$(LIBS_LDADD)
