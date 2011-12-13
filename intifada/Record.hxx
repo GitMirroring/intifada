@@ -354,6 +354,9 @@ namespace intifada
          */
         int foreach_structure(Structure_Functor *f)const;
 
+        /// get type from an identified item
+        const Type& get_type(const Path_Name& name)const;
+
       private:
         Data_Field *get_subfield(const std::string& name)const;
 

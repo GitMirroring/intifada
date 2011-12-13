@@ -26,6 +26,7 @@
 # include <intifada/Path_Name.hxx>
 # include <intifada/Logger.hxx>
 # include <intifada/Properties.hxx>
+# include <intifada/Exception.hxx>
 
 namespace intifada
   {
@@ -103,12 +104,12 @@ namespace intifada
 
       /// Get associated numeric identifiant
       /**
-       * \param item item name
-       * \param msg concerned message
-       * \return item numeric identifiant
-       * \return -1 if item name couldn't be associated
+       * @param item item name
+       * @param msg concerned message
+       * @return item numeric identifiant
+       * @throw  if item name couldn't be associated
        */
-      int get(const Path_Name& item,const intifada::Data_Field* msg)const;
+      int get(const Path_Name& item,const intifada::Data_Field* msg)const throw(Description_Field_Unknow_Exception);
 
       /// Item name by field reference number
       /**

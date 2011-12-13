@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009, 2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -127,7 +127,7 @@ public:
     // clear all families
     void release();
 
-    // Walk through all knonw categories
+    // Walk through all known categories
     int foreach(Structure_Functor *f)const;
 
     // Get families
