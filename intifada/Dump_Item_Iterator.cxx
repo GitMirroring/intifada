@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009, 2010  Stephane Pion
+   Copyright (C) 2009, 2010,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -20,7 +20,10 @@
 #include <intifada/Logger.hxx>
 #include <cstdlib>
 
-intifada::Dump_Item_Iterator::Dump_Item_Iterator(std::ostream& os):os_(os),strip_null_(true)
+intifada::Dump_Item_Iterator::Dump_Item_Iterator(std::ostream& os)
+:
+os_(os)
+,strip_null_(true)
 {
 
 }

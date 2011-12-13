@@ -81,6 +81,8 @@ AC_PROG_CC
 AC_PROG_CPP
 AC_PROG_INSTALL
 AM_PROG_CC_C_O
+AC_PROG_LEX
+AC_PROG_YACC
 
 dnl Check for dlopen support
 dnl AC_LIBTOOL_DLOPEN
@@ -236,6 +238,7 @@ AC_CONFIG_FILES([
 	m4/Makefile
 	debian/Makefile
 	intifada/Makefile
+	intifada/boolean_interpreter/Makefile
 	intifada/os_wrappers/Makefile
 	tests/Makefile
 	utils/Makefile

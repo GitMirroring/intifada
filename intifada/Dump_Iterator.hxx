@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009, 2010 Stephane Pion
+   Copyright (C) 2009, 2010, 2011 Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -30,6 +30,9 @@ namespace intifada
     Dump_Iterator(std::ostream& os);
 
     void dump_all();
+
+    void set_filter(const std::string& filter,const std::string& value);
+
     /// Called when a block began
     virtual int operator()(uint8_t c);
 
@@ -48,6 +51,9 @@ namespace intifada
   private:
     std::ostream& os_;
     intifada::Dump_Item_Iterator it_;
+    uint8_t _current_category;
+    std::string _filter;
+    std::string _value;
   };
 }
 
