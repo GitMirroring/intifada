@@ -65,7 +65,7 @@ intifada::Type::~Type()
 {
 	this->release_unit_converter();
 }
-#include <iostream>
+
 /// Call this to setup type identification
 void intifada::Type::set_type_id(const std::string& v)
 {
