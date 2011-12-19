@@ -20,16 +20,12 @@
 #include <fstream>
 
 #include <intifada/boolean_interpreter/Evaluation_Driver.hxx>
-
+#include <intifada/boolean_interpreter/Asterix_Context.hxx>
 #include <intifada/Configuration_XML_Reader.hxx>
 #include <intifada/Record_Repository.hxx>
+#include <intifada/Type_Repository.hxx>
 #include <intifada/Record.hxx>
 #include <intifada/Type.hxx>
-
-class Asterix_Context : public Context
-{
-
-};
 
 int main(int argc, char *argv[])
 {
@@ -42,14 +38,11 @@ int main(int argc, char *argv[])
 	// ressources could be released now
 	p.release();
 
-	const intifada::Record *record=intifada::Record_Repository::instance()->get_pointer("eurocontrol",1);
-	const intifada::Type& t=record->get_type("010.SIC");
-	std::cout << t.get_name() << std::endl;
-	exit(0);
+	Asterix_Context context("eurocontrol",intifada::Record_Repository::instance(),intifada::Type_Repository::instance());
+
 	Evaluation calc;
 	Evaluation_Driver driver(calc);
 
-	Asterix_Context context;
 
 	bool readfile = false;
 

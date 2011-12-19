@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009  Stephane Pion
+#  Copyright (C) 2009, 2011  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -26,7 +26,6 @@ PROGRAM_LIST= \
 	check_Byte_Manipulation \
 	check_Type \
 	check_Compound_Data_Field \
-	check_filter_interpreter \
 	check_Fixed_Length_Data \
 	check_Extended_Length_Data \
 	check_Repetitive_Length_Data \
@@ -38,7 +37,8 @@ PROGRAM_LIST= \
 	check_Path_Name \
 	check_Logger \
 	check_Data_Field_Characteristics_List \
-	check_Internal_Parser
+	check_Internal_Parser \
+	check_filter_interpreter
 
 #	
 #	check_Explicit_Length_Data

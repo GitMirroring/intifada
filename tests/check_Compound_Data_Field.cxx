@@ -45,7 +45,7 @@ void create_record(intifada::Record *record)
     fixed=new intifada::Fixed_Length_Data_Field;
     fixed->set_property("size","1");
     fixed->insert("SRR","uint8_T",1,8);
-    compound->insert("SRR","slr",fixed);
+    compound->insert("SRR","srr",fixed);
     fixed=new intifada::Fixed_Length_Data_Field;
     fixed->set_property("size","1");
     fixed->insert("SAM","int8_T",1,8);
@@ -99,6 +99,7 @@ void check_compound_from_values()
     // Setting SRR value
     intifada::uint8_T d=0x1;
     (*record)("130.SRR.SRR")=d;
+
     bool presence=record->get_presence("130.SRR");
     if(presence!=false){
       std::cerr << "130.SRR" << !presence << " expected" << std::endl;
@@ -195,7 +196,12 @@ void check_compound_from_stream()
 int main()
   {
     // clog.insert_mask("Record");
+	try{
     check_compound_from_values();
     check_compound_from_stream();
+	}catch(intifada::Description_Field_Unknow_Exception& ex)
+	{
+		std::cerr << "Champ inconnu:"<<ex.get_name()<<std::endl;
+	}
     exit(EXIT_SUCCESS);
   }
