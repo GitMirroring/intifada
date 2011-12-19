@@ -22,82 +22,82 @@
 #include <intifada/Unit_Converter.hxx>
 
 template <typename T_>
-intifada::Integer_T<T_>::Integer_T():
-  inherited()
-  ,value_(0)
-  ,base_value_(0)
-{}
+intifada::Integer_T<T_>::Integer_T(const std::string& id)
+:inherited(id)
+ ,value_(0)
+ ,base_value_(0)
+ {}
 
 template <typename T_>
-intifada::Integer_T<T_>::Integer_T(T_ i):
-  inherited()
-  ,value_(i)
-,base_value_(i)
-{}
+intifada::Integer_T<T_>::Integer_T(const std::string& id,const T_& i)
+:inherited(id)
+ ,value_(i)
+ ,base_value_(i)
+ {}
 
 template <typename T_>
-intifada::Integer_T<T_>::Integer_T(const Integer_T&rhs):
-  inherited(rhs),
-  value_(rhs.value_)
-  ,base_value_(rhs.base_value_)
-{}
+intifada::Integer_T<T_>::Integer_T(const Integer_T&rhs)
+:inherited(rhs),
+ value_(rhs.value_)
+ ,base_value_(rhs.base_value_)
+ {}
 
 template <typename T_>
 intifada::Integer_T<T_>&
 intifada::Integer_T<T_>::operator=(const Integer_T&rhs)
 {
-  if(this != &rhs){
-    inherited::operator=(rhs);
-    value_=rhs.value_;
-  }
-  return *this;
+	if(this != &rhs){
+		inherited::operator=(rhs);
+		value_=rhs.value_;
+	}
+	return *this;
 }
 
 template <typename T_>
 void intifada::Integer_T<T_>::set_null()
-  {
-    value_=0;
-  }
+{
+	value_=0;
+}
 
 template <typename T_>
 void intifada::Integer_T<T_>::reset_changed_state()
-  {
-    base_value_=value_;
-  }
+{
+	base_value_=value_;
+}
 
 template <typename T_>
 bool intifada::Integer_T<T_>::is_changed_state()const
 {
-  return value_!=base_value_;
+	return value_!=base_value_;
 }
 
 template <typename T_>
 ssize_t intifada::Integer_T<T_>::get_size()const
 {
-  return sizeof(value_)*8;
+	return sizeof(value_)*8;
 }
 
 template <typename T_>
 bool intifada::Integer_T<T_>::operator==(const std::string& rhs)const
 {
-  T_ cv;
-  std::istringstream is(rhs);
-  is >> cv;
-  return cv==value_;
+	T_ cv;
+	std::istringstream is(rhs);
+	is >> cv;
+	return cv==value_;
 }
 
 template <typename T_>
 T_
 intifada::Integer_T<T_>::stream_to_internal(const T_&v,int)const
 {
-  return v;
+	return v;
 }
 
 template <typename T_>
 T_
 intifada::Integer_T<T_>::internal_to_stream(const T_&v,int)const
 {
-  return v;
+	return v;
 }
 
 #if 0
@@ -105,8 +105,8 @@ template <typename T_>
 intifada::Integer_T<T_>::Integer_T&
 intifada::Integer_T<T_>::operator=(const T_& rhs)
 {
-  value_=rhs;
-  return *this;
+	value_=rhs;
+	return *this;
 }
 #endif
 
@@ -139,81 +139,84 @@ template <typename T_>
 int
 intifada::Integer_T<T_>::set_from_string(const std::string& v)
 {
-  int64_t ival;// = strtoll(v.c_str(),NULL,0);
-  std::istringstream os(v);
-  os >> ival;
-  int ret=-1;
-  if(
-     (ival!=std::numeric_limits<int64_t>::max()) &&
-     (ival!=std::numeric_limits<int64_t>::min())){
-    ret=0;
-    value_=ival;
-  }
-  return ret;
+	int64_t ival;// = strtoll(v.c_str(),NULL,0);
+	std::istringstream os(v);
+	os >> ival;
+	int ret=-1;
+	if(
+			(ival!=std::numeric_limits<int64_t>::max()) &&
+			(ival!=std::numeric_limits<int64_t>::min())){
+		ret=0;
+		value_=ival;
+	}
+	return ret;
 }
 
 template <typename T_>
 void
 intifada::Integer_T<T_>::set_from_stream(Stream::const_reverse_iterator b,int start,int size)
 {
-  T_ value=0;
-  inherited::streamcpy(value,b,start-1,size);
-  value_=stream_to_internal(value,size);
+	T_ value=0;
+	inherited::streamcpy(value,b,start-1,size);
+	value_=stream_to_internal(value,size);
 
-  return;
+	return;
 }
 
 template <typename T_>
 void intifada::Integer_T<T_>::to_stream(Stream::reverse_iterator b,int start,int size)const
 {
-  T_ value;
-  value=internal_to_stream(value_,size);
+	T_ value;
+	value=internal_to_stream(value_,size);
 
-  inherited::streamcpy(b,value,start-1,size);
+	inherited::streamcpy(b,value,start-1,size);
 
-  return;
+	return;
 }
 
 template <typename T_>
 bool
+intifada::Integer_T<T_>::operator==(const Integer_T& rhs)const{return value_ == rhs.value_;}
+template <typename T_>
+bool
 intifada::Integer_T<T_>::operator==(const T_& rhs)const{return value_ == rhs;}
 
+
+template <typename T_>
+bool
+intifada::Integer_T<T_>::operator!=(const Integer_T& rhs)const{return !operator==(rhs);}
 template <typename T_>
 bool
 intifada::Integer_T<T_>::operator!=(const T_& rhs)const{return !operator==(rhs);}
 
 template <typename T_>
-T_&
-intifada::Integer_T<T_>::operator=(const T_& rhs){if(this != &rhs) value_=rhs; return *this;}
-
-template <typename T_>
-intifada::Integer_T<T_>::operator T_()const {return value_;}
+intifada::Integer_T<T_>::operator const T_&()const {return value_;}
 
 template <typename T_>
 intifada::Integer_T<T_>& intifada::Integer_T<T_>::operator+=(const T_& rhs)
 {
-  value_+=rhs;
-  return *this;
+	value_+=rhs;
+	return *this;
 }
 
 template <typename T_>
 intifada::Integer_T<T_>& intifada::Integer_T<T_>::operator-=(const T_& rhs)
 {
-  value_-=rhs;
-  return *this;
+	value_-=rhs;
+	return *this;
 }
 
 template <typename T_>
 intifada::Integer_T<T_>& intifada::Integer_T<T_>::operator*=(const T_& rhs)
 {
-  value_*=rhs;
-  return *this;
+	value_*=rhs;
+	return *this;
 }
 
 template <typename T_>
 intifada::Integer_T<T_>& intifada::Integer_T<T_>::operator/=(const T_& rhs)
 {
-  value_/=rhs;
-  return *this;
+	value_/=rhs;
+	return *this;
 }
 

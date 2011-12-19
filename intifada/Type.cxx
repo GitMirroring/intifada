@@ -25,9 +25,9 @@
 #include <intifada/Unit_Converter.hxx>
 #include <intifada/Byte_Manipulation.hxx>
 
-intifada::Type::Type()
+intifada::Type::Type(const std::string& id)
 :inherited()
-,type_name_()
+,type_name_(id)
 ,_unit_converter(NULL)
 {}
 
@@ -64,12 +64,6 @@ intifada::Type& intifada::Type::operator=(const Type&rhs)
 intifada::Type::~Type()
 {
 	this->release_unit_converter();
-}
-
-/// Call this to setup type identification
-void intifada::Type::set_type_id(const std::string& v)
-{
-	type_name_=v;
 }
 
 /// Put asterix stream in a stream byte
@@ -143,4 +137,10 @@ void intifada::Type::release_unit_converter()
 		delete _unit_converter;
 		_unit_converter=NULL;
 	}
+}
+
+std::ostream& operator<<(std::ostream& os,const intifada::Type& rhs)
+{
+	os << rhs.get_to_string();
+	return os;
 }

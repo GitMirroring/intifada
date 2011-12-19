@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009,1011  Stephane Pion
+   Copyright (C) 2009,2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -142,7 +142,7 @@ throw(Parsing_Output_Length_Exception)
 
 const intifada::Type& intifada::Fixed_Length_Data_Field::get_value(const Path_Name& name)const
 {
-	Data_Field_Characteristics &c=get_structure_characteristics(name);
+	Data_Field_Characteristics &c=this->get_structure_characteristics(name);
 	Type* t=c.get_type();
 	if(c.is_cached()==false)
 	{
@@ -156,7 +156,7 @@ const intifada::Type& intifada::Fixed_Length_Data_Field::get_value(const Path_Na
 
 intifada::Type& intifada::Fixed_Length_Data_Field::get_value(const Path_Name& name)
 {
-	Data_Field_Characteristics &c=get_structure_characteristics(name);
+	Data_Field_Characteristics &c=this->get_structure_characteristics(name);
 	Type* t=c.get_type();
 	if(c.is_cached()==false)
 	{

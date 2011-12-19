@@ -37,8 +37,8 @@ private:
 	intifada::Record *record_;
 };
 
-intifada::Record::Record_Field_Iterator::Record_Field_Iterator(data_field_map_t& dl):
-														  dl_(dl)
+intifada::Record::Record_Field_Iterator::Record_Field_Iterator(data_field_map_t& dl)
+:dl_(dl)
 {}
 
 intifada::Data_Field* intifada::Record::Record_Field_Iterator::find_data_field(const Path_Name& name)
@@ -52,8 +52,8 @@ intifada::Data_Field* intifada::Record::Record_Field_Iterator::find_data_field(c
 	return df;
 }
 
-intifada::Record::Record_Field_Const_Iterator::Record_Field_Const_Iterator(const data_field_map_t& dl):
-														  dl_(dl)
+intifada::Record::Record_Field_Const_Iterator::Record_Field_Const_Iterator(const data_field_map_t& dl)
+:dl_(dl)
 {}
 
 const intifada::Data_Field* intifada::Record::Record_Field_Const_Iterator::find_data_field(const Path_Name& name)const
@@ -68,7 +68,11 @@ const intifada::Data_Field* intifada::Record::Record_Field_Const_Iterator::find_
 }
 
 // Walk throught the message
-intifada::Record::Field_Iterator_Writer::Field_Iterator_Writer(data_field_map_t& dl,const uint8_t *s,const Stream::size_type& offset,const Stream::size_type& total_size):inherited(dl),s_(s),offset_(offset),total_size_(total_size)
+intifada::Record::Field_Iterator_Writer::Field_Iterator_Writer(data_field_map_t& dl,const uint8_t *s,const Stream::size_type& offset,const Stream::size_type& total_size)
+:inherited(dl)
+,s_(s)
+,offset_(offset)
+,total_size_(total_size)
 {}
 
 int intifada::Record::Field_Iterator_Writer::operator()(const Path_Name& name)
@@ -145,8 +149,8 @@ int intifada::Record::Field_Iterator_Size::operator()(const Path_Name& name)
 	return read_size;
 }
 
-intifada::Record::Foreach_Field_Iterator::Foreach_Field_Iterator(data_field_map_t& dl,Data_Field::Functor& it):
-														  inherited(dl)
+intifada::Record::Foreach_Field_Iterator::Foreach_Field_Iterator(data_field_map_t& dl,Data_Field::Functor& it)
+:inherited(dl)
 ,it_(it)
 {}
 
@@ -164,8 +168,8 @@ int intifada::Record::Foreach_Field_Iterator::operator()(const Path_Name& name)
 	return 0;
 }
 
-intifada::Record::Foreach_Field_Const_Iterator::Foreach_Field_Const_Iterator(const data_field_map_t& dl,Data_Field::Const_Functor& it):
-														  inherited(dl)
+intifada::Record::Foreach_Field_Const_Iterator::Foreach_Field_Const_Iterator(const data_field_map_t& dl,Data_Field::Const_Functor& it)
+:inherited(dl)
 ,it_(it)
 {}
 
@@ -180,8 +184,8 @@ int intifada::Record::Foreach_Field_Const_Iterator::operator()(const Path_Name& 
 	return 0;
 }
 
-intifada::Record::Record():
-														  inherited()
+intifada::Record::Record()
+:inherited()
 ,description_()
 ,identity_()
 ,category_()
@@ -198,8 +202,8 @@ intifada::Record::Record():
 	this->register_property("indicatorlength",indicatorlength_);
 }
 
-intifada::Record::Record(const Path_Name& compound_name):
-														  inherited()
+intifada::Record::Record(const Path_Name& compound_name)
+:inherited()
 ,description_()
 ,identity_()
 ,category_()
@@ -216,8 +220,8 @@ intifada::Record::Record(const Path_Name& compound_name):
 	this->register_property("indicatorlength",indicatorlength_);
 }
 
-intifada::Record::Record(uint8_t max_size,const Path_Name& compound_name):
-														  inherited()
+intifada::Record::Record(uint8_t max_size,const Path_Name& compound_name)
+:inherited()
 ,description_()
 ,identity_()
 ,category_()
@@ -235,8 +239,8 @@ intifada::Record::Record(uint8_t max_size,const Path_Name& compound_name):
 }
 
 
-intifada::Record::Record(const Record&rhs):
-														  inherited(rhs)
+intifada::Record::Record(const Record&rhs)
+:inherited(rhs)
 ,description_(rhs.description_)
 ,identity_(rhs.identity_)
 ,category_(rhs.category_)
@@ -493,7 +497,7 @@ intifada::Type& intifada::Record::get_value(const Path_Name& name)
 	std::string part=subpart.get_front();
 	subpart.pop_front();
 
-	Data_Field *df=get_subfield(part);
+	Data_Field *df=this->get_subfield(part);
 	clog("Record") << "\tpart="<<part<<",datafield=0x"<<df<<std::endl;
 	Type*ret=NULL;
 
@@ -501,7 +505,6 @@ intifada::Type& intifada::Record::get_value(const Path_Name& name)
 		if(subpart.empty()!=true){
 			ret=&df->get_value(subpart);
 		}else{
-
 			bool f = this->get_presence(name);
 			presence_=f;
 			ret=&presence_;
@@ -615,7 +618,7 @@ const intifada::Type& intifada::Record::get_type(const Path_Name& name)const
 	std::string part=subpart.get_front();
 	subpart.pop_front();
 
-	Data_Field *df=get_subfield(part);
+	Data_Field *df=this->get_subfield(part);
 	clog("Record") << "\tpart="<<part<<",datafield=0x"<<df<<std::endl;
 	const Type*ret=NULL;
 
@@ -624,6 +627,20 @@ const intifada::Type& intifada::Record::get_type(const Path_Name& name)const
 	}
 	clog("Record") << "<--get_type(" << name << ")" << std::endl;
 	return *ret;
+}
+
+bool intifada::Record::exist_item(const Path_Name& name)const
+{
+	clog("Record") << "exist_item(" << name << ")-->" << std::endl;
+	Path_Name subpart=name;
+	std::string part=subpart.get_front();
+	subpart.pop_front();
+
+	Data_Field *df=this->get_subfield(part);
+	if(df!=NULL)
+		return true;
+	clog("Record") << "<--exist_item(" << name << ")" << std::endl;
+	return false;
 }
 
 intifada::Data_Field *

@@ -24,6 +24,8 @@
 
 # include <intifada/build_configuration.h>
 # include <intifada/Properties.hxx>
+# include <intifada/Logger.hxx>
+
 namespace intifada
 {
 class Unit_Converter;
@@ -36,15 +38,14 @@ public:
 	typedef Properties inherited;
 public:
 
-	/// Default ctor
-	Type();
+	/// Constructor
+	/**
+	 * @param type type identifier
+	 */
+	Type(const std::string& id);
 
 	/// Copy constructor
 	Type(const Type&rhs);
-
-protected:
-	/// return the type identification
-	//virtual std::string get_type_id()const=0;
 
 public:
 	/// set the unit converter object
@@ -147,9 +148,6 @@ public:
 	virtual void to_stream(Stream::reverse_iterator b,int start,int size)const=0;
 
 protected:
-	/// Call this to setup type identification
-	void set_type_id(const std::string& v);
-
 	/// Put a stream into another stream
 	/**
 	 * \param t output stream
@@ -191,6 +189,8 @@ private:
 };
 
 }
+
+std::ostream& operator<<(std::ostream& os,const intifada::Type& rhs);
 
 # ifdef INTIFADA_USE_INLINE
 #  include<intifada/Type.ixx>

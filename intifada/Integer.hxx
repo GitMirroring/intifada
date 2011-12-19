@@ -21,9 +21,28 @@
 
 # include <intifada/Unsigned_Integer_T.hxx>
 # include <intifada/Signed_Integer_T.hxx>
+# include <iostream>
+
+
+
+
+
+CONCRETE_TYPE(intifada,uint8_T,uint8_t,Unsigned_Integer_T)
+CONCRETE_TYPE(intifada,uint16_T,uint16_t,Unsigned_Integer_T)
+CONCRETE_TYPE(intifada,uint32_T,uint32_t,Unsigned_Integer_T)
+CONCRETE_TYPE(intifada,uint64_T,uint64_t,Unsigned_Integer_T)
+CONCRETE_TYPE(intifada,int8_T,int8_t,Signed_Integer_T)
+CONCRETE_TYPE(intifada,int16_T,int16_t,Signed_Integer_T)
+CONCRETE_TYPE(intifada,int32_T,int32_t,Signed_Integer_T)
+CONCRETE_TYPE(intifada,int64_T,int64_t,Signed_Integer_T)
+
+CONCRETE_TYPE(intifada,bool_T,bool,Unsigned_Integer_T)
 
 namespace intifada
 {
+
+
+#if 0
 class uint8_T : public Unsigned_Integer_T<uint8_t>
 {
 public:
@@ -241,7 +260,7 @@ public:
 	int64_T& operator=(const int64_T& rhs);
 	virtual Type* clone()const;
 };
-
+#endif
 
 class oct_T : public Unsigned_Integer_T<uint16_t>
 {
@@ -249,7 +268,7 @@ public:
 	typedef Unsigned_Integer_T<uint16_t> inherited;
 public:
 	oct_T();
-	oct_T(uint16_t i);
+	oct_T(const uint16_t& i);
 
 	oct_T(const oct_T& rhs);
 

@@ -206,6 +206,6 @@ inline uint8_t String_Type::external_character_representation(const uint8_t&c)co
 }
 }
 
-std::ostream& operator<< (std::ostream& os,intifada::String_Type& str);
+std::ostream& operator<<(std::ostream& os,const intifada::String_Type& str);
 
 #endif // INTIFADA_STRING_TYPE_HXX

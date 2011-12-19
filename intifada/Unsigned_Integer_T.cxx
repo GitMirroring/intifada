@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009  Stephane Pion
+   Copyright (C) 2009, 2011  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -17,11 +17,11 @@
  */
 
 template <typename T_>
-intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T():
-  inherited()
+intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T(const std::string& id)
+:inherited(id)
 {}
 
 template <typename T_>
-intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T(T_ i):
-  inherited(i)
+intifada::Unsigned_Integer_T<T_>::Unsigned_Integer_T(const std::string& id,const T_& i)
+:inherited(id,i)
 {}

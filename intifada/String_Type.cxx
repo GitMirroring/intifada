@@ -59,7 +59,7 @@ const uint8_t intifada::String_Type::icao2ascii[]=
 };
 
 intifada::String_Type::String_Type()
-:inherited()
+:inherited("String_Type")
 ,code_()
 ,value_()
 ,base_value_()
@@ -67,7 +67,6 @@ intifada::String_Type::String_Type()
 ,stream_character_size_(8)
 ,keep_code_(false)
 {
-	this->set_type_id("String_Type");
 	this->register_property("stream_coding",stream_coding_);
 	this->register_property("stream_character_size",stream_character_size_);
 	this->register_property("keep_code",keep_code_);
@@ -75,7 +74,7 @@ intifada::String_Type::String_Type()
 }
 
 intifada::String_Type::String_Type(const std::string& rhs)
-:inherited()
+:inherited("String_Type")
 ,code_()
 ,value_()
 ,base_value_()
@@ -83,7 +82,6 @@ intifada::String_Type::String_Type(const std::string& rhs)
 ,stream_character_size_(8)
 ,keep_code_(false)
 {
-	this->set_type_id("String_Type");
 	this->register_property("stream_coding",stream_coding_);
 	this->register_property("stream_character_size",stream_character_size_);
 	this->register_property("keep_code",keep_code_);
@@ -269,7 +267,8 @@ std::string intifada::String_Type::trim_trailing_spaces(const std::string& v)con
 	const std::string::size_type size = v.find_last_not_of(" ") + 1;
 	return v.substr(0, size);
 }
-std::ostream& operator<< (std::ostream& os,intifada::String_Type& str)
+
+std::ostream& operator<<(std::ostream& os,const intifada::String_Type& str)
 {
 	os << str.get_to_string();
 	return os;

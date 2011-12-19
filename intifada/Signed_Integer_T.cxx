@@ -17,12 +17,12 @@
  */
 
 template <typename T_>
-intifada::Signed_Integer_T<T_>::Signed_Integer_T():
-  inherited(){}
+intifada::Signed_Integer_T<T_>::Signed_Integer_T(const std::string& id)
+:inherited(id){}
 
 template <typename T_>
-intifada::Signed_Integer_T<T_>::Signed_Integer_T(T_ i):
-  inherited(i){}
+intifada::Signed_Integer_T<T_>::Signed_Integer_T(const std::string& id,T_ i)
+:inherited(id,i){}
 
 template <typename T_>
 T_

@@ -21,6 +21,7 @@
 #include <intifada/Octal_Converter.hxx>
 #include <intifada/Logger.hxx>
 
+#if 0
 intifada::uint8_T::uint8_T()
 :inherited()
 {
@@ -71,6 +72,7 @@ intifada::uint8_T::clone()const
   *ret=*this;
   return ret;
 }
+
 
 intifada::uint16_T::uint16_T()
 :inherited()
@@ -426,18 +428,15 @@ intifada::int64_T::clone()const
   *ret=*this;
   return ret;
 }
-intifada::oct_T::oct_T():
-  inherited()
-{
-	this->set_type_id("oct_T");
-}
+#endif
+intifada::oct_T::oct_T()
+:inherited("oct_T")
+{}
 
 
-intifada::oct_T::oct_T(uint16_t i):
-  inherited(i)
-{
-	this->set_type_id("oct_T");
-}
+intifada::oct_T::oct_T(const uint16_t& i)
+:inherited("oct_T",i)
+{}
 
 intifada::oct_T::oct_T(const oct_T& rhs):
   inherited(rhs)
@@ -499,18 +498,14 @@ intifada::oct_T::internal_to_stream(const value_type&v,int)const
 //	return os.str();
 //}
 
-intifada::gray_T::gray_T():
-  inherited()
-{
-	this->set_type_id("gray_T");
-}
+intifada::gray_T::gray_T()
+:inherited("gray_T")
+{}
 
 
-intifada::gray_T::gray_T(int16_t i):
-  inherited(i)
-{
-	this->set_type_id("gray_T");
-}
+intifada::gray_T::gray_T(int16_t i)
+:inherited("gray_T",i)
+{}
 
 
 intifada::gray_T::gray_T(const gray_T& rhs):

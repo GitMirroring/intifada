@@ -35,8 +35,8 @@ namespace intifada
 
   public:
 
-    Unsigned_Integer_T();
-    Unsigned_Integer_T(T_ i);
+    Unsigned_Integer_T(const std::string& id);
+    Unsigned_Integer_T(const std::string& id,const T_& i);
 
   };
 }

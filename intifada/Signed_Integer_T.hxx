@@ -32,8 +32,8 @@ namespace intifada
 
   public:
 
-    Signed_Integer_T();
-    Signed_Integer_T(T_ i);
+    Signed_Integer_T(const std::string& id);
+    Signed_Integer_T(const std::string& id,T_ i);
 
   private:
 
