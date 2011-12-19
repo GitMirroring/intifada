@@ -21,6 +21,7 @@ noinst_LTLIBRARIES = libboolean_interpreter.la
 libboolean_interpreter_la_SOURCES = \
 	parser.yy \
 	scanner.ll \
+	Asterix_Context.cxx \
 	B_Tree.cxx \
 	Evaluation_Driver.cxx
 libboolean_interpreter_la_CPPFLAGS=-I$(top_srcdir)
@@ -30,6 +31,7 @@ libboolean_interpreter_la_CPPFLAGS=-I$(top_srcdir)
 libboolean_interpreter_la_LFLAGS = -olex.yy.c
 
 include_HEADERS = \
+	Asterix_Context.hxx \
 	B_Tree.hxx \
 	B_Tree.txx \
 	parser.h \

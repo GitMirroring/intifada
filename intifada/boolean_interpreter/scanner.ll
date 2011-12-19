@@ -46,9 +46,25 @@ typedef boolean_interpreter::Parser::token_type token_type;
 #define YY_USER_ACTION  yylloc->columns(yyleng);
 %}
 
-spaces [ \t\r]+
-identifier [[:alpha:]_][[:alnum:]_. ]*
-integer [[:digit:]]+
+spaces 				[ \t\r]+
+identifier 			[[:alpha:]_][[:alnum:]_. ]*
+integer 			[[:digit:]]+
+asterix_item 		[[:digit:]]+.[[:alnum:]_. ]+[[:alnum:]_]+
+open_bracket		\(
+close_bracket		\)
+double_quote		\"
+simple_quote		'
+logical_equality	==
+logical_inequality  !=
+logical_and			&&
+logical_or			\|\|
+logical_xor			\^
+logical_neg			!
+lt					<
+gt					>
+le					<=
+ge					>=
+affectation			=
 
 %% /*** Regular Expressions Part ***/
 
@@ -69,6 +85,61 @@ integer [[:digit:]]+
     yylval->stringVal = new std::string(yytext, yyleng);
     return token::STRING;
 }
+{asterix_item} {
+	yylval->stringVal = new std::string(yytext, yyleng);
+	return token::ASTERIX_ITEM;
+}
+
+{logical_equality} {
+	return token::LOGICAL_EQ;
+}
+
+{logical_inequality} {
+	return token::LOGICAL_NEQ;
+}
+
+{logical_and} {
+	return token::LOGICAL_AND;
+}
+
+{logical_or} {
+	return token::LOGICAL_OR;
+}
+
+{logical_xor} {
+	return token::LOGICAL_XOR;
+}
+{logical_neg} {
+	return token::LOGICAL_NEG;
+}
+{lt} {
+	return token::LT;
+}
+{gt} {
+	return token::GT;
+}
+{le} {
+	return token::LE;
+}
+{ge} {
+	return token::GE;
+}
+
+{open_bracket} {
+	return token::O_BRACKET;
+}
+{close_bracket} {
+	return token::C_BRACKET;
+}
+{double_quote} {
+	return token::DOUBLE_QUOTE;
+}
+{simple_quote} {
+	return token::SIMPLE_QUOTE;
+}
+{affectation} {
+	return token::AFFECTATION;
+}
 
  /* gobble up white-spaces */
 {spaces} {
@@ -83,6 +154,7 @@ integer [[:digit:]]+
 
  /* pass all other characters up to bison */
 . {
+	std::cout << "flex:" << *yytext << std::endl;
     return static_cast<token_type>(*yytext);
 }
 

@@ -4,13 +4,18 @@
 #include <sstream>
 
 #include <intifada/boolean_interpreter/scanner.h>
+#include <intifada/Record_Repository.hxx>
+#include <intifada/Path_Name.hxx>
+#include <intifada/Exception.hxx>
+#include <intifada/Record.hxx>
+#include <intifada/Type.hxx>
 
 Evaluation_Driver::Evaluation_Driver(Evaluation& c)
 :_trace_scanning(false)
 ,_trace_parsing(false)
 ,_stream_name()
-,_calc(c)
 ,_lexer(NULL)
+,_calc(c)
 {}
 
 bool Evaluation_Driver::parse_stream(Context& ctx,std::istream& in, const std::string& sname)

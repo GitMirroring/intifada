@@ -1,6 +1,4 @@
-
 #include <iostream>
-#include <cmath>
 
 template<typename DATA_TYPE>
 Terminal_Node<DATA_TYPE>::Terminal_Node(const DATA_TYPE& v)
@@ -10,7 +8,7 @@ Terminal_Node<DATA_TYPE>::Terminal_Node(const DATA_TYPE& v)
  {}
 
 template<typename DATA_TYPE>
-Terminal_Node<DATA_TYPE>::Terminal_Node(const std::string& id,context_type *ctx)
+Terminal_Node<DATA_TYPE>::Terminal_Node(const std::string& id,context_type* ctx)
 :inherited(true)
  ,_id(id)
  ,_ctx(ctx)
@@ -22,7 +20,7 @@ const DATA_TYPE& Terminal_Node<DATA_TYPE>::get_value()const
 {
 	if(_ctx!=NULL)
 	{
-		_value=_ctx.evaluate(_id);
+		//_value=_ctx.evaluate(_id);
 	}
 	return _value;
 }

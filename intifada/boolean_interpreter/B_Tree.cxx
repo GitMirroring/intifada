@@ -186,3 +186,103 @@ void Boolean_No_Equality_Node::dump(std::ostream &os, unsigned int depth)const
 	_rhs->dump(os,depth+1);
 }
 
+Boolean_Lesser_Than_Node::Boolean_Lesser_Than_Node(const hand_type*lhs,const hand_type*rhs)
+:inherited()
+ ,_lhs(lhs)
+ ,_rhs(rhs)
+ {}
+
+Boolean_Lesser_Than_Node::~Boolean_Lesser_Than_Node()
+{
+	delete _lhs;
+	delete _rhs;
+}
+
+bool Boolean_Lesser_Than_Node::evaluate()const
+{
+	return _lhs->evaluate()<_rhs->evaluate();
+}
+
+
+void Boolean_Lesser_Than_Node::dump(std::ostream &os, unsigned int depth)const
+{
+	os << B_Tree_Node::tabulation(depth)<<"< (lesser than)"<<std::endl;
+	_lhs->dump(os,depth+1);
+	_rhs->dump(os,depth+1);
+}
+
+Boolean_Greater_Than_Node::Boolean_Greater_Than_Node(const hand_type*lhs,const hand_type*rhs)
+:inherited()
+ ,_lhs(lhs)
+ ,_rhs(rhs)
+ {}
+
+Boolean_Greater_Than_Node::~Boolean_Greater_Than_Node()
+{
+	delete _lhs;
+	delete _rhs;
+}
+
+bool Boolean_Greater_Than_Node::evaluate()const
+{
+	return _lhs->evaluate()>_rhs->evaluate();
+}
+
+
+void Boolean_Greater_Than_Node::dump(std::ostream &os, unsigned int depth)const
+{
+	os << B_Tree_Node::tabulation(depth)<<"> (greater than)"<<std::endl;
+	_lhs->dump(os,depth+1);
+	_rhs->dump(os,depth+1);
+}
+
+Boolean_Lesser_Equal_Node::Boolean_Lesser_Equal_Node(const hand_type*lhs,const hand_type*rhs)
+:inherited()
+ ,_lhs(lhs)
+ ,_rhs(rhs)
+ {}
+
+Boolean_Lesser_Equal_Node::~Boolean_Lesser_Equal_Node()
+{
+	delete _lhs;
+	delete _rhs;
+}
+
+bool Boolean_Lesser_Equal_Node::evaluate()const
+{
+	return _lhs->evaluate()<_rhs->evaluate();
+}
+
+
+void Boolean_Lesser_Equal_Node::dump(std::ostream &os, unsigned int depth)const
+{
+	os << B_Tree_Node::tabulation(depth)<<"<= (lesser than or equal)"<<std::endl;
+	_lhs->dump(os,depth+1);
+	_rhs->dump(os,depth+1);
+}
+
+Boolean_Greater_Equal_Node::Boolean_Greater_Equal_Node(const hand_type*lhs,const hand_type*rhs)
+:inherited()
+ ,_lhs(lhs)
+ ,_rhs(rhs)
+ {}
+
+Boolean_Greater_Equal_Node::~Boolean_Greater_Equal_Node()
+{
+	delete _lhs;
+	delete _rhs;
+}
+
+bool Boolean_Greater_Equal_Node::evaluate()const
+{
+	return _lhs->evaluate()>_rhs->evaluate();
+}
+
+
+void Boolean_Greater_Equal_Node::dump(std::ostream &os, unsigned int depth)const
+{
+	os << B_Tree_Node::tabulation(depth)<<">= (greater than or equal)"<<std::endl;
+	_lhs->dump(os,depth+1);
+	_rhs->dump(os,depth+1);
+}
+

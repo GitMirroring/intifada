@@ -17,13 +17,13 @@
  */
 
 %{ /*** C/C++ Declarations ***/
-
+#define YYDEBUG 1
 #include <string>
 #include <vector>
 
 #include <intifada/boolean_interpreter/Evaluation_Driver.hxx>
 #include <intifada/boolean_interpreter/Evaluation.hxx>
-
+#include <intifada/Path_Name.hxx>
 %}
 
 /*** yacc/bison Declarations ***/
@@ -75,18 +75,35 @@
     B_Tree_Node*		tree;
 }
 
-%token			END	     0	"end of file"
-%token			EOL		"end of line"
-%token <integerVal> 	INTEGER		"integer"
-%token <doubleVal> 	DOUBLE		"double"
-%token <stringVal> 	STRING		"string"
+%token					END	     0		"end of file"
+%token					EOL				"end of line"
+%token <integerVal> 	INTEGER			"integer"
+%token <doubleVal>		DOUBLE			"double"
+%token <stringVal>		STRING			"string"
+%token <stringVal>		ASTERIX_ITEM	"asterix item"
+%token 					O_BRACKET		"("
+%token 					C_BRACKET		")"
+%token 					DOUBLE_QUOTE	"\""
+%token 					SIMPLE_QUOTE	"'"
+%token 					LOGICAL_EQ		"=="
+%token 					LOGICAL_NEQ		"!="
+%token					LOGICAL_AND		"&&"
+%token					LOGICAL_OR		"||"
+%token					LOGICAL_XOR		"^"
+%token					LOGICAL_NEG		"!"
+%token					LT				"<"
+%token					GT				">"
+%token					LE				"<="
+%token					GE				">="
+
+%token					AFFECTATION		":="
 
 %type <tree>	constant variable
-%type <tree>	atomexpr unaryexpr eqexpr andexpr orexpr expr
+%type <tree>	atomexpr unaryexpr relexpr eqexpr andexpr orexpr expr
 
 %destructor { delete $$; } STRING
 %destructor { delete $$; } constant variable
-%destructor { delete $$; } atomexpr unaryexpr eqexpr andexpr orexpr expr
+%destructor { delete $$; } atomexpr unaryexpr relexpr eqexpr andexpr orexpr expr
 
  /*** END EXAMPLE - Change the example grammar's tokens above ***/
 
@@ -108,25 +125,28 @@
 
 constant : INTEGER
            {
+           std::cout << "pouet" << std::endl;
 	       $$ = new Terminal_Node<int>($1);
 	   }
-         | '"' STRING '"'
+         | DOUBLE_QUOTE STRING DOUBLE_QUOTE
 	       {
 	       $$ = new Terminal_Node<std::string>(*$2);
 	       delete $2;
 	       }
 
-variable : STRING
+variable : ASTERIX_ITEM
            {
            // locate asterix type
-           
-	       if (!driver.get_evaluator().exists(*$1)) {
-		   error(yyloc, std::string("Unknown variable \"") + *$1 + "\"");
+           bool exist=ctx.exist(*$1);
+	       
+	       if (exist!=true) {
+		   error(yyloc, std::string("Unknown asterix variable \"") + *$1 + "\"");
 		   delete $1;
 		   YYERROR;
 	       }
-	       else {
-		   //$$ = new Terminal_Node<double>(driver.get_evaluator().get(*$1) );
+	       else
+	       {
+	       $$ = ctx.get_leaf(*$1);
 		   delete $1;
 	       }
 	   }
@@ -139,7 +159,7 @@ atomexpr : constant
            {
 	       $$ = $1;
 	   }
-         | '(' expr ')'
+         | O_BRACKET expr C_BRACKET
            {
 	       $$ = $2;
 	   }
@@ -148,20 +168,42 @@ unaryexpr : atomexpr
             {
 		$$ = $1;
 	    }
-          | '!' atomexpr
+          | LOGICAL_NEG atomexpr
             {
 		$$ = new Boolean_Negation_Node($2);
 	    }
 
-eqexpr : unaryexpr
+relexpr : unaryexpr
+				{
+				$$ = $1;
+				}
+			| 	relexpr LT unaryexpr
+				{
+				$$ = new Boolean_Lesser_Than_Node($1, $3);
+				}
+			|	relexpr GT unaryexpr
+				{
+				$$ = new Boolean_Greater_Than_Node($1, $3);
+				}
+			| 	relexpr LE unaryexpr
+				{
+				$$ = new Boolean_Lesser_Equal_Node($1, $3);
+				}
+			|	relexpr GE unaryexpr
+				{
+				$$ = new Boolean_Greater_Equal_Node($1, $3);
+				}
+			
+
+eqexpr : relexpr
           {
 	      $$ = $1;
 	  }
-        | eqexpr '==' unaryexpr
+        | eqexpr LOGICAL_EQ relexpr
           {
-	      $$ = new Boolean_Equality_Node($1, $3);
+          $$ = new Boolean_Equality_Node($1, $3);
 	  }
-	  	| eqexpr '!=' unaryexpr
+	  	| eqexpr LOGICAL_NEQ relexpr
           {
 	      $$ = new Boolean_No_Equality_Node($1, $3);
 	  }
@@ -170,7 +212,7 @@ andexpr : eqexpr
 			{
 					$$ = $1;
 			}
-			| andexpr '&&' eqexpr
+			| andexpr LOGICAL_AND eqexpr
 			{
 				$$ = new Boolean_And_Node($1, $3);
 			}  
@@ -179,11 +221,11 @@ orexpr : andexpr
           {
 	      $$ = $1;
 	  }
-        | orexpr '||' andexpr
+        | orexpr LOGICAL_OR andexpr
           {
 	      $$ = new Boolean_Or_Node($1, $3);
 	  }
-        | orexpr '^' andexpr
+        | orexpr LOGICAL_XOR andexpr
           {
 	      $$ = new Boolean_Xor_Node($1, $3);
 	  }
@@ -193,7 +235,7 @@ expr	: orexpr
 	      $$ = $1;
 	  }
 
-assignment : STRING ':=' expr
+assignment : STRING AFFECTATION expr
              {
 		 driver.get_evaluator().set(*$1,$3->evaluate());
 		 std::cout << "Setting variable " << *$1
