@@ -23,6 +23,7 @@ libboolean_interpreter_la_SOURCES = \
 	scanner.ll \
 	Asterix_Context.cxx \
 	B_Tree.cxx \
+	Context.cxx \
 	Evaluation_Driver.cxx
 libboolean_interpreter_la_CPPFLAGS=-I$(top_srcdir)
 
@@ -30,10 +31,11 @@ libboolean_interpreter_la_CPPFLAGS=-I$(top_srcdir)
 # lex.yy.cc and the automake ylwrap script only checks for lex.yy.c
 libboolean_interpreter_la_LFLAGS = -olex.yy.c
 
-include_HEADERS = \
+dist_noinst_HEADERS = \
 	Asterix_Context.hxx \
 	B_Tree.hxx \
 	B_Tree.txx \
+	Context.hxx \
 	parser.h \
 	scanner.h \
 	y.tab.h \

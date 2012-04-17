@@ -16,7 +16,8 @@
 #   along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-SUBDIRS= os_wrappers boolean_interpreter .
+#SUBDIRS= os_wrappers boolean_interpreter .
+SUBDIRS= os_wrappers .
 
 intifada_includedir=@INTIFADA_INCLUDEDIR@
 intifada_libdir=@INTIFADA_LIBDIR@
@@ -28,7 +29,8 @@ intifada_lib_LTLIBRARIES= \
 
 libintifada_la_CPPFLAGS=-I$(top_srcdir) -I$(top_builddir) \
 						-DDATADIR=\"@INTIFADA_DATADIR@\" -DSYSCONFDIR=\"@INTIFADA_SYSCONFDIR@\"
-libintifada_la_LIBADD=$(LIBLTDL) $(top_builddir)/intifada/boolean_interpreter/libboolean_interpreter.la
+#libintifada_la_LIBADD=$(LIBLTDL) $(top_builddir)/intifada/boolean_interpreter/libboolean_interpreter.la
+libintifada_la_LIBADD=$(LIBLTDL)
 
 libxmlintifada_la_CPPFLAGS= \
 	@INTIFADA_XML_CFLAGS@ -I$(top_srcdir) -I$(top_builddir) \

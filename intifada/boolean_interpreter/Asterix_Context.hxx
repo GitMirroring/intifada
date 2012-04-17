@@ -19,7 +19,7 @@
 #ifndef ASTERIX_CONTEXT_HXX
 # define ASTERIX_CONTEXT_HXX
 
-# include <intifada/boolean_interpreter/B_Tree.hxx>
+# include <intifada/boolean_interpreter/Context.hxx>
 
 namespace intifada
 {
@@ -43,6 +43,11 @@ public:
 	 * @remark, id have to be prefixed by the category of the message: ex:1.010.SIC
 	 */
 	virtual B_Tree_Node* get_leaf(const std::string& id)const;
+
+	virtual void evaluate(const std::string& id)const;
+
+	void set_record(const intifada::Record* record);
+
 private:
 	uint8_t get_cat(const intifada::Path_Name& id)const;
 	intifada::Path_Name get_item(const intifada::Path_Name& id)const;
@@ -50,5 +55,6 @@ private:
 	std::string _family;
 	intifada::Record_Repository *_rep;
 	intifada::Type_Repository* _types;
+	intifada::Record* _record;
 };
 #endif // ASTERIX_CONTEXT_HXX

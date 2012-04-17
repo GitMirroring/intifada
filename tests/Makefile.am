@@ -16,6 +16,8 @@
 #   along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
 #
 
+SUBDIRS= . bug_dti_001
+
 noinst_LTLIBRARIES=libcheck_datas_utils.la
 
 libcheck_datas_utils_la_SOURCES= check_datas_utils.cxx
@@ -37,8 +39,10 @@ PROGRAM_LIST= \
 	check_Path_Name \
 	check_Logger \
 	check_Data_Field_Characteristics_List \
-	check_Internal_Parser \
-	check_filter_interpreter
+	check_Internal_Parser
+	
+DISABLED_TESTS= \
+	check_Internal_Parser
 
 #	
 #	check_Explicit_Length_Data

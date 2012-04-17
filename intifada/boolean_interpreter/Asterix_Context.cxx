@@ -22,11 +22,13 @@
 #include <intifada/Record.hxx>
 #include <intifada/Integer.hxx>
 #include <intifada/String_Type.hxx>
+#include <intifada/boolean_interpreter/B_Tree.hxx>
 
 Asterix_Context::Asterix_Context(const std::string& family,intifada::Record_Repository*rep,intifada::Type_Repository*types)
 :_family(family)
 ,_rep(rep)
 ,_types(types)
+,_record(NULL)
 {}
 
 bool Asterix_Context::exist(const std::string& id)const
@@ -78,6 +80,16 @@ B_Tree_Node* Asterix_Context::get_leaf(const std::string& id)const
 		return new Terminal_Node<intifada::String_Type>(item.get_full_name(),this);
 
 	return NULL;
+}
+
+void Asterix_Context::evaluate(const std::string& id)const
+{
+
+}
+
+void Asterix_Context::set_record(const intifada::Record* record)
+{
+	_record=record;
 }
 
 uint8_t Asterix_Context::get_cat(const intifada::Path_Name& id)const

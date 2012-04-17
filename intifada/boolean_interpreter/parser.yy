@@ -23,6 +23,7 @@
 
 #include <intifada/boolean_interpreter/Evaluation_Driver.hxx>
 #include <intifada/boolean_interpreter/Evaluation.hxx>
+#include <intifada/boolean_interpreter/Context.hxx>
 #include <intifada/Path_Name.hxx>
 %}
 

@@ -21,27 +21,7 @@
 
 # include <string>
 
-class B_Tree_Node;
-
-class Context
-{
-public:
-	virtual ~Context(){}
-
-	virtual bool exist(const std::string& id)const=0;
-
-	virtual B_Tree_Node* get_leaf(const std::string& id)const=0;
-
-};
-
-template<typename TYPE>
-class Context_T : public Context
-{
-public:
-	virtual ~Context_T(){}
-
-	virtual TYPE evaluate(const std::string& id)=0;
-};
+class Context;
 
 class B_Tree_Node
 {
@@ -54,6 +34,9 @@ public:
     virtual void dump(std::ostream &os, unsigned int depth=0)const=0;
 
     bool is_terminal()const;
+
+    virtual bool operator&&(const B_Tree_Node& rhs)const{return false;}
+
 protected:
     static std::string tabulation(unsigned int d);
 

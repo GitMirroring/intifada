@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009,2011  Stephane Pion
+   Copyright (C) 2009,2011,2012  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -170,7 +170,7 @@ DATA_GET_STREAM_THROW
 	Stream::size_type write_size;
 
 	// update FX information
-	update();
+	this->update();
 	for(write_size=0;write_size<byte_stream_.size();++write_size){
 		if((m-o)<=write_size)
 			throw Parsing_Output_Length_Exception(write_size,m);
@@ -287,7 +287,7 @@ void intifada::Field_Specification_Data::update()const
 	}
 
 	// Remove null parts if MAXSIZE is disabled
-	uint8_t last_part = get_part(last_byte);
+	uint8_t last_part = this->get_part(last_byte);
 	clog("Field_Specification_Data") << "fspec last part=" << (int) last_part << std::endl;
 	if(maxsize_!=true){
 		++last_part;

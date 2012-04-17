@@ -1,6 +1,6 @@
 
 #include <intifada/boolean_interpreter/B_Tree.hxx>
-
+#include <typeinfo>
 
 B_Tree_Node::B_Tree_Node(const bool& terminal)
 :_terminal(terminal)
@@ -32,9 +32,9 @@ bool B_Tree_Node::is_terminal()const
 
 Boolean_And_Node::Boolean_And_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_And_Node::~Boolean_And_Node()
 {
@@ -44,10 +44,31 @@ Boolean_And_Node::~Boolean_And_Node()
 
 bool Boolean_And_Node::evaluate()const
 {
-//	if(_lhs->is_terminal()==true && _rhs->is_terminal()==true)
+//	if(_lhs->is_terminal()!=true && _rhs->is_terminal()!=true)
 //	{
-//		return _lhs->get_value() && _rhs->get_value();
+//		return _lhs->evaluate() && _rhs->evaluate();
 //	}
+//
+//	if(_lhs->is_terminal()==true && _rhs->is_terminal()!=true)
+//	{
+//		return (*_lhs)&&_rhs->evaluate();
+//	}
+//	if(_lhs->is_terminal()!=true && _rhs->is_terminal()==true)
+//	{
+//
+//		return (*_rhs)&&_lhs->evaluate();
+//	}
+//	if(_lhs->is_terminal()==true && _rhs->is_terminal()==true)
+//		{
+//
+//			return (*_lhs)&&(*_rhs);
+//		}
+
+
+	//	if(_lhs->is_terminal()==true && _rhs->is_terminal()==true)
+	//	{
+	//		return _lhs->get_value() && _rhs->get_value();
+	//	}
 	return _lhs->evaluate() && _rhs->evaluate();
 }
 
@@ -63,9 +84,9 @@ void Boolean_And_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Or_Node::Boolean_Or_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_Or_Node::~Boolean_Or_Node()
 {
@@ -88,9 +109,9 @@ void Boolean_Or_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Xor_Node::Boolean_Xor_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_Xor_Node::~Boolean_Xor_Node()
 {
@@ -114,8 +135,8 @@ void Boolean_Xor_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Negation_Node::Boolean_Negation_Node(const hand_type*node)
 :inherited()
- ,_node(node)
- {}
+,_node(node)
+{}
 
 Boolean_Negation_Node::~Boolean_Negation_Node()
 {
@@ -137,9 +158,9 @@ void Boolean_Negation_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Equality_Node::Boolean_Equality_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_Equality_Node::~Boolean_Equality_Node()
 {
@@ -163,9 +184,9 @@ void Boolean_Equality_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_No_Equality_Node::Boolean_No_Equality_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_No_Equality_Node::~Boolean_No_Equality_Node()
 {
@@ -188,9 +209,9 @@ void Boolean_No_Equality_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Lesser_Than_Node::Boolean_Lesser_Than_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_Lesser_Than_Node::~Boolean_Lesser_Than_Node()
 {
@@ -213,9 +234,9 @@ void Boolean_Lesser_Than_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Greater_Than_Node::Boolean_Greater_Than_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_Greater_Than_Node::~Boolean_Greater_Than_Node()
 {
@@ -238,9 +259,9 @@ void Boolean_Greater_Than_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Lesser_Equal_Node::Boolean_Lesser_Equal_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_Lesser_Equal_Node::~Boolean_Lesser_Equal_Node()
 {
@@ -263,9 +284,9 @@ void Boolean_Lesser_Equal_Node::dump(std::ostream &os, unsigned int depth)const
 
 Boolean_Greater_Equal_Node::Boolean_Greater_Equal_Node(const hand_type*lhs,const hand_type*rhs)
 :inherited()
- ,_lhs(lhs)
- ,_rhs(rhs)
- {}
+,_lhs(lhs)
+,_rhs(rhs)
+{}
 
 Boolean_Greater_Equal_Node::~Boolean_Greater_Equal_Node()
 {

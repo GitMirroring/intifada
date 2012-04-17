@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009, 2010  Stephane Pion
+   Copyright (C) 2009, 2010, 2012  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -150,8 +150,10 @@ namespace intifada
   }
 
 template <typename T>
-intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair(const Condition_List::size_type&cit,const T&i):
-  conditional_(true),cit_(cit),id_(i)
+intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair(const Condition_List::size_type&cit,const T&i)
+:conditional_(true),
+ cit_(cit),
+ id_(i)
     {}
 
 // template <typename T>
@@ -160,19 +162,23 @@ intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair(const Cond
 // {}
 
 template <typename T>
-intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair(const T&i):
-  conditional_(false),cit_(0),id_(i)
+intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair(const T&i)
+:conditional_(false),
+ cit_(0),
+ id_(i)
     {
     }
 
 template <typename T>
-intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair(const intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair& rhs):
-  conditional_(rhs.conditional_),cit_(rhs.cit_),id_(rhs.id_)
+intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair(const Condition_Pair& rhs)
+:conditional_(rhs.conditional_),
+ cit_(rhs.cit_),
+ id_(rhs.id_)
     {}
 
 template <typename T>
 intifada::User_Application_Profile::Condition_Pair<T>&
-intifada::User_Application_Profile::Condition_Pair<T>::operator=(const intifada::User_Application_Profile::Condition_Pair<T>::Condition_Pair& rhs)
+intifada::User_Application_Profile::Condition_Pair<T>::operator=(const Condition_Pair& rhs)
   {
     if(this!=&rhs){
       this->conditional_=rhs.conditional_;

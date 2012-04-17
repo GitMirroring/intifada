@@ -20,7 +20,7 @@ const DATA_TYPE& Terminal_Node<DATA_TYPE>::get_value()const
 {
 	if(_ctx!=NULL)
 	{
-		//_value=_ctx.evaluate(_id);
+		_value=_ctx.evaluate(_id);
 	}
 	return _value;
 }

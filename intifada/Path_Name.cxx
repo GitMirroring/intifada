@@ -272,7 +272,8 @@ std::size_t
 std::hash<intifada::Path_Name>::operator()(intifada::Path_Name pn) const
 {
   std::string key=pn.get_full_name();
-  return _Fnv_hash<>::hash(key.data(), key.length());
+  //return _Fnv_hash<>::hash(key.data(), key.length());
+  return _Fnv_hash_impl::hash(key.data(), key.length());
 }
 
 template<>
@@ -280,6 +281,7 @@ std::size_t
 std::hash<const intifada::Path_Name&>::operator()(const intifada::Path_Name& pn) const
 {
   std::string key=pn.get_full_name();
-  return _Fnv_hash<>::hash(key.data(), key.length());
+  //return _Fnv_hash<>::hash(key.data(), key.length());
+  return _Fnv_hash_impl::hash(key.data(), key.length());
 }
 #endif // INTIFADA_HAVE_UNORDERED_MAP==1

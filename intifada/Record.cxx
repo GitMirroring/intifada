@@ -121,7 +121,8 @@ int intifada::Record::Field_Iterator_Reader::operator()(const Path_Name& name)
 	Stream::size_type read_size=0;
 	if(df!=NULL){
 		read_size = df->get_stream(s_,offset_,total_size_);
-		assert(read_size!=0);
+#warning correction bug DTI
+		//assert(read_size!=0);
 		offset_+=read_size;
 	}else{
 		throw Description_Field_Unknow_Exception(name);
@@ -411,18 +412,23 @@ DATA_GET_STREAM_THROW
 	// Getting fspec part of record field
 	Stream::size_type offset=o;
 	Stream::size_type size = fspec_.get_stream(s,offset,m);
-	assert(size!=0);
-	offset+=size;
-	if(indicatorlength_==true)
+#warning correction bug DTI
+	//assert(size!=0);
+	intifada::Stream::size_type total_size=0;
+	if(size!=0)
 	{
-		// Reserve 1 byte for field size
-		offset+=1;
-	}
-	Field_Iterator_Reader d(dl_,s,offset,m);
-	Stream::size_type partial_size = fspec_.foreach(d,this);
-	intifada::Stream::size_type total_size=partial_size+size;
-	if(basicexplicit_==true){
-		s[o]=total_size & 0xff;
+		offset+=size;
+		if(indicatorlength_==true)
+		{
+			// Reserve 1 byte for field size
+			offset+=1;
+		}
+		Field_Iterator_Reader d(dl_,s,offset,m);
+		Stream::size_type partial_size = fspec_.foreach(d,this);
+		total_size=partial_size+size;
+		if(basicexplicit_==true){
+			s[o]=total_size & 0xff;
+		}
 	}
 	return total_size;
 }

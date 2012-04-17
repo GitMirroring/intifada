@@ -126,7 +126,8 @@ std::ostream& operator<<(std::ostream& lhs, const intifada::Path_Name& rhs);
 Logger& operator<<(Logger& lhs, const intifada::Path_Name& rhs);
 
 # if INTIFADA_HAVE_UNORDERED_MAP==1
-namespace std{
+namespace std
+{
   /// Explicit specialization of member operator for Path_Name type.
     template<>
     size_t hash<intifada::Path_Name>::operator()(intifada::Path_Name pn) const;

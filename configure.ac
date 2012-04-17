@@ -241,6 +241,7 @@ AC_CONFIG_FILES([
 	intifada/boolean_interpreter/Makefile
 	intifada/os_wrappers/Makefile
 	tests/Makefile
+	tests/bug_dti_001/Makefile
 	utils/Makefile
 	utils/imc/Makefile
 	utils/wireshark/Makefile
