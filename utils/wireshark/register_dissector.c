@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2011  Stephane Pion
+   Copyright (C) 2011, 2012  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -19,6 +19,8 @@
 #include <register_dissector.h>
 #include <utils.h>
 #include <tree.h>
+#include <stdio.h>
+
 static int proto_asterix = -1;
 
 static heur_dissector_t dissector=NULL;

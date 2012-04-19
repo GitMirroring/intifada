@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2011  Stephane Pion
+   Copyright (C) 2011, 2012  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -23,6 +23,7 @@
 #include <intifada_wrapper.h>
 #include <utils.h>
 #include <register_dissector.h>
+#include <stdio.h>
 
 void dissect_udp_asterix(tvbuff_t *tvb, packet_info *pinfo, proto_tree *tree)
 {

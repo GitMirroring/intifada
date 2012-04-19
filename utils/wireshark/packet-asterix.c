@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2011  Stephane Pion
+   Copyright (C) 2011, 2012  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -25,6 +25,7 @@
 #include <register_dissector.h>
 #include <dissect_mac_asterix.h>
 #include <dissect_udp_asterix.h>
+#include <stdio.h>
 
 void proto_register_asterix(void)
 {
