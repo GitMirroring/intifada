@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2011  Stephane Pion
+#  Copyright (C) 2011, 2012  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ if test "x${ac_env_WIRESHARK_CPPFLAGS_set}" != xset; then
 	WIRESHARK_CPPFLAGS="-I/usr/include/wireshark"
 fi
 if test "x${ac_env_WIRESHARK_PLUGINS_set}" != xset; then
-	WIRESHARK_PLUGINS="${prefix}/lib/wireshark/plugins"
+	WIRESHARK_PLUGINS="/usr/lib/wireshark/libwireshark1/plugins"
 fi
 
 SAVED_CPPFLAGS=$CPPFLAGS
