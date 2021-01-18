@@ -126,7 +126,15 @@ intifada::String_Type& intifada::String_Type::operator=(const Type&rhs)
 intifada::String_Type& intifada::String_Type::operator=(const String_Type& rhs)
 {
 	if(this != &rhs){
-		inherited::operator=(rhs);
+		/*
+		 * CORRECTION des suites de la FFT 13/MOE-O-IVS/11 : Mauvais encodage du ModeS ID
+		 * Il ne faut pas appeler l'opérateur d'affectation de la classe mere
+		 * En effet, String_Type -> Type -> Properties
+		 * et toutes les Properties de l'objet affecté sont perdues
+		 * Or on souhaite les conserver car ce sont celles définies par asterix.xml notamment
+		 */
+		//inherited::operator=(rhs);
+
 		code_=rhs.code_;
 		value_=rhs.value_;
 		this->relink_property("stream_coding",stream_coding_);
@@ -248,7 +256,7 @@ intifada::String_Type* intifada::String_Type::clone()const
 }
 
 void
-intifada::String_Type::set_property(const std::string& prop,const std::string& val)throw(std::domain_error)
+intifada::String_Type::set_property(const std::string& prop,const std::string& val)
 {
 	this->Properties::set_property(prop,val);
 	if(prop=="stream_coding"){

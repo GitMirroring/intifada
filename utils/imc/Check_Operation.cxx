@@ -31,8 +31,7 @@ int Check_Operation::operator()(
     uint16_t msg_size,
     const std::string&status,
     void*)
-    throw(intifada::Parsing_Input_Length_Exception,intifada::Parsing_Unknow_Category)
-    {
+{
   try
   {
     intifada::Message msg(rep_,family);

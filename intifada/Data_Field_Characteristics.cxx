@@ -100,7 +100,6 @@ int intifada::Data_Field_Characteristics::set(const std::string& t,uint8_t s, ui
 }
 
 void intifada::Data_Field_Characteristics::set_property(const std::string& prop,const std::string& val)
-throw(std::domain_error)
 {
 	if(ti_!=NULL)
 	{
@@ -110,7 +109,6 @@ throw(std::domain_error)
 }
 
 void intifada::Data_Field_Characteristics::set_converter(const std::string& converter)
-throw(std::domain_error)
 {
 	if(ti_!=NULL)
 	{

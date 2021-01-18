@@ -100,7 +100,7 @@ const std::string& intifada::Message::get_family()const
 }
 
 intifada::Stream::size_type
-intifada::Message::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m) DATA_SET_STREAM_THROW
+intifada::Message::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
 {
 	// o is the offset from the start of the stream s. m is the maximum index
 	clog("size debug") << "Message::set_stream(0x"<<s<<","<<o<<","<< m << ")" << std::endl;
@@ -126,7 +126,7 @@ intifada::Message::set_stream(const uint8_t *s, const Stream::size_type& o, cons
 	return stream_pos;
 }
 
-intifada::Stream::size_type intifada::Message::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const DATA_GET_STREAM_THROW
+intifada::Stream::size_type intifada::Message::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
 		{
 	Stream::size_type size=0;
 	Stream::size_type offset=o;

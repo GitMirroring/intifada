@@ -25,9 +25,14 @@ namespace intifada
 {
 class Dump_Item_Iterator : public intifada::Data_Field::Functor
   {
+  private:
+  	  typedef std::set<intifada::Path_Name> display_list_type;
+  	  typedef display_list_type::const_iterator display_list_const_iterator_type;
   public:
     Dump_Item_Iterator(std::ostream& os);
     void dump_all();
+
+    void display(const intifada::Path_Name& d);
 
     virtual int operator()(
         const intifada::Stream::size_type&stream_pos
@@ -37,6 +42,7 @@ class Dump_Item_Iterator : public intifada::Data_Field::Functor
   private:
     std::ostream& os_;
     bool strip_null_;
+    display_list_type _display;
 
   };
 }

@@ -119,7 +119,6 @@ intifada::Stream::reverse_iterator intifada::Stream::get_stream_position(const D
 }
 
 intifada::Stream::size_type intifada::Stream::set_stream(const uint8_t *s, intifada::Stream::size_type m)
-throw(Parsing_Input_Length_Exception)
 {
 	intifada::Stream::size_type read_size;
 
@@ -136,7 +135,6 @@ throw(Parsing_Input_Length_Exception)
 
 /// Ecriture du flux binaire
 intifada::Stream::size_type intifada::Stream::get_stream(uint8_t *s, intifada::Stream::size_type m)const
-throw(Parsing_Output_Length_Exception)
 {
 	intifada::Stream::size_type write_size;
 

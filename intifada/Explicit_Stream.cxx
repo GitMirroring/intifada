@@ -23,7 +23,6 @@ intifada::Explicit_Stream::Explicit_Stream()
 
 intifada::Stream::size_type
 intifada::Explicit_Stream::set_stream(const uint8_t *s, Stream::size_type m)
-  throw(Parsing_Input_Length_Exception)
 {
    Stream::size_type read_size=0;
 
@@ -44,7 +43,6 @@ intifada::Explicit_Stream::set_stream(const uint8_t *s, Stream::size_type m)
 /// Ecriture du flux binaire
 intifada::Stream::size_type
 intifada::Explicit_Stream::get_stream(uint8_t *s, Stream::size_type m)const
-  throw(Parsing_Output_Length_Exception)
 {
   Stream::size_type write_size=0;
 

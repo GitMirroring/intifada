@@ -46,8 +46,7 @@ namespace intifada
   public:
     Block(const intifada::Record_Repository* rep, const std::string& family);
 
-    Block(const intifada::Record_Repository* rep, const std::string& family, uint8_t cat)
-    throw(Parsing_Unknow_Category);
+    Block(const intifada::Record_Repository* rep, const std::string& family, uint8_t cat);
 
     /// set the policy release
     /**
@@ -90,8 +89,7 @@ namespace intifada
      * \throw Parsing_Input_Length_Exception if bytes to read exceed m
      * \throw Description_Field_Unknow_Exception if an unknow field is encountered
      */
-    virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-      DATA_SET_STREAM_THROW;
+    virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m);
 
     /// Byte stream restitution
         /**
@@ -102,8 +100,7 @@ namespace intifada
          * \return writed total bytes
          * \throw Parsing_Output_Length_Exception if bytes to read exceed m
          */
-        virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-          DATA_GET_STREAM_THROW;
+        virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const;
 
     /// insert a record at the end of block
     int push_back(Record* r);
@@ -149,7 +146,7 @@ namespace intifada
     int foreach(const Record_Iterator_List& l,const Message::block_list_size_t& b);
 
   private:
-    void set_record_reference(const int& stream_pos,const uint8_t& cat) throw(Parsing_Unknow_Category);
+    void set_record_reference(const int& stream_pos,const uint8_t& cat);
 
   private:
     const intifada::Record_Repository* record_repository_;

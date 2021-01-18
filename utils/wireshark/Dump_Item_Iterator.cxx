@@ -25,12 +25,12 @@ int Dump_Item_Iterator::operator()(const size_t&pos, const size_t&size,const int
     if(strip_null_!=true || (value != "0" && value !="")){
       std::ostringstream os;
       os << full_name << "=" << value;
-      proto_tree_add_text(tree_, tvb_, pos, size,os.str().c_str());
+      proto_tree_add_text(tree_, tvb_, pos, size,"%s",os.str().c_str());
     }
   }catch(intifada::Description_Field_Unknow_Exception& ex){
     std::ostringstream es;
     es << "unknow field:full name:<"<<full_name<<">";
-    proto_tree_add_text(tree_, tvb_, pos, -1,es.str().c_str());
+    proto_tree_add_text(tree_, tvb_, pos, -1,"%s",es.str().c_str());
   }
   return 0;
 }

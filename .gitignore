@@ -1,0 +1,9 @@
+/build/
+/autom4te.cache/
+/config/
+/aclocal.m4
+/.project
+/config.h.in
+/config.h.in~
+/configure
+/Makefile.in

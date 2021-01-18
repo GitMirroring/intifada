@@ -49,7 +49,7 @@ DISSECTOR_INCLUDES = \
 
 DISSECTOR_SUPPORT_SRC =	
 
-plugindir=@WIRESHARK_PLUGINS@
+plugindir=$(WIRESHARK_PLUGINS)
 if INTIFADA_HAVE_WIRESHARK
 plugin_LTLIBRARIES = asterix.la
 endif
@@ -61,11 +61,11 @@ asterix_la_SOURCES = \
 	$(DISSECTOR_SUPPORT_SRC) \
 	$(DISSECTOR_INCLUDES)
 
-asterix_la_CFLAGS=@WIRESHARK_PLUGIN_CFLAGS@
-asterix_la_CPPFLAGS = @WIRESHARK_CPPFLAGS@ -DHAVE_CONFIG_H @INTIFADA_GMODULE_CFLAGS@ -I@INTIFADA_INCLUDEPREDIR@ \
-	-I@INTIFADA_PLATFORM_INCLUDEPREDIR@ @INTIFADA_XML_CFLAGS@
+asterix_la_CFLAGS=$(WIRESHARK_PLUGIN_CFLAGS)
+asterix_la_CPPFLAGS = $(WIRESHARK_CPPFLAGS) -DHAVE_CONFIG_H $(INTIFADA_GMODULE_CFLAGS) -I$(INTIFADA_INCLUDEPREDIR) ${INTIFADA_GMODULE_CFLAGS} \
+	-I$(INTIFADA_PLATFORM_INCLUDEPREDIR) @INTIFADA_XML_CFLAGS@
 asterix_la_LDFLAGS = -module -avoid-version
-asterix_la_LIBADD = $(abs_top_builddir)/intifada/libintifada.la $(abs_top_builddir)/intifada/libxmlintifada.la
+asterix_la_LIBADD = $(abs_top_builddir)/intifada/libintifada.la $(abs_top_builddir)/intifada/libxmlintifada.la -lwireshark ${INTIFADA_GMODULE_LIBS}
 ## asterix_la_LIBADD = @PLUGIN_LIBS@ $(abs_top_builddir)/intifada/libintifada.la $(abs_top_builddir)/intifada/libxmlintifada.la
 
 # Force libtool to create a module

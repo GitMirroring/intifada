@@ -21,6 +21,8 @@
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
+#include <unistd.h>
+
 #include <intifada/Path_Name.hxx>
 #include <intifada/Repetitive_Length_Data_Field.hxx>
 #include <intifada/Condition.hxx>

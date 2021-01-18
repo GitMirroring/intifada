@@ -74,13 +74,11 @@ make clean
 %{_includedir}/intifada/*.ixx
 %{_includedir}/intifada/*_T.cxx
 %{_includedir}/intifada/cintifada.h
-%{_includedir}/intifada/intifada-config.h
 %{_includedir}/intifada/inttypes.h
 %{_includedir}/intifada/build_configuration.h
 %{_libdir}/include/intifada/os_wrappers/build_configuration.h
 %{_libdir}/include/intifada/os_wrappers/inttypes.h
 %{_libdir}/include/intifada/os_wrappers/map.hxx
-%{_libdir}/include/intifada/os_wrappers/intifada-config.h
 %{_libdir}/libintifada.a
 %{_libdir}/libintifada.la
 %{_libdir}/libxmlintifada.a

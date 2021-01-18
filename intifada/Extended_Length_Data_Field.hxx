@@ -108,9 +108,9 @@ public:
 	/**
 	 * Virtual to handling automatic set flags
 	 */
-	virtual void set_property(const std::string& prop,const std::string& val)throw(std::domain_error);
+	virtual void set_property(const std::string& prop,const std::string& val);
 
-	virtual void set_property(const std::string& prop,const Property_Type& val)throw(std::domain_error);
+	virtual void set_property(const std::string& prop,const Property_Type& val);
 
 	/// get field size
 	/**
@@ -165,8 +165,7 @@ public:
 	 * \throw Parsing_Input_Length_Exception if bytes to read exceed m
 	 * \throw Description_Field_Unknow_Exception if an unknow field is encountered
 	 */
-	virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-	throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception);
+	virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m);
 
 	/// Byte stream restitution
 	/**
@@ -177,8 +176,7 @@ public:
 	 * \return writed total bytes
 	 * \throw Parsing_Output_Length_Exception if bytes to read exceed m
 	 */
-	virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-	throw(Parsing_Output_Length_Exception);
+	virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const;
 
 	/// get value from asterix message
 	/**

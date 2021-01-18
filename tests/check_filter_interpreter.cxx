@@ -30,9 +30,7 @@
 int main(int argc, char *argv[])
 {
 	// Asterix initialisation
-	std::string asterix_description=std::string(INTIFADA_TOP_SRCDIR)+"/asterix.xml";
-	std::string asterix_validation=std::string(INTIFADA_TOP_SRCDIR)+"/asterix.dtd";
-	intifada::Configuration_XML_Reader p(asterix_description,asterix_validation);
+	intifada::Configuration_XML_Reader p;
 	p.open();
 	p.parse(intifada::Record_Repository::instance());
 	// ressources could be released now

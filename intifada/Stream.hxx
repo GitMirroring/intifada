@@ -150,7 +150,7 @@ namespace intifada
        * \return readed total bytes
        * \throw Parsing_Input_Length_Exception if bytes to read exceed m
        */
-      virtual Stream::size_type set_stream(const uint8_t *s, Stream::size_type m)throw(Parsing_Input_Length_Exception);
+      virtual Stream::size_type set_stream(const uint8_t *s, Stream::size_type m);
 
       /// Byte stream restitution
       /**
@@ -160,7 +160,7 @@ namespace intifada
        * \return writed total bytes
        * \throw Parsing_Output_Length_Exception if bytes to read exceed m
        */
-      virtual Stream::size_type get_stream(uint8_t *s, Stream::size_type m)const throw(Parsing_Output_Length_Exception);
+      virtual Stream::size_type get_stream(uint8_t *s, Stream::size_type m)const;
 
       // const Data_Field_Characteristics& get_structure(const std::string& name)const;
 

@@ -54,6 +54,7 @@ AM_CPPFLAGS= \
 	-DINTIFADA_TOP_SRCDIR="\"${abs_top_srcdir}\"" \
 	-I$(top_srcdir) -I$(top_builddir)/intifada \
 	-I$(top_srcdir)/utils/imc \
+	-DINTIFADA_HAVE_PCAP=${INTIFADA_HAVE_PCAP} \
 	$(PCAP_CFLAGS)
 
 AM_LDFLAGS= \

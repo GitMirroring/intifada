@@ -2,6 +2,8 @@
 
 #include <intifada/Record.hxx>
 #include <prefs.h>
+#include <stdio.h>
+
 Dump_Iterator::Dump_Iterator(proto_tree *tree,tvbuff_t *tvb,int& idx):it_(tvb),tree_(tree),tvb_(tvb),idx_(idx),item_cat_(NULL),item_bloc_(NULL){}
 
 void Dump_Iterator::dump_all()
@@ -13,7 +15,7 @@ void Dump_Iterator::error(const std::string& err)
 {
   if(is_debug()==TRUE)printf("error set:%s\n",err.c_str());
 
-  item_cat_ = proto_tree_add_text(tree_, tvb_, 16,-1,err.c_str());
+  item_cat_ = proto_tree_add_text(tree_, tvb_, 16,-1,"%s",err.c_str());
   proto_item_add_subtree(item_cat_,idx_);
 
 }
@@ -39,7 +41,7 @@ int Dump_Iterator::operator()(
 			      const intifada::Block::record_list_size_t& r)
 {
   proto_tree* bloc_tree = proto_item_add_subtree(item_cat_, idx_);
-  item_bloc_=proto_tree_add_text(bloc_tree, tvb_, 16,-1,"bloc %u record %u",b,r);
+  item_bloc_=proto_tree_add_text(bloc_tree, tvb_, 16,-1,"bloc %lu record %lu",b,r);
   proto_tree* record_tree = proto_item_add_subtree(item_bloc_,idx_);
   it_.set_tree(record_tree);
   i.foreach(it_,intifada::Path_Name());

@@ -84,6 +84,7 @@ int intifada::Record::Field_Iterator_Writer::operator()(const Path_Name& name)
 	if(name.empty()!=true){
 		lastpart=name.get_back();
 	}
+
 	Data_Field *df=find_data_field(lastpart);
 	Stream::size_type writed_size=0;
 	if(df!=NULL){
@@ -125,6 +126,7 @@ int intifada::Record::Field_Iterator_Reader::operator()(const Path_Name& name)
 		//assert(read_size!=0);
 		offset_+=read_size;
 	}else{
+		std::cerr << "31-" << name.get_full_name() << std::endl;
 		throw Description_Field_Unknow_Exception(name);
 	}
 	return read_size;
@@ -144,6 +146,7 @@ int intifada::Record::Field_Iterator_Size::operator()(const Path_Name& name)
 	if(df!=NULL){
 		read_size = df->size();
 	}else{
+		std::cerr << "32-" << name.get_full_name() << std::endl;
 		throw Description_Field_Unknow_Exception(name);
 	}
 	clog("size debug") << "\t\t\t" << name << " size=" << read_size << std::endl;
@@ -164,6 +167,7 @@ int intifada::Record::Foreach_Field_Iterator::operator()(const Path_Name& name)
 	if(df!=NULL){
 		df->foreach(it_,name);
 	}else{
+		std::cerr << "33-" << name.get_full_name() << std::endl;
 		throw Description_Field_Unknow_Exception(name);
 	}
 	return 0;
@@ -180,6 +184,7 @@ int intifada::Record::Foreach_Field_Const_Iterator::operator()(const Path_Name& 
 	if(df!=NULL){
 		df->foreach(it_,name);
 	}else{
+		std::cerr << "34-" << name.get_full_name() << std::endl;
 		throw Description_Field_Unknow_Exception(name);
 	}
 	return 0;
@@ -271,7 +276,7 @@ intifada::Record::~Record()
 	this->clear();
 }
 
-void intifada::Record::set_property(const std::string& prop,const std::string& val)throw(std::domain_error){
+void intifada::Record::set_property(const std::string& prop,const std::string& val){
 	Properties::set_property(prop,val);
 	if(compound_==true){
 		// compound type reverse frn order
@@ -373,7 +378,6 @@ intifada::Record::insert(const Path_Name& name,const std::string& longname,Data_
 
 /// Byte stream acquisition
 intifada::Stream::size_type intifada::Record::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-DATA_SET_STREAM_THROW
 {
 	clog("Record") << "Record::set_stream(0x"<<s<<","<<o<<","<< m << ")" << std::endl;
 	// Setting fspec part of record field if isn't an explicit stream
@@ -407,7 +411,6 @@ DATA_SET_STREAM_THROW
 
 /// Byte stream restitution
 intifada::Stream::size_type intifada::Record::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-DATA_GET_STREAM_THROW
 {
 	// Getting fspec part of record field
 	Stream::size_type offset=o;
@@ -434,7 +437,6 @@ DATA_GET_STREAM_THROW
 }
 
 bool intifada::Record::get_presence(const Path_Name& name)const
-throw(Description_Field_Unknow_Exception)
 {
 	bool presence=false;
 
@@ -453,7 +455,6 @@ throw(Description_Field_Unknow_Exception)
 }
 
 void intifada::Record::set_presence(const Path_Name& name,bool set)
-throw(Description_Field_Unknow_Exception)
 {
 	Path_Name subpart=name;
 	std::string part=subpart.get_front();

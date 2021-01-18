@@ -19,10 +19,10 @@
 #ifndef PCAP_ASTERIX_SOURCE_HXX_
 # define PCAP_ASTERIX_SOURCE_HXX_
 
-# include <intifada/intifada-config.h>
+# ifdef INTIFADA_HAVE_PCAP
+
 # include <Source_Reader.hxx>
 # include <string>
-
 # include <pcap.h>
 
 class Operation;
@@ -91,5 +91,5 @@ private:
   std::string userdata_;
   Operation& op_;
 };
-
+#endif
 #endif // PCAP_ASTERIX_SOURCE_HXX_

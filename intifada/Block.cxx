@@ -40,7 +40,6 @@ intifada::Block::Block(const intifada::Record_Repository* rep, const std::string
 }
 
 intifada::Block::Block(const intifada::Record_Repository* rep, const std::string& family,uint8_t c)
-throw(Parsing_Unknow_Category)
 :record_repository_(rep),
  family_(family),
  category_(c),
@@ -112,7 +111,6 @@ intifada::Record* intifada::Block::get_new_record()const
 }
 
 intifada::Stream::size_type intifada::Block::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-DATA_SET_STREAM_THROW
 {
 	clog("size debug") << "Block::set_stream(0x"<<s<<","<<o<<","<< m << ")" << std::endl;
 	// o is the offset from the start of the stream s. m is the total stream size
@@ -147,7 +145,6 @@ DATA_SET_STREAM_THROW
 }
 
 intifada::Stream::size_type intifada::Block::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-DATA_GET_STREAM_THROW
 {
 
 	if(m==0){
@@ -252,7 +249,6 @@ int intifada::Block::foreach(const Record_Iterator_List& l,const Message::block_
 }
 
 void intifada::Block::set_record_reference(const int& stream_pos,const uint8_t& cat)
-throw(Parsing_Unknow_Category)
 {
 	if(record_reference_==NULL)
 	{

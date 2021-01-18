@@ -109,7 +109,7 @@ namespace intifada
        * @return item numeric identifiant
        * @throw  if item name couldn't be associated
        */
-      int get(const Path_Name& item,const intifada::Data_Field* msg)const throw(Description_Field_Unknow_Exception);
+      int get(const Path_Name& item,const intifada::Data_Field* msg)const;
 
       /// Item name by field reference number
       /**

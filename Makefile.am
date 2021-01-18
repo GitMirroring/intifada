@@ -18,30 +18,19 @@
 
 ACLOCAL_AMFLAGS = -I m4
 
-SUBDIRS= m4 intifada . tests utils debian
+SUBDIRS= m4 intifada etc/intifada share/intifada/dtd . tests utils debian
 
 intifada_pkgconfigdir = $(libdir)/pkgconfig
 
 EXTRA_DIST = \
 	TODO \
 	COPYING \
-	asterix.xml \
-	asterix.dtd \
 	intifada.pc.in \
 	xmlintifada.pc.in
 
 intifada_pkgconfig_DATA = \
     intifada.pc \
     xmlintifada.pc
-
-intifada_dtd_datadir= @INTIFADA_DTDDIR@
-intifada_asterix_sysconfdir= @INTIFADA_SYSCONFDIR@
-
-intifada_dtd_data_DATA= \
-	asterix.dtd
-
-intifada_asterix_sysconf_DATA= \
-	asterix.xml
 
 DISTCLEANFILES=$(intifada_pkgconfig_DATA)
 

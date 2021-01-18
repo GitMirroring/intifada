@@ -25,7 +25,6 @@ uint8_t intifada::Byte_Manipulation::mask_[]={0x1,0x3,0x7,0xf,0x1f,0x3f,0x7f,0xf
 #endif
 
 uint8_t intifada::Byte_Manipulation::get_access(uint8_t &size,uint8_t offset,uint8_t max)
-  throw(std::out_of_range)
 {
   // This function returns
   // - size size to read the next time

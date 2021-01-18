@@ -102,7 +102,7 @@ public:
 	 * \throw Parsing_Input_Length_Exception if bytes to read exceed m
 	 * \throw Description_Field_Unknow_Exception if an unknow field is encountered
 	 */
-	virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m) DATA_SET_STREAM_THROW;
+	virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m);
 
 	/// Byte stream restitution
 	/**
@@ -113,7 +113,7 @@ public:
 	 * \return writed total bytes
 	 * \throw Parsing_Output_Length_Exception if bytes to read exceed m
 	 */
-	virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const DATA_GET_STREAM_THROW;
+	virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const;
 
 	int push_back(Block* r);
 

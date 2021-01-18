@@ -110,7 +110,7 @@ intifada::Data_Field_Characteristics_List::release_description(Data_Field_Charac
   }
 
 void intifada::Data_Field_Characteristics_List::insert(const Path_Name& name,Data_Field_Characteristics* item_desc, const part_size_type& part)
-throw(Description_Field_Duplication_Exception){
+{
   this->insert_parts(name,item_desc,part);
   fast_access_.insert(std::make_pair(name,part));
   insert_order_.push_back(std::make_pair(name,part));
@@ -119,7 +119,7 @@ throw(Description_Field_Duplication_Exception){
 
 intifada::Data_Field_Characteristics &
 intifada::Data_Field_Characteristics_List::get_characteristics(const Path_Name& name,const part_size_type& part)const
-throw(Description_Field_Unknow_Exception){
+{
   clog("Data_Field_Characteristics_List") << "Data_Field_Characteristics_List::get_characteristics("<<name<<","<< (int)part<< ")" << std::endl;
 
   // Get part map
@@ -127,6 +127,7 @@ throw(Description_Field_Unknow_Exception){
     {
     if(parts_.size()<=part)
       {
+    	std::cerr << "1-" << name.get_full_name() << std::endl;
         throw Description_Field_Unknow_Exception(name.get_full_name());
       }
     }
@@ -146,6 +147,7 @@ throw(Description_Field_Unknow_Exception){
   map_const_iterator it = m.find(name);
   if(it==m.end())
     {
+	  std::cerr << "2-" << name.get_full_name() << std::endl;
       throw Description_Field_Unknow_Exception(name.get_full_name());
     }
   return *(*it).second;
@@ -153,7 +155,7 @@ throw(Description_Field_Unknow_Exception){
 
 intifada::Data_Field_Characteristics &
 intifada::Data_Field_Characteristics_List::get_characteristics(const Path_Name& name)const
-throw(Description_Field_Unknow_Exception){
+{
   clog("Data_Field_Characteristics_List") << "Data_Field_Characteristics_List::get_characteristics("<<name<<")" << std::endl;
 
   const part_size_type& part=this->get_part(name);
@@ -164,7 +166,6 @@ throw(Description_Field_Unknow_Exception){
 }
 
 const intifada::Data_Field_Characteristics_List::part_size_type& intifada::Data_Field_Characteristics_List::get_part(const Path_Name& name)const
-throw(Description_Field_Unknow_Exception)
   {
     clog("Data_Field_Characteristics_List") << "Data_Field_Characteristics_List::get_part("<<name<<")" << std::endl;
 
@@ -172,6 +173,7 @@ throw(Description_Field_Unknow_Exception)
 
       if(it==this->fast_access_.end())
         {
+    	  std::cerr << "3-" << name.get_full_name() << std::endl;
           throw Description_Field_Unknow_Exception(name.get_full_name());
         }
       // Get part
@@ -270,7 +272,7 @@ uint8_t intifada::Data_Field_Characteristics_List::copy(map&target,const map&sou
 }
 
 intifada::Data_Field_Characteristics_List::map_iterator intifada::Data_Field_Characteristics_List::insert_parts(const Path_Name& name,Data_Field_Characteristics* item_desc, const part_size_type& part)
-throw(Description_Field_Duplication_Exception){
+{
 
   // Get part map
   while(parts_.size()<=part)

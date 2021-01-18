@@ -92,8 +92,7 @@ namespace intifada
          * \param item_desc item description must be obtained by get_new_description method
          * \throw Description_Field_Duplication_Exception if name is already registered
          */
-        void insert(const Path_Name& name,Data_Field_Characteristics* item_desc, const part_size_type& part)
-        throw(Description_Field_Duplication_Exception);
+        void insert(const Path_Name& name,Data_Field_Characteristics* item_desc, const part_size_type& part);
 
         /// Get a node characteristics
         /**
@@ -102,8 +101,7 @@ namespace intifada
          * \return node characteristics
          * \throw Description_Field_Unknow_Exception if node doesn't exist
          */
-        Data_Field_Characteristics& get_characteristics(const Path_Name& name,const part_size_type& part)const
-        throw(Description_Field_Unknow_Exception);
+        Data_Field_Characteristics& get_characteristics(const Path_Name& name,const part_size_type& part)const;
 
         /// Get a node characteristics without referencing part
         /**
@@ -111,8 +109,7 @@ namespace intifada
          * \return node characteristics
          * \throw Description_Field_Unknow_Exception if node doesn't exist
          */
-        Data_Field_Characteristics& get_characteristics(const Path_Name& name)const
-        throw(Description_Field_Unknow_Exception);
+        Data_Field_Characteristics& get_characteristics(const Path_Name& name)const;
 
         /// Get a node part
         /**
@@ -120,8 +117,7 @@ namespace intifada
          * \return node part
          * \throw Description_Field_Unknow_Exception if node doesn't exist
          */
-        const part_size_type& get_part(const Path_Name& name)const
-        throw(Description_Field_Unknow_Exception);
+        const part_size_type& get_part(const Path_Name& name)const;
 
         void set_repetitive();
 
@@ -158,8 +154,7 @@ namespace intifada
          *
          * not update order_ vector
          */
-        map_iterator insert_parts(const Path_Name& name,Data_Field_Characteristics* item_desc, const part_size_type& part=0)
-        throw(Description_Field_Duplication_Exception);
+        map_iterator insert_parts(const Path_Name& name,Data_Field_Characteristics* item_desc, const part_size_type& part=0);
 
       private:
         bool repetitive_;

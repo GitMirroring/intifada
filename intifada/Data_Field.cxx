@@ -85,14 +85,14 @@ intifada::Data_Field::Data_Field(const Data_Field& rhs):
 }
 
 bool intifada::Data_Field::get_presence(const Path_Name& name)const
-throw(Description_Field_Unknow_Exception)
 {
+	std::cerr << "10-" << name.get_full_name() << std::endl;
 	throw Description_Field_Unknow_Exception(name);
 }
 
 void intifada::Data_Field::set_presence(const Path_Name& name,bool)
-throw(Description_Field_Unknow_Exception)
 {
+	std::cerr << "11-" << name.get_full_name() << std::endl;
 	throw Description_Field_Unknow_Exception(name);
 }
 
@@ -138,7 +138,6 @@ void intifada::Data_Field::release_structure_description(Data_Field_Characterist
 
 void
 intifada::Data_Field::insert_to_structure(const Path_Name& name,intifada::Data_Field_Characteristics* item_desc,const intifada::Data_Field_Characteristics_List::part_size_type& part)
-throw(intifada::Description_Field_Duplication_Exception)
 {
 	internal_structure_.insert(name,item_desc,part);
 	return;
@@ -146,21 +145,18 @@ throw(intifada::Description_Field_Duplication_Exception)
 
 intifada::Data_Field_Characteristics&
 intifada::Data_Field::get_structure_characteristics(const Path_Name& name)const
-throw(intifada::Description_Field_Unknow_Exception)
 {
 	return internal_structure_.get_characteristics(name);
 }
 
 intifada::Data_Field_Characteristics&
 intifada::Data_Field::get_structure_characteristics(const Path_Name& name,const Data_Field_Characteristics_List::part_size_type& part)const
-throw(Description_Field_Unknow_Exception)
 {
 	return internal_structure_.get_characteristics(name,part);
 }
 
 
 const intifada::Data_Field_Characteristics_List::part_size_type& intifada::Data_Field::get_structure_part(const Path_Name& name)const
-throw(Description_Field_Unknow_Exception)
 {
 	return internal_structure_.get_part(name);
 }

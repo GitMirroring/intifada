@@ -76,7 +76,6 @@ intifada::Current::Current_Iterator::Current_Iterator():
 intifada::Current::Current_Iterator::~Current_Iterator(){}
 
 void intifada::Current::Current_Iterator::set_property(const std::string& prop,const std::string& val)
-throw(std::domain_error)
 {
 	if(current_field_!=NULL){
 		current_field_->set_property(prop,val);
@@ -84,7 +83,6 @@ throw(std::domain_error)
 }
 
 void intifada::Current::Current_Iterator::set_converter(const std::string& converter)
-throw(std::domain_error)
 {
 	if(current_field_!=NULL){
 		current_field_->set_converter(converter);
@@ -185,7 +183,6 @@ int intifada::Current::apply(
 }
 
 void intifada::Current::set_property(const std::string& n, const std::string& v)
-throw(std::domain_error)
 {
 	try{
 		if(current_==FIXED){
@@ -203,7 +200,6 @@ throw(std::domain_error)
 }
 
 void intifada::Current::set_type_property(const std::string& n, const std::string& v)
-throw(std::domain_error)
 {
 	try{
 		if(handler_!=0){
@@ -214,7 +210,6 @@ throw(std::domain_error)
 	}
 }
 void intifada::Current::set_converter(const std::string& converter)
-throw(std::domain_error)
 {
 	if(handler_!=0){
 		handler_->set_converter(converter);
@@ -430,19 +425,18 @@ int intifada::Configuration_Reader::handle_parts(
 	// current_part_.pop_back();
 }
 
-void intifada::Configuration_Reader::set_type_property(const std::string& prop,const std::string& val)throw(std::domain_error)
+void intifada::Configuration_Reader::set_type_property(const std::string& prop,const std::string& val)
                 												{
 	current_.set_type_property(prop,val);
                 												}
 
 void intifada::Configuration_Reader::set_item_property(
 		const std::string& name,
-		const std::string& value)throw(std::domain_error)
+		const std::string& value)
 		{
 	current_.set_property(name,value);
 		}
 void intifada::Configuration_Reader::set_item_converter(const std::string& converter)
-throw(std::domain_error)
 {
 	current_.set_converter(converter);
 }

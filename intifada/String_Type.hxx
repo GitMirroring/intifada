@@ -163,7 +163,7 @@ public:
 	 */
 	virtual String_Type* clone()const;
 
-	virtual void set_property(const std::string& prop,const std::string& val)throw(std::domain_error);
+	virtual void set_property(const std::string& prop,const std::string& val);
 
 	// String_Type& operator=(const std::string& rhs);
 

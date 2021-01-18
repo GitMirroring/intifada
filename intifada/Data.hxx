@@ -53,8 +53,7 @@ namespace intifada
          * \throw Parsing_Input_Length_Exception if bytes to read exceed m
          * \throw Description_Field_Unknow_Exception if an unknow field is encountered
          */
-#define DATA_SET_STREAM_THROW throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception,Parsing_Input_Field_Specification_Exception,Parsing_Unknow_Category)
-        virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m) DATA_SET_STREAM_THROW =0;
+        virtual Stream::size_type set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m) = 0;
 
         /// Byte stream restitution
         /**
@@ -65,8 +64,7 @@ namespace intifada
          * \return writed total bytes
          * \throw Parsing_Output_Length_Exception if bytes to read exceed m
          */
-#define DATA_GET_STREAM_THROW throw(Parsing_Output_Length_Exception)
-        virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const DATA_GET_STREAM_THROW =0;
+        virtual Stream::size_type get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const=0;
       };
   }
 

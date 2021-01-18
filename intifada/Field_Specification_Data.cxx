@@ -87,14 +87,14 @@ intifada::Field_Specification_Data::~Field_Specification_Data()
 	}
 }
 
-void intifada::Field_Specification_Data::set_property(const std::string& prop,const std::string& val)throw(std::domain_error)
-								{
+void intifada::Field_Specification_Data::set_property(const std::string& prop,const std::string& val)
+												{
 	Properties::set_property(prop,val);
 	if(reversefrnorder_==true){
 		// compound type reverse frn order
 		uap_->set_property("reversefrnorder","true");
 	}
-								}
+												}
 
 
 intifada::Stream::size_type
@@ -129,7 +129,6 @@ intifada::Field_Specification_Data::insert(
 }
 
 intifada::Stream::size_type intifada::Field_Specification_Data::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-DATA_SET_STREAM_THROW
 {
 	Stream::size_type read_size=0;
 
@@ -165,7 +164,6 @@ DATA_SET_STREAM_THROW
 }
 
 intifada::Stream::size_type intifada::Field_Specification_Data::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-DATA_GET_STREAM_THROW
 {
 	Stream::size_type write_size;
 
@@ -211,10 +209,11 @@ intifada::Field_Specification_Data::get_frn(const std::string& item,const intifa
 
 bool
 intifada::Field_Specification_Data::get_presence(const std::string& item,const intifada::Data_Field* msg)const
-throw(Description_Field_Unknow_Exception)
 {
 	int status=this->get_frn(item,msg);
-	if(status==-1){
+	if(status==-1)
+	{
+		std::cerr << "20-" << item << std::endl;
 		throw Description_Field_Unknow_Exception(item);
 	}
 	uint8_t frn=status;
@@ -337,11 +336,14 @@ int intifada::Field_Specification_Data::foreach(Field_Specification_Functor& it,
 	// update FX information
 	update();
 	// First loop walking
-	for(Stream::size_type size=0;size<byte_stream_.size();++size){
+	for(Stream::size_type size=0;size<byte_stream_.size();++size)
+	{
 		clog("Field_Specification_Data") << this << ":" << size << std::endl;
 		uint8_t b = byte_stream_[size];
-		for(uint8_t o = 7;o>0;--o){
-			if((b & (1<<o)) != 0){
+		for(uint8_t o = 7;o>0;--o)
+		{
+			if((b & (1<<o)) != 0)
+			{
 				clog("Field_Specification_Data") << this << ":bit " << (int)o << " set" << std::endl;
 				uint8_t uap_bit=Field_Specification_Manipulation::offset_bit_to_bit(size+1,o+1);
 				Path_Name uap_id = uap_->get(uap_bit,msg);
@@ -360,6 +362,8 @@ int intifada::Field_Specification_Data::foreach(Field_Specification_Functor& it,
 					total_size+=partial_size;
 				}else if(partial_size==-1){
 					return total_size;
+				}else {
+					byte_stream_[size]=(uint8_t)(b & ~(1<<o)) ;
 				}
 			}
 		}
@@ -367,6 +371,7 @@ int intifada::Field_Specification_Data::foreach(Field_Specification_Functor& it,
 	clog("Field_Specification_Data") << "<--foreach" << std::endl;
 	return total_size;
 }
+
 
 int intifada::Field_Specification_Data::foreach_structure(Structure_Functor *f)const
 {

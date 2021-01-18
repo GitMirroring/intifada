@@ -107,9 +107,9 @@ int main()
 
 	{
 		intifada::Record_Repository* rep=intifada::Record_Repository::instance();
-		std::string asterix_description=std::string(INTIFADA_TOP_SRCDIR)+"/tests/bug_dti_001/asterix.xml";
-		std::string asterix_validation=std::string(INTIFADA_TOP_SRCDIR)+"/asterix.dtd";
-		intifada::Configuration_XML_Reader p(asterix_description,asterix_validation);
+		std::string xml_file=std::string(INTIFADA_TOP_SRCDIR)+"/etc/intifada/asterix.xml";
+		std::string dtd_file=std::string(INTIFADA_TOP_SRCDIR)+"/share/intifada/dtd/asterix.dtd";
+		intifada::Configuration_XML_Reader p(xml_file,dtd_file);
 		p.open();
 		p.parse(rep);
 
@@ -137,9 +137,9 @@ int main()
 	}
 	{
 		intifada::Record_Repository* rep=intifada::Record_Repository::instance();
-		std::string asterix_description=std::string(INTIFADA_TOP_SRCDIR)+"/tests/bug_dti_001/asterix.xml";
-		std::string asterix_validation=std::string(INTIFADA_TOP_SRCDIR)+"/asterix.dtd";
-		intifada::Configuration_XML_Reader p(asterix_description,asterix_validation);
+		std::string xml_file=std::string(INTIFADA_TOP_SRCDIR)+"/etc/intifada/asterix.xml";
+		std::string dtd_file=std::string(INTIFADA_TOP_SRCDIR)+"/share/intifada/dtd/asterix.dtd";
+		intifada::Configuration_XML_Reader p(xml_file,dtd_file);
 		p.open();
 		p.parse(rep);
 

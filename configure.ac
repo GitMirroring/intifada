@@ -20,13 +20,12 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
-AC_INIT(intifada, 1.1.1, stephane.pion@free.fr)
+AC_INIT(intifada, 1.2.0, stephane.pion@free.fr)
 
 AC_CONFIG_MACRO_DIR([m4])
-AC_CONFIG_SRCDIR([asterix.dtd])
+AC_CONFIG_SRCDIR([intifada.pc.in])
 AC_CONFIG_AUX_DIR([config])
 AC_CONFIG_HEADER([config.h])
-AC_CONFIG_HEADER([intifada/os_wrappers/intifada-config.h])
 
 AC_DEFINE_UNQUOTED([INTIFADA_VERSION],["$PACKAGE_VERSION"],[intifada version])
 
@@ -151,6 +150,7 @@ if test "x$INTIFADA_HAVE_PCAP" != "xno"; then
 fi
 AC_SUBST([PCAP_CFLAGS])
 AC_SUBST([PCAP_LIBS])
+AC_SUBST([INTIFADA_HAVE_PCAP])
 AM_CONDITIONAL([INTIFADA_HAVE_PCAP],[test x"$INTIFADA_HAVE_PCAP" = xyes])
 
 PKG_CHECK_MODULES([INTIFADA_XML],[libxml-2.0])
@@ -238,7 +238,6 @@ AC_CONFIG_FILES([
 	m4/Makefile
 	debian/Makefile
 	intifada/Makefile
-	intifada/boolean_interpreter/Makefile
 	intifada/os_wrappers/Makefile
 	tests/Makefile
 	tests/bug_dti_001/Makefile
@@ -251,6 +250,27 @@ AC_CONFIG_FILES([
     xmlintifada.pc
     xmlintifada-uninstalled.pc
     intifada.doxy
+    etc/intifada/Makefile
+    share/intifada/dtd/Makefile
+])
+
+AC_CONFIG_LINKS([
+    debian/changelog:debian/changelog
+    debian/compat:debian/compat
+    debian/control:debian/control
+    debian/copyright:debian/copyright
+    debian/docs:debian/docs
+    debian/intifada-dev.install:debian/intifada-dev.install
+    debian/intifada.install:debian/intifada.install
+    debian/intifada.postinst:debian/intifada.postinst
+    debian/intifada.postrm:debian/intifada.postrm
+    share/intifada/dtd/asterix.dtd:share/intifada/dtd/asterix.dtd
+    etc/intifada/asterix.xml:etc/intifada/asterix.xml
+])
+AC_CONFIG_LINKS([
+    debian/rules:debian/rules
+],[
+    chmod a+x debian/rules
 ])
 
 AC_OUTPUT

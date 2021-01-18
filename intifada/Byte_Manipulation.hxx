@@ -60,8 +60,7 @@ namespace intifada
          * \return the byte part (shifted to right)
          * \remarks pay attention that offset + size must be less or equal to 8
          */
-        static uint8_t get_byte_part(uint8_t b, uint8_t size, uint8_t offset)
-        throw(std::out_of_range);
+        static uint8_t get_byte_part(uint8_t b, uint8_t size, uint8_t offset);
 
         /// Set part of a byte
         /**
@@ -70,8 +69,7 @@ namespace intifada
          * \param size size to write
          * \param offset offset of part to write
          */
-        static void set_byte_part(uint8_t &target,uint8_t source, uint8_t size, uint8_t offset)
-        throw(std::out_of_range);
+        static void set_byte_part(uint8_t &target,uint8_t source, uint8_t size, uint8_t offset);
 
         /// Get size to the msb
         /**
@@ -83,7 +81,7 @@ namespace intifada
          * \param max max size to read
          * \return the remain of access in case size + offset > 8 (pair::first)
          */
-        static uint8_t get_access(uint8_t &size,uint8_t offset,uint8_t max)throw(std::out_of_range);
+        static uint8_t get_access(uint8_t &size,uint8_t offset,uint8_t max);
 
         /// Build mask to extract byte part
         /**
@@ -92,7 +90,7 @@ namespace intifada
          * \throw std::out_of_range if size+offset are out of range
          *
          */
-        static uint8_t mask(uint8_t size,uint8_t offset)throw(std::out_of_range);
+        static uint8_t mask(uint8_t size,uint8_t offset);
 
       };
   }

@@ -92,24 +92,24 @@ intifada::Extended_Length_Data_Field::Extended_Length_Data_Field(const Extended_
 	this->relink_property("secondaries_size",secondaries_);
 }
 
-void intifada::Extended_Length_Data_Field::set_property(const std::string& prop,const std::string& val)throw(std::domain_error)
-    				  {
+void intifada::Extended_Length_Data_Field::set_property(const std::string& prop,const std::string& val)
+    								  {
 	this->Properties::set_property(prop,val);
 	if(repetitive_==true)
 	{
 		secondaries_=primary_;
 		this->set_repetitive_characteristics();
 	}
-    				  }
+    								  }
 
-void intifada::Extended_Length_Data_Field::set_property(const std::string& prop,const Property_Type& val)throw(std::domain_error)
-    				  {
+void intifada::Extended_Length_Data_Field::set_property(const std::string& prop,const Property_Type& val)
+    								  {
 	this->Properties::set_property(prop,val);
 	if(repetitive_==true){
 		secondaries_=primary_;
 		this->set_repetitive_characteristics();
 	}
-    				  }
+    								  }
 
 intifada::Stream::size_type
 intifada::Extended_Length_Data_Field::size()const
@@ -162,7 +162,6 @@ intifada::Extended_Length_Data_Field::insert(const std::string& name,const std::
 
 intifada::Stream::size_type
 intifada::Extended_Length_Data_Field::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
 {
 	Stream::size_type read_size=0;
 	Stream::size_type stream_pos=o;
@@ -213,9 +212,12 @@ throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
 
 intifada::Stream::size_type
 intifada::Extended_Length_Data_Field::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-throw(Parsing_Output_Length_Exception)
 {
 	this->update_stream();
+	if(byte_stream_.empty())
+	{
+		return 0;
+	}
 	Stream::size_type write_size=0;
 	Stream::size_type offset=o;
 	if(m<primary_)

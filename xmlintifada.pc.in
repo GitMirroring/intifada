@@ -20,8 +20,8 @@ prefix=@prefix@
 exec_prefix=${prefix}
 datarootdir=@datarootdir@
 
-dtd_description_path=@INTIFADA_DTDDIR@
-xml_description_path=@INTIFADA_SYSCONFDIR@
+# dtd_description_path=@INTIFADA_DTDDIR@
+# xml_description_path=@INTIFADA_SYSCONFDIR@
 
 Name: xmlintifada
 Description: ASTERIX encoding/decoding library xml description

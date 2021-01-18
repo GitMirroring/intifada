@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009, 2010, 2011  Stephane Pion
+   Copyright (C) 2009, 2010, 2011, 2012  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -17,6 +17,7 @@
  */
 
 #include <Options.hxx>
+#include <unistd.h>
 
 std::string Options::internal_source_default_=std::string(INTIFADA_TOP_SRCDIR)+"/utils/imc/Message_Database.dbt";
 

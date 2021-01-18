@@ -4,10 +4,8 @@ EXTRA_DIST= \
 	control \
 	copyright \
 	docs \
-	files \
 	intifada-dev.install \
 	intifada.install \
 	intifada.postinst \
 	intifada.postrm \
-	README \
 	rules

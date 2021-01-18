@@ -178,7 +178,7 @@ void check_compound_from_stream()
     // expected
     est=record->size();
     st=record->get_stream(t,0,est);
-    if(st!=st){
+    if(st!=est){
       std::cout << "check_compound_from_stream:size error (2) ("<<est<< " expected, got " << st << ")" << std::endl;
       exit(1);
     }

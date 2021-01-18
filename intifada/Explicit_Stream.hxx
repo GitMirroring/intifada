@@ -35,34 +35,32 @@ namespace intifada
 
     /// Lecture du flux binaire
     /**
-     * cette méthode a en charge la récupération du
-     * flux binaire représentant la partie du message
-     * asterix à décoder
-     * \param s pointeur sur la partie du message à décoder
+     * cette mï¿½thode a en charge la rï¿½cupï¿½ration du
+     * flux binaire reprï¿½sentant la partie du message
+     * asterix ï¿½ dï¿½coder
+     * \param s pointeur sur la partie du message ï¿½ dï¿½coder
      * \param m taille maximum lisible
      * \return le nombre total d'octets lus
      * \throw Parsing_Input_Length_Exception si le nombre d'octets
-     * à lire dépasse m
+     * ï¿½ lire dï¿½passe m
      *
-     * Elle redéfinit la méthode Data_Base::get_stream car cette dernière
+     * Elle redï¿½finit la mï¿½thode Data_Base::get_stream car cette derniï¿½re
      * ne sait travailler que sur une taille de blocs fixe
      */
-    virtual Stream::size_type set_stream(const uint8_t *s, Stream::size_type m)
-      throw(Parsing_Input_Length_Exception);
+    virtual Stream::size_type set_stream(const uint8_t *s, Stream::size_type m);
 
     /// Ecriture du flux binaire
     /**
-     * cette méthode a en charge l'écriture de la partie
-     * Asterix stockée dans this vers le flux binaire
+     * cette mï¿½thode a en charge l'ï¿½criture de la partie
+     * Asterix stockï¿½e dans this vers le flux binaire
      *
      * \param s pointeur sur le flux destination
-     * \param m taille maximum écrivable
-     * \return le nombre total d'octets écrits
+     * \param m taille maximum ï¿½crivable
+     * \return le nombre total d'octets ï¿½crits
      * \throw Parsing_Output_Length_Exception si le nombre d'octets
-     * à écrire dépasse m
+     * ï¿½ ï¿½crire dï¿½passe m
      */
-    virtual Stream::size_type get_stream(uint8_t *s, Stream::size_type m)const
-      throw(Parsing_Output_Length_Exception);
+    virtual Stream::size_type get_stream(uint8_t *s, Stream::size_type m)const;
 
     /// modificator of subfield
     /**

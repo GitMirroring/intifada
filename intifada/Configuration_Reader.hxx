@@ -48,8 +48,8 @@ public:
 
 		virtual ~Current_Iterator();
 
-		void set_property(const std::string& prop,const std::string& val)throw(std::domain_error);
-		void set_converter(const std::string& converter)throw(std::domain_error);
+		void set_property(const std::string& prop,const std::string& val);
+		void set_converter(const std::string& converter);
 		void set(
 				const std::string& name,
 				const std::string& type,
@@ -97,10 +97,10 @@ public:
 			int start,
 			int size,
 			int byte);
-	void set_property(const std::string& n, const std::string& v)throw(std::domain_error);
-	void set_type_property(const std::string& n, const std::string& v)throw(std::domain_error);
+	void set_property(const std::string& n, const std::string& v);
+	void set_type_property(const std::string& n, const std::string& v);
 
-	void set_converter(const std::string& converter)throw(std::domain_error);
+	void set_converter(const std::string& converter);
 private:
 	Fixed_Length_Data_Field* fixed_;
 	Extended_Length_Data_Field* extended_;
@@ -211,9 +211,9 @@ protected:
 			int size
 	);
 
-	void set_type_property(const std::string& prop,const std::string& val)throw(std::domain_error);
-	void set_item_property(const std::string& name,const std::string& value)throw(std::domain_error);
-	void set_item_converter(const std::string& converter)throw(std::domain_error);
+	void set_type_property(const std::string& prop,const std::string& val);
+	void set_item_property(const std::string& name,const std::string& value);
+	void set_item_converter(const std::string& converter);
 
 protected:
 	void push_element(const std::string& e);

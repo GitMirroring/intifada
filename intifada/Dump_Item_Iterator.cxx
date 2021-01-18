@@ -24,35 +24,54 @@ intifada::Dump_Item_Iterator::Dump_Item_Iterator(std::ostream& os)
 :
 os_(os)
 ,strip_null_(true)
+,_display()
 {
 
 }
 
 void intifada::Dump_Item_Iterator::dump_all()
 {
-  strip_null_=false;
+	strip_null_=false;
+}
+
+void intifada::Dump_Item_Iterator::display(const intifada::Path_Name& d)
+{
+	_display.insert(d);
 }
 
 int intifada::Dump_Item_Iterator::operator()(
-    const intifada::Stream::size_type&stream_pos
-    ,const intifada::Stream::size_type& stream_size
-    ,const intifada::Path_Name& full_name
-    ,intifada::Type& t)
-    {
-  clog("Check_Item_Iterator") << "-->" << std::endl;
-  intifada::Path_Name path_name=full_name.get_path();
+		const intifada::Stream::size_type&stream_pos
+		,const intifada::Stream::size_type& stream_size
+		,const intifada::Path_Name& full_name
+		,intifada::Type& t)
+{
+	clog("Check_Item_Iterator") << "-->" << std::endl;
+	intifada::Path_Name path_name=full_name.get_path();
 
-  try{
-    std::string value=t.get_to_string();
-    // don't print if strip_null is true and value=0 s . (v-)
-    // print if s- + v
-    if(strip_null_!=true || (value != "0" && value !="")){
-      os_ << "\t\t("<< stream_pos << ","<< stream_size << "):"<<full_name << "=" << value << std::endl;
-    }
-  }catch(intifada::Description_Field_Unknow_Exception& ex){
-    std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
-    std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
-    exit(EXIT_FAILURE);
-  }
-  return 0;
-    }
+	bool display=true;
+	if(_display.empty()!=true)
+	{
+		display_list_const_iterator_type it=_display.find(path_name);
+		if(it==_display.end())
+		{
+			display=false;
+		}
+	}
+
+	try{
+		if(display==true)
+		{
+			std::string value=t.get_to_string();
+			// don't print if strip_null is true and value=0 s . (v-)
+			// print if s- + v
+			if(strip_null_!=true || (value != "0" && value !="")){
+				os_ << "\t\t("<< stream_pos << ","<< stream_size << "):"<<full_name << "=" << value << std::endl;
+			}
+		}
+	}catch(intifada::Description_Field_Unknow_Exception& ex){
+		std::cerr << "FATAL:EDASTERIX: unknow field:full name:<"<<full_name<<">" << std::endl;
+		std::cerr << "EDASTERIX: unknow field:path name:<"<<path_name<<">(path size="<< full_name.get_name_size() << ")" << std::endl;
+		exit(EXIT_FAILURE);
+	}
+	return 0;
+}

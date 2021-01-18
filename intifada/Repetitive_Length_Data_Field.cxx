@@ -89,7 +89,6 @@ intifada::Repetitive_Length_Data_Field::~Repetitive_Length_Data_Field()
 }
 
 intifada::Stream::size_type intifada::Repetitive_Length_Data_Field::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
 {
 	clog("Repetitive_Length_Data_Field") << "set_stream(" << (void*) s << ",0x"<< std::hex << o <<",Ox" << std::hex << m << ")" << std::endl;
 	byte_stream_.clear();
@@ -141,7 +140,6 @@ throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
 }
 
 intifada::Stream::size_type intifada::Repetitive_Length_Data_Field::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-throw(Parsing_Output_Length_Exception)
 {
 
 	Stream::size_type write_size=0;

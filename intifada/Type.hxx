@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009,2011  Stephane Pion
+   Copyright (C) 2009, 2011, 2012  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -25,6 +25,7 @@
 # include <intifada/build_configuration.h>
 # include <intifada/Properties.hxx>
 # include <intifada/Logger.hxx>
+# include <cstdlib>
 
 namespace intifada
 {
@@ -170,12 +171,10 @@ protected:
 	 * \attention this method implementation depend of memory representation
 	 */
 	template <typename T_>
-	void streamcpy(T_ &t,Stream::const_reverse_iterator b,int start,unsigned int size) const
-	throw(std::out_of_range);
+	void streamcpy(T_ &t,Stream::const_reverse_iterator b,int start,unsigned int size) const;
 
 	template <typename T_>
-	void streamcpy(Stream::reverse_iterator b,const T_ &t,int start,unsigned int size) const
-	throw(std::out_of_range);
+	void streamcpy(Stream::reverse_iterator b,const T_ &t,int start,unsigned int size) const;
 
 	const Unit_Converter* get_unit_converter()const;
 

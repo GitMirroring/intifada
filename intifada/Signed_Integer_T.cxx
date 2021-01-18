@@ -1,5 +1,5 @@
 /*
-   Copyright (C) 2009,2011  Stephane Pion
+   Copyright (C) 2009,2011,2014  Stephane Pion
    This file is part of Intifada.
 
     Intifada is free software: you can redistribute it and/or modify
@@ -15,6 +15,8 @@
     You should have received a copy of the GNU General Public License
     along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
  */
+
+#include <cmath>
 
 template <typename T_>
 intifada::Signed_Integer_T<T_>::Signed_Integer_T(const std::string& id)
@@ -55,8 +57,11 @@ template <typename T>
 T
 intifada::Signed_Integer_T<T_>::mask(int size)const
 {
+  //T ret=std::pow(2,size+1);
+  //std::cout << "size=" << size << " " << "ret 1 " << (unsigned int) ret << std::endl;
   T ret=0;
   for(int i=0;i<size;++i){ret|=(1<<i);}
+  //std::cout << "ret 2 " << (unsigned int)ret << std::endl;
   return ret;
 }
 

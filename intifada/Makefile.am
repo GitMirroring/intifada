@@ -28,20 +28,19 @@ intifada_lib_LTLIBRARIES= \
 	libcintifada.la
 
 libintifada_la_CPPFLAGS=-I$(top_srcdir) -I$(top_builddir) \
-						-DDATADIR=\"@INTIFADA_DATADIR@\" -DSYSCONFDIR=\"@INTIFADA_SYSCONFDIR@\"
+						-DDATADIR=\"$(INTIFADA_DATADIR)\" -DSYSCONFDIR=\"$(INTIFADA_SYSCONFDIR)\"
 #libintifada_la_LIBADD=$(LIBLTDL) $(top_builddir)/intifada/boolean_interpreter/libboolean_interpreter.la
 libintifada_la_LIBADD=$(LIBLTDL)
 
 libxmlintifada_la_CPPFLAGS= \
-	@INTIFADA_XML_CFLAGS@ -I$(top_srcdir) -I$(top_builddir) \
-	-DDTDDIR=\"@INTIFADA_DTDDIR@\"
-libxmlintifada_la_LIBADD=@INTIFADA_XML_LIBS@ libintifada.la
+	$(INTIFADA_XML_CFLAGS) -I$(top_srcdir) -I$(top_builddir)
+libxmlintifada_la_LIBADD=$(INTIFADA_XML_LIBS) libintifada.la
 
 libcintifada_la_CPPFLAGS= \
 	-I$(top_srcdir) -I$(top_builddir) \
-	-DDATADIR=\"@INTIFADA_DATADIR@\" -DSYSCONFDIR=\"@INTIFADA_SYSCONFDIR@\" \
-	@INTIFADA_XML_CFLAGS@ -DDTDDIR=\"@INTIFADA_DTDDIR@\"
-libcintifada_la_LIBADD=@INTIFADA_XML_LIBS@ libxmlintifada.la
+	-DDATADIR=\"$(INTIFADA_DATADIR)\" -DSYSCONFDIR=\"$(INTIFADA_SYSCONFDIR)\" \
+	$(INTIFADA_XML_CFLAGS)
+libcintifada_la_LIBADD=@INTIFADA_XML_LIBS@ libxmlintifada.la libintifada.la
 
 
 ## builtintypes_la_CPPFLAGS=-I$(top_srcdir) -I$(top_builddir)
@@ -206,22 +205,20 @@ intifada_include_HEADERS = \
 	$(basic_manipulation_INLINES) \
 	cintifada.h \
 	inttypes.h \
-	intifada-config.h \
 	build_configuration.h \
 	Dump_Item_Iterator.hxx \
 	Dump_Iterator.hxx
 	
 
-Map.hxx: @abs_top_builddir@/intifada/os_wrappers/map.hxx
+Map.hxx: $(abs_top_builddir)/intifada/os_wrappers/map.hxx
 	cd $(top_builddir) \
 		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/map.hxx \
 		$(SHELL) ./config.status
 	echo timestamp > os_wrappers/stamp-map
 
-build_configuration.h: @abs_top_builddir@/intifada/os_wrappers/build_configuration.h
-intifada-config.h: @abs_top_builddir@/intifada/os_wrappers/intifada-config.h
-inttypes.h: @abs_top_builddir@/intifada/os_wrappers/inttypes.h
-Map.hxx: @abs_top_builddir@/intifada/os_wrappers/map.hxx
+build_configuration.h: $(abs_top_builddir)/intifada/os_wrappers/build_configuration.h
+inttypes.h: $(abs_top_builddir)/intifada/os_wrappers/inttypes.h
+Map.hxx: $(abs_top_builddir)/intifada/os_wrappers/map.hxx
 
 #if INTIFADA_USE_INLINE
 intifada_include_HEADERS += $(inline_SOURCES)
@@ -229,4 +226,3 @@ intifada_include_HEADERS += $(inline_SOURCES)
 EXTRA_DIST = $(inline_SOURCES)
 #endif
 
-DISTCLEANFILES=build_configuration.h

@@ -28,7 +28,7 @@ if test "x${ac_env_WIRESHARK_CPPFLAGS_set}" != xset; then
 	WIRESHARK_CPPFLAGS="-I/usr/include/wireshark"
 fi
 if test "x${ac_env_WIRESHARK_PLUGINS_set}" != xset; then
-	WIRESHARK_PLUGINS="/usr/lib/wireshark/libwireshark1/plugins"
+	WIRESHARK_PLUGINS='${exec_prefix}/wireshark/libwireshark2/plugins'
 fi
 
 SAVED_CPPFLAGS=$CPPFLAGS

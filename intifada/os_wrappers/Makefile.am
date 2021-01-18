@@ -22,7 +22,7 @@ inttypes.h: stamp-inttypes
 stamp-inttypes: $(top_builddir)/config.status
 	cd $(top_builddir) \
 		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/inttypes.h \
-		$(SHELL) ./config.status
+		$(SHELL) ./config.status intifada/os_wrappers/inttypes.h
 	echo timestamp > $@
 
 # Regenerate map.hxx with config.status whenever config.status changes.
@@ -31,7 +31,7 @@ map.hxx: stamp-map
 stamp-map: $(top_builddir)/config.status
 	cd $(top_builddir) \
 		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/map.hxx \
-		$(SHELL) ./config.status
+		$(SHELL) ./config.status intifada/os_wrappers/map.hxx
 	echo timestamp > $@
 
 # Regenerate build-configuration.h with config.status whenever config.status changes.
@@ -40,14 +40,13 @@ build_configuration.h: stamp-build-configuration
 stamp-build-configuration: $(top_builddir)/config.status
 	cd $(top_builddir) \
 		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=intifada/os_wrappers/build_configuration.h \
-		$(SHELL) ./config.status
+		$(SHELL) ./config.status intifada/os_wrappers/build_configuration.h
 	echo timestamp > $@
 
 intifada_platform_os_wrappers_includedir=@INTIFADA_PLATFORM_INCLUDEDIR@/os_wrappers
 
 nodist_intifada_platform_os_wrappers_include_HEADERS = \
 	build_configuration.h \
-	intifada-config.h \
 	inttypes.h \
 	map.hxx
 

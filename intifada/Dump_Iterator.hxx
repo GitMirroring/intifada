@@ -26,12 +26,15 @@ namespace intifada
 {
   class Dump_Iterator:public intifada::Record_Iterator
   {
+
   public:
     Dump_Iterator(std::ostream& os);
 
     void dump_all();
 
     void set_filter(const std::string& filter,const std::string& value);
+
+    void add_display(const intifada::Path_Name& d);
 
     /// Called when a block began
     virtual int operator()(uint8_t c);

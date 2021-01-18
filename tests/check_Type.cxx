@@ -48,7 +48,7 @@ int main()
 	// check a standard int casts
 	uint8_t ref1=97;
 	intifada::uint8_T c1=ref1;
-	if(c1!=97)
+	if(c1!=intifada::uint8_T(97))
 	{
 		std::cerr << "Error on type<T>!=T" << std::endl;
 		exit(1);

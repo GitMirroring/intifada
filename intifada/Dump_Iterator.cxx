@@ -39,6 +39,11 @@ void intifada::Dump_Iterator::set_filter(const std::string& filter,const std::st
 	_value=value;
 }
 
+void intifada::Dump_Iterator::add_display(const intifada::Path_Name& d)
+{
+	it_.display(d);
+}
+
 /// Called when a block began
 int intifada::Dump_Iterator::operator()(uint8_t c)
 {
@@ -73,7 +78,7 @@ int intifada::Dump_Iterator::operator()(
 	{
 		if(_current_category!=0)
 		{
-			os_ << "cat=" << (uint32_t) _current_category << std::endl;
+			os_ << "cat=" << (double) _current_category << std::endl;
 			_current_category=0;
 		}
 		os_ << "\tblock=" << b << " record=" << r << std::endl;

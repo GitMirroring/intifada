@@ -31,7 +31,6 @@ const intifada::Unit_Converter* intifada::Type::set_unit_converter()
 template <typename T_>
 void
 intifada::Type::streamcpy(T_& t,Stream::const_reverse_iterator b,int start,unsigned int size) const
-throw(std::out_of_range)
 {
 	if(sizeof(T_) < (size / 8)){
 		std::ostringstream os;
@@ -99,7 +98,6 @@ throw(std::out_of_range)
 template <typename T_>
 void
 intifada::Type::streamcpy(Stream::reverse_iterator t,const T_ &b,int start,unsigned int size) const
-throw(std::out_of_range)
 {
 	// Compute de octet number and initial offset
 	// lsb begin at stream end, so start / 8 give number of byte

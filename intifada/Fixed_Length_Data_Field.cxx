@@ -61,7 +61,7 @@ intifada::Fixed_Length_Data_Field::Fixed_Length_Data_Field(const Fixed_Length_Da
 }
 
 void
-intifada::Fixed_Length_Data_Field::set_property(const std::string& prop,const std::string& val)throw(std::domain_error)
+intifada::Fixed_Length_Data_Field::set_property(const std::string& prop,const std::string& val)
 {
 	this->Properties::set_property(prop,val);
 	if(prop=="size")
@@ -101,7 +101,6 @@ intifada::Fixed_Length_Data_Field::insert(const std::string& name,const std::str
 }
 
 intifada::Stream::size_type intifada::Fixed_Length_Data_Field::set_stream(const uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)
-throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
 {
 	// Throw an exception if reading size exceed buffer
 	if(byte_stream_.size()>m)
@@ -119,7 +118,6 @@ throw(Parsing_Input_Length_Exception,Description_Field_Unknow_Exception)
 }
 
 intifada::Stream::size_type intifada::Fixed_Length_Data_Field::get_stream(uint8_t *s, const Stream::size_type& o, const Stream::size_type& m)const
-throw(Parsing_Output_Length_Exception)
 {
 	// Update stream
 	this->update_stream();

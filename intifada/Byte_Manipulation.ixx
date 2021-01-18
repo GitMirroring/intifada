@@ -18,14 +18,12 @@
 
 INTIFADA_INLINE
 uint8_t intifada::Byte_Manipulation::get_byte_part(uint8_t b, uint8_t size, uint8_t offset)
-  throw(std::out_of_range)
 {
   return (b & Byte_Manipulation::mask(size,offset)) >> offset;
 }
 
 INTIFADA_INLINE
 void intifada::Byte_Manipulation::set_byte_part(uint8_t &target,uint8_t source, uint8_t size, uint8_t offset)
-  throw(std::out_of_range)
 {
   uint8_t source_mask = Byte_Manipulation::mask(size,0);
   uint8_t target_mask = source_mask << offset;
@@ -38,7 +36,6 @@ void intifada::Byte_Manipulation::set_byte_part(uint8_t &target,uint8_t source, 
 
 INTIFADA_INLINE
 uint8_t intifada::Byte_Manipulation::mask(uint8_t size,uint8_t offset)
-  throw(std::out_of_range)
 {
   if ((size<=0)||((size+offset)>8))
     throw std::out_of_range("");

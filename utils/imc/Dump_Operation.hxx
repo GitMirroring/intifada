@@ -33,8 +33,7 @@ class Dump_Operation : public Operation
         const uint8_t*m,
         uint16_t msg_size,
         const std::string&status,
-        void* userdata)
-    throw(intifada::Parsing_Input_Length_Exception,intifada::Parsing_Unknow_Category);
+        void* userdata);
   private:
     std::string dump_type_;
   };

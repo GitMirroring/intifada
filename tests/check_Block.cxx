@@ -40,19 +40,19 @@
 
 
 uint8_t block_001[]={
-  0x01,0x00,0x1d,
-  0xf1,0x80,
-  0x08,0x80,			// O1O 1 SIC/SAC
-  0x91,0x20,			// 020 2
-  0x01,0xa1,			// 161 3
-  0x00,0x28,0x00,0x28,		// 040 4
-  0x00,0x5a,			// 090 8
+		0x01,0x00,0x1d,
+		0xf1,0x80,
+		0x08,0x80,			// O1O 1 SIC/SAC
+		0x91,0x20,			// 020 2
+		0x01,0xa1,			// 161 3
+		0x00,0x28,0x00,0x28,		// 040 4
+		0x00,0x5a,			// 090 8
 
-  0xe1,0x80,
-  0x08,0x08,			// 010 1
-  0x11,0x20,			// 020 2
-  0x00,0x28,0x00,0x28,		// 040 3
-  0x00,0x32			// 050 8
+		0xe1,0x80,
+		0x08,0x08,			// 010 1
+		0x11,0x20,			// 020 2
+		0x00,0x28,0x00,0x28,		// 040 3
+		0x00,0x32			// 050 8
 };
 
 uint16_t block_001_size=0x1d;
@@ -60,37 +60,37 @@ uint16_t block_001_size=0x1d;
 int
 main()
 {
-  intifada::Record_Repository* rep=intifada::Record_Repository::instance();
+	intifada::Record_Repository* rep=intifada::Record_Repository::instance();
 
-  std::string asterix_description=std::string(INTIFADA_TOP_SRCDIR)+"/asterix.xml";
-  std::string asterix_validation=std::string(INTIFADA_TOP_SRCDIR)+"/asterix.dtd";
-  intifada::Configuration_XML_Reader p(asterix_description,asterix_validation);
-  p.open();
+	std::string xml_file=std::string(INTIFADA_TOP_SRCDIR)+"/etc/intifada/asterix.xml";
+	std::string dtd_file=std::string(INTIFADA_TOP_SRCDIR)+"/share/intifada/dtd/asterix.dtd";
+	intifada::Configuration_XML_Reader p(xml_file,dtd_file);
+	p.open();
 
-  /* oto */
-  int readed=p.parse(intifada::Record_Repository::instance());
+	/* oto */
+	int readed=p.parse(intifada::Record_Repository::instance());
 
-  if(readed==-1){
-    std::cerr << "Error Invalid asterix description" << std::endl;
-  }
+	if(readed==-1){
+		std::cerr << "Error Invalid asterix description" << std::endl;
+	}
 
-  intifada::Block block(rep,"eurocontrol");
-  intifada::Stream::size_type bs=block.set_stream(block_001,0,0x1d);
+	intifada::Block block(rep,"eurocontrol");
+	intifada::Stream::size_type bs=block.set_stream(block_001,0,0x1d);
 
-  if(bs==0){
-    std::cerr << "set_stream::can't set stream" << std::endl;
-  }
+	if(bs==0){
+		std::cerr << "set_stream::can't set stream" << std::endl;
+	}
 
-  uint8_t copy_block_001[255];
-  intifada::Stream::size_type r=block.get_stream(copy_block_001,0,255);
-  if(r!=block_001_size){
-    std::cerr << "Error returning size (" << block_001_size
-	      << "expected, " << r << "obtained)"
-	      << std::endl;
-  }
+	uint8_t copy_block_001[255];
+	intifada::Stream::size_type r=block.get_stream(copy_block_001,0,255);
+	if(r!=block_001_size){
+		std::cerr << "Error returning size (" << block_001_size
+				<< "expected, " << r << "obtained)"
+				<< std::endl;
+	}
 
-  intifada::Block block_001(rep,"eurocontrol",1);
-  intifada::Record *rec;
-  rec=block_001.get_new_record();
-  exit(0);
+	intifada::Block block_001(rep,"eurocontrol",1);
+	intifada::Record *rec;
+	rec=block_001.get_new_record();
+	exit(0);
 }

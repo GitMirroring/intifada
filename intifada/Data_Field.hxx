@@ -123,8 +123,7 @@ public:
 	 * \return false if item isn't present in the record
 	 * \throw Description_Field_Unknow_Exception if name isn't an item
 	 */
-	virtual bool get_presence(const Path_Name& name)const
-	throw(Description_Field_Unknow_Exception);
+	virtual bool get_presence(const Path_Name& name)const;
 
 	/// set presence of a field
 	/**
@@ -132,8 +131,7 @@ public:
 	 * \param set presence/absence (true/false) of name
 	 * \throw Description_Field_Unknow_Exception if name isn't an item
 	 */
-	virtual void set_presence(const Path_Name& name,bool set)
-	throw(Description_Field_Unknow_Exception);
+	virtual void set_presence(const Path_Name& name,bool set);
 
 	/// get value
 	/**
@@ -253,8 +251,7 @@ public:
 	 * \throw Description_Field_Duplication_Exception if name is already registered
 	 * \deprecated
 	 */
-	void insert_to_structure(const Path_Name& name,Data_Field_Characteristics* item_desc,const intifada::Data_Field_Characteristics_List::part_size_type& part)
-	throw(Description_Field_Duplication_Exception);
+	void insert_to_structure(const Path_Name& name,Data_Field_Characteristics* item_desc,const intifada::Data_Field_Characteristics_List::part_size_type& part);
 
 	/// Get a node characteristics
 	/**
@@ -262,8 +259,7 @@ public:
 	 * \return node characteristics
 	 * \throw Description_Field_Unknow_Exception if node doesn't exist
 	 */
-	Data_Field_Characteristics& get_structure_characteristics(const Path_Name& name)const
-	throw(Description_Field_Unknow_Exception);
+	Data_Field_Characteristics& get_structure_characteristics(const Path_Name& name)const;
 
 	/// Get a node characteristics
 	/**
@@ -272,8 +268,7 @@ public:
 	 * \return node characteristics
 	 * \throw Description_Field_Unknow_Exception if node doesn't exist
 	 */
-	Data_Field_Characteristics& get_structure_characteristics(const Path_Name& name,const Data_Field_Characteristics_List::part_size_type& part)const
-	throw(Description_Field_Unknow_Exception);
+	Data_Field_Characteristics& get_structure_characteristics(const Path_Name& name,const Data_Field_Characteristics_List::part_size_type& part)const;
 
 	/// Get a node part
 	/**
@@ -281,8 +276,7 @@ public:
 	 * \return node part
 	 * \throw Description_Field_Unknow_Exception if node doesn't exist
 	 */
-	const Data_Field_Characteristics_List::part_size_type& get_structure_part(const Path_Name& name)const
-	throw(Description_Field_Unknow_Exception);
+	const Data_Field_Characteristics_List::part_size_type& get_structure_part(const Path_Name& name)const;
 
 
 	void set_repetitive_characteristics();

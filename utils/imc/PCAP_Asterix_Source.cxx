@@ -17,6 +17,8 @@
  */
 
 #include <PCAP_Asterix_Source.hxx>
+
+#if INTIFADA_HAVE_PCAP==yes
 #include <Operation.hxx>
 #include <cstring>
 #include <sstream>
@@ -171,3 +173,4 @@ void PCAP_Asterix_Source::binary_to_string(const u_char *buf,std::string& str,in
 	}
 	str+=os.str();
 }
+#endif

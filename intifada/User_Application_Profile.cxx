@@ -151,7 +151,7 @@ intifada::Condition_List::size_type intifada::User_Application_Profile::insert_c
 }
 
 int
-intifada::User_Application_Profile::get(const Path_Name& item,const intifada::Data_Field* msg)const throw(Description_Field_Unknow_Exception)
+intifada::User_Application_Profile::get(const Path_Name& item,const intifada::Data_Field* msg)const
 {
 	int ret=-1;
 	string_uap_const_iterator_t sit=su_.find(item);

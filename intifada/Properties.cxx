@@ -244,7 +244,7 @@ int Properties::erase_property(const std::string& n)
     return ret;
   }
 
-Property_Type& Properties::find_property(const std::string& n)throw(std::domain_error)
+Property_Type& Properties::find_property(const std::string& n)
       {
         prop_list_iterator_type it=props_.find(n);
         Property_Type *ret=NULL;
@@ -257,7 +257,7 @@ Property_Type& Properties::find_property(const std::string& n)throw(std::domain_
         return *ret;
       }
 
-const Property_Type& Properties::find_property(const std::string& n)const throw(std::domain_error)
+const Property_Type& Properties::find_property(const std::string& n)const
     {
       prop_list_const_iterator_type it=props_.find(n);
       const Property_Type *ret=NULL;
@@ -270,21 +270,21 @@ const Property_Type& Properties::find_property(const std::string& n)const throw(
       return *ret;
     }
 
-void Properties::set_property(const std::string& prop,const std::string& val)throw(std::domain_error)
+void Properties::set_property(const std::string& prop,const std::string& val)
       {
         Property_Type& p=this->find_property(prop);
         // Pass here only if prop is found
         p=val;
       }
 
-void Properties::set_property(const std::string& prop,const Property_Type& val)throw(std::domain_error)
+void Properties::set_property(const std::string& prop,const Property_Type& val)
   {
     Property_Type& p=this->find_property(prop);
     p=val.string_value();
   }
 
 
-std::string Properties::get_property(const std::string& prop)const throw(std::domain_error)
+std::string Properties::get_property(const std::string& prop)const
       {
         const Property_Type& p=this->find_property(prop);
         // Pass here only if prop is found

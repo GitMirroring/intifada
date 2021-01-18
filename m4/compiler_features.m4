@@ -118,8 +118,8 @@ if test x$intifada_have_unordered = xyes; then
 	UNORDERED_CXXFLAGS=
 	case $CXX in
 		g++*)
-			# setting c++0x flag
-			UNORDERED_CXXFLAGS=-std=c++0x
+			# setting c++0x flag now c++11 flag
+			UNORDERED_CXXFLAGS=-std=c++11
 		;;
 	esac
 	CXXFLAGS="$CXXFLAGS $UNORDERED_CXXFLAGS"

@@ -325,19 +325,18 @@ protected:
 public:
 	int erase_property(const std::string& n);
 
-	Property_Type& find_property(const std::string& n)throw(std::domain_error);
+	Property_Type& find_property(const std::string& n);
 
-	const Property_Type& find_property(const std::string& n)const throw(std::domain_error);
+	const Property_Type& find_property(const std::string& n)const;
 
 	template <typename T> int find_property(const std::string& n, T*&prop);
 
 	template <typename T> int find_property(const std::string& n, T&prop)const;
 
-	virtual void set_property(const std::string& prop,const std::string& val)throw(std::domain_error);
+	virtual void set_property(const std::string& prop,const std::string& val);
 
-	virtual void set_property(const std::string& prop,const Property_Type& val)throw(std::domain_error);
-
-	virtual std::string get_property(const std::string& prop)const throw(std::domain_error);
+	virtual void set_property(const std::string& prop,const Property_Type& val);
+	virtual std::string get_property(const std::string& prop)const;
 
 	void for_each_property(Property_Functor& f)const;
 

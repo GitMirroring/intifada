@@ -19,14 +19,12 @@
 #ifndef IMC_HXX_
 # define IMC_HXX_
 
-# include <intifada/intifada-config.h>
 # include <intifada/Exception.hxx>
 
 #if 0
 class Operation;
 
-void check_text_database(Operation& op_asterix)
-throw(intifada::Parsing_Input_Length_Exception);
+void check_text_database(Operation& op_asterix);
 #endif
 
 #endif // IMC_HXX_
