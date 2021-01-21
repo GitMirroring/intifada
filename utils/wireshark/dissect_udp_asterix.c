@@ -48,7 +48,7 @@ void dissect_udp_asterix(tvbuff_t *tvb, packet_info *pinfo, proto_tree *tree)
 			int asterix_offset = 0;
 			int asterix_bytes = tvb_length_remaining(tvb,asterix_offset);
 			if(is_debug()==TRUE)printf("asterix size=%d\n",asterix_bytes);
-			void *void_asterix_stream=tvb_memdup(tvb, 0,asterix_bytes+asterix_offset);
+			void *void_asterix_stream=tvb_memdup(NULL,tvb, 0,asterix_bytes+asterix_offset);
 			const uint8_t* asterix_stream=(const uint8_t*)void_asterix_stream;
 
 			int *index=get_asterix_subtree_index();

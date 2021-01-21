@@ -15,7 +15,7 @@ void Dump_Iterator::error(const std::string& err)
 {
   if(is_debug()==TRUE)printf("error set:%s\n",err.c_str());
 
-  item_cat_ = proto_tree_add_text(tree_, tvb_, 16,-1,"%s",err.c_str());
+  item_cat_ = proto_tree_add_string(tree_, 0,tvb_, 16,-1,err.c_str());
   proto_item_add_subtree(item_cat_,idx_);
 
 }
@@ -23,7 +23,7 @@ void Dump_Iterator::error(const std::string& err)
 /// Called when a block began
 int Dump_Iterator::operator()(uint8_t c)
 {
-  item_cat_ = proto_tree_add_text(tree_, tvb_, 16,-1,"Asterix cat %02x (%03u)",c,c);
+  item_cat_ = proto_tree_add_string_format(tree_, 0, tvb_, 16,-1,"","Asterix cat %02x (%03u)",c,c);
   return 0;
 }
 
@@ -41,7 +41,7 @@ int Dump_Iterator::operator()(
 			      const intifada::Block::record_list_size_t& r)
 {
   proto_tree* bloc_tree = proto_item_add_subtree(item_cat_, idx_);
-  item_bloc_=proto_tree_add_text(bloc_tree, tvb_, 16,-1,"bloc %lu record %lu",b,r);
+  item_bloc_=proto_tree_add_string_format(bloc_tree, 0,tvb_, 16,-1,"","bloc %lu record %lu",b,r);
   proto_tree* record_tree = proto_item_add_subtree(item_bloc_,idx_);
   it_.set_tree(record_tree);
   i.foreach(it_,intifada::Path_Name());

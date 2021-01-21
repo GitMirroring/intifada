@@ -16,13 +16,12 @@
     along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <macros.h>
+
 #include <prefs.h>
 #include <epan/uat.h>
-#include <epan/emem.h>
-#include <epan/report_err.h>
 #include <string.h>
 #include <intifada_wrapper.h>
-#include <macros.h>
 #include <register_dissector.h>
 #include <dissect_mac_asterix.h>
 #include <dissect_udp_asterix.h>
@@ -33,6 +32,8 @@ static void user_asterix_update_cb(void* r _U_, const char** err _U_);
 static void* user_asterix_copy_cb(void* dest, const void* orig, unsigned len _U_);
 
 static void user_asterix_free_cb(void* r);
+
+static void user_asterix_reset_cb();
 
 static void change_cb();
 
@@ -48,11 +49,11 @@ static const char *asterix_description = NULL;
 static uat_t* mac_uat=NULL;
 
 static value_string *asterix_families = NULL;
-UAT_VS_DEF(user_asterix, family, asterix_parameters_type, 0, "")
+UAT_VS_DEF(user_asterix, family, asterix_parameters_type, guint,0, "")
 // network type choice
-UAT_VS_DEF(user_asterix, layer, asterix_parameters_type, 0, "")
+UAT_VS_DEF(user_asterix, layer, asterix_parameters_type, guint,0, "")
 UAT_CSTRING_CB_DEF(user_asterix,addr,asterix_parameters_type)
-UAT_VS_DEF(user_asterix, enabled, asterix_parameters_type, 0, "enabled")
+UAT_VS_DEF(user_asterix, enabled, asterix_parameters_type, guint,0, "enabled")
 
 static asterix_parameters_type* macline = NULL;
 static guint num_macline = 0;
@@ -142,6 +143,10 @@ void user_asterix_free_cb(void* r)
 	if (h->addr) g_free(h->addr);
 }
 
+void user_asterix_reset_cb(void)
+{
+}
+
 void change_cb()
 {
 	int err=0;
@@ -189,11 +194,12 @@ void uat_creation(module_t *m)
 				TRUE,
 				(void**) &macline,
 				&num_macline,
-				UAT_CAT_GENERAL,
+				UAT_AFFECTS_DISSECTION,
 				"ChUserAsterixSection",
 				user_asterix_copy_cb,
 				user_asterix_update_cb,
 				user_asterix_free_cb,
+				user_asterix_reset_cb,
 				NULL,
 				user_flds );
 		prefs_register_uat_preference(m,"mac_table","Addresses Table","A table that handle addresses which be tap",mac_uat);

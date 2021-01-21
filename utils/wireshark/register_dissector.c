@@ -62,7 +62,7 @@ void register_mac_dissector(heur_dissector_t d)
 	if(proto_asterix==-1)
 	{
 		dissector=d;
-		heur_dissector_add("eth", d, proto_asterix);
+		heur_dissector_add("eth", d, "MAC LLC","MAC LLC",proto_asterix,HEURISTIC_ENABLE);
 	}
 }
 

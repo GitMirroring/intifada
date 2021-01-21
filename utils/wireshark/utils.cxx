@@ -71,7 +71,7 @@ gboolean match_macaddr(gchar ** f,tvbuff_t *tvb)
 			if(mac==tvbmac)
 			{
 				match=TRUE;
-				std::string family=match_strval(l.family,get_asterix_families());
+				std::string family=try_val_to_str(l.family,get_asterix_families());
 				*f=g_strdup(family.c_str());
 				break;
 			}
@@ -97,7 +97,7 @@ gboolean match_udp(gchar** f,guint32 port)
 				is >> enabled_port;
 				if(enabled_port==port)
 				{
-					std::string family=match_strval(l.family,get_asterix_families());
+					std::string family=try_val_to_str(l.family,get_asterix_families());
 					*f=g_strdup(family.c_str());
 					return TRUE;
 				}

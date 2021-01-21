@@ -27,6 +27,7 @@
 extern "C" {
 #endif
 
+# include <glib.h>
 # include <epan/packet_info.h>
 # include <epan/proto.h>
 
