@@ -1,5 +1,5 @@
 #
-#  Copyright (C) 2009, 2010, 2011  Stephane Pion
+#  Copyright (C) 2011  Stephane Pion
 #  This file is part of Intifada.
 #
 #   Intifada is free software: you can redistribute it and/or modify
@@ -16,50 +16,70 @@
 #   along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-PCAP_CFLAGS=@PCAP_CFLAGS@
-PCAP_LIBS=@PCAP_LIBS@
+INCLUDES = -I$(top_srcdir) -I$(includedir)
 
+# the name of the plugin
+PLUGIN_NAME = asterix
 
-bin_PROGRAMS= \
-	imc
+DISSECTOR_SRC = \
+	dissect_mac_asterix.c \
+	dissect_udp_asterix.c \
+	intifada_wrapper.cxx \
+	packet-asterix.c \
+	Dump_Iterator.cxx \
+	Dump_Item_Iterator.cxx \
+	tree.c \
+	prefs.c \
+	register_dissector.c \
+	utils.cxx
 
-imc_SOURCES= \
-	Check_Item_Iterator.cxx \
-	Check_Iterator.cxx \
-	Check_Operation.cxx \
-	Dump_Operation.cxx \
-	Operation.cxx \
-	Options.cxx \
-	imc.cxx \
-	Source_Reader.cxx \
-	Pure_Asterix_Source.cxx \
-	PCAP_Asterix_Source.cxx \
-	Message_Database_Source.cxx
+# corresponding headers
+DISSECTOR_INCLUDES = \
+	asterix_parameters_type.h \
+	dissect_mac_asterix.h \
+	dissect_udp_asterix.h \
+	intifada_wrapper.h \
+	packet-asterix.h \
+	Dump_Iterator.hxx \
+	Dump_Item_Iterator.hxx \
+	tree.h \
+	prefs.h \
+	register_dissector.h \
+	utils.h
 
-dist_noinst_HEADERS= \
-        Check_Item_Iterator.hxx \
-		Check_Iterator.hxx \
-        Check_Operation.hxx \
-        Dump_Operation.hxx \
-        Operation.hxx \
-        Options.hxx \
-        imc.hxx \
-        Source_Reader.hxx \
-        Pure_Asterix_Source.hxx \
-        PCAP_Asterix_Source.hxx \
-        Message_Database_Source.hxx
+DISSECTOR_SUPPORT_SRC =	
 
-AM_CPPFLAGS= \
-	@INTIFADA_XML_CFLAGS@ \
-	-DINTIFADA_TOP_SRCDIR="\"${abs_top_srcdir}\"" \
-	-I$(top_srcdir) -I$(top_builddir)/intifada \
-	-I$(top_srcdir)/utils/imc \
-	-DINTIFADA_HAVE_PCAP=${INTIFADA_HAVE_PCAP} \
-	$(PCAP_CFLAGS)
+plugindir=$(WIRESHARK_PLUGINS)
+if INTIFADA_HAVE_WIRESHARK
+plugin_LTLIBRARIES = asterix.la
+endif
 
-AM_LDFLAGS= \
-	${abs_top_builddir}/intifada/libintifada.la \
-	${abs_top_builddir}/intifada/libxmlintifada.la \
-	$(PCAP_LIBS)
+asterix_la_SOURCES = \
+	plugin.c \
+	moduleinfo.h \
+	$(DISSECTOR_SRC) \
+	$(DISSECTOR_SUPPORT_SRC) \
+	$(DISSECTOR_INCLUDES)
 
-EXTRA_DIST=Message_Database.dbt
+asterix_la_CFLAGS=$(WIRESHARK_PLUGIN_CFLAGS)
+asterix_la_CPPFLAGS = $(WIRESHARK_CPPFLAGS) -DHAVE_CONFIG_H $(INTIFADA_GMODULE_CFLAGS) -I$(INTIFADA_INCLUDEPREDIR) ${INTIFADA_GMODULE_CFLAGS} \
+	-I$(INTIFADA_PLATFORM_INCLUDEPREDIR) @INTIFADA_XML_CFLAGS@
+asterix_la_LDFLAGS = -module -avoid-version
+asterix_la_LIBADD = $(abs_top_builddir)/intifada/libintifada.la $(abs_top_builddir)/intifada/libxmlintifada.la -lwireshark ${INTIFADA_GMODULE_LIBS}
+## asterix_la_LIBADD = @PLUGIN_LIBS@ $(abs_top_builddir)/intifada/libintifada.la $(abs_top_builddir)/intifada/libxmlintifada.la
+
+# Force libtool to create a module
+# LIBS =
+
+# Regenerate build-configuration.h with config.status whenever config.status changes.
+macros.h: stamp-macros
+
+stamp-macros: $(top_builddir)/config.status
+	cd $(top_builddir) \
+		&& CONFIG_FILES= CONFIG_HEADERS= CONFIG_OTHER=utils/wireshark/macros.h \
+		$(SHELL) ./config.status
+	echo timestamp > $@
+
+DISTCLEANFILES=\
+	macros.h \
+	stamp-macros

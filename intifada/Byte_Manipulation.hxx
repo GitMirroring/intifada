@@ -96,7 +96,7 @@ namespace intifada
   }
 
 #ifdef INTIFADA_USE_INLINE
-# include<Byte_Manipulation.ixx>
+# include<intifada/Byte_Manipulation.ixx>
 #endif
 
 #endif // INTIFADA_BYTE_MANIPULATION_HXX

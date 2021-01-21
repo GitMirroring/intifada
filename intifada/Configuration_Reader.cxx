@@ -51,7 +51,7 @@ int intifada::Part_Configuration::operator()(intifada::Extended_Length_Data_Fiel
 	if(current_field_!=NULL){
 		ret=0;
 	}
-	return 0;
+	return ret;
 }
 
 int intifada::Part_Configuration::operator()(intifada::Repetitive_Length_Data_Field* t){
@@ -60,7 +60,7 @@ int intifada::Part_Configuration::operator()(intifada::Repetitive_Length_Data_Fi
 	if(current_field_!=NULL){
 		ret=0;
 	}
-	return 0;
+	return ret;
 }
 
 intifada::Current::Current_Iterator::Current_Iterator():
@@ -166,6 +166,7 @@ int intifada::Current::apply(
 		int size,
 		int byte)
 {
+
 	int status=-1;
 	if(handler_==NULL) return status;
 	handler_->set(name,type,start,size,byte);

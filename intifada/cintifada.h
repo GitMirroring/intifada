@@ -24,7 +24,7 @@
 *
 * It is actually just oriented for wireshark plugin
 */
-# include <intifada/os_wrappers/inttypes.h>
+# include <intifada/inttypes.h>
 #ifdef __cplusplus
 extern "C" {
 #endif

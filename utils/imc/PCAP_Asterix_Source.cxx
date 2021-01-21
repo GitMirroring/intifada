@@ -18,7 +18,7 @@
 
 #include <PCAP_Asterix_Source.hxx>
 
-#if INTIFADA_HAVE_PCAP==yes
+#ifdef INTIFADA_HAVE_PCAP
 #include <Operation.hxx>
 #include <cstring>
 #include <sstream>

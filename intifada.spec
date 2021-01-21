@@ -1,7 +1,7 @@
 Name:			intifada
 License:		GNU/GPL
 Group:			Devel
-version:		@VERSION@
+version:		1.2.0
 Autoreqprov:		off
 Release:		1
 Source:			%{name}-%{version}.tar.gz

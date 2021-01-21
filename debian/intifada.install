@@ -1,2 +1,5 @@
-usr/lib/lib*.so.*
+usr/lib/x86_64-linux-gnu/lib*.so
+usr/lib/x86_64-linux-gnu/wireshark/plugins/2.6/libwasterix.so
 usr/bin/*
+usr/share/intifada/dtd/asterix.dtd
+etc/intifada/asterix.xml

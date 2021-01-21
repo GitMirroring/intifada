@@ -16,6 +16,8 @@
     along with Intifada.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <intifada/Type.hxx>
+
 INTIFADA_INLINE
 bool intifada::Data_Field_Characteristics::is_cached()const
 {
