@@ -223,6 +223,7 @@ private:
 	class Destroy
 	{
 	public:
+		virtual ~Destroy (){}
 		virtual void operator () (prop_list_value_type p)
 		{
 
@@ -236,6 +237,7 @@ private:
 	{
 	public:
 		Dump(std::ostream& os):os_(os){}
+		virtual ~Dump (){}
 		virtual void operator () (prop_list_value_type p)
 		{
 			prop_list_mapped_type &n=p.second;
@@ -248,6 +250,7 @@ private:
 	{
 	public:
 		Duplicate(Properties& target):target_(target){}
+		virtual ~Duplicate (){}
 		virtual void operator () (prop_list_value_type p)
 		{
 			prop_list_mapped_type &n=p.second;
@@ -278,6 +281,7 @@ private:
 	{
 	public:
 		Property_Functor_Connector(Property_Functor& target):target_(target){}
+		virtual ~Property_Functor_Connector (){}
 		virtual void operator () (prop_list_value_type p)
 		{
 			target_(p.first,*p.second.first);

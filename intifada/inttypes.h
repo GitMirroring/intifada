@@ -19,6 +19,9 @@
 #ifndef INTTYPES_H_
 # define INTTYPES_H_
 
-# include <intifada/os_wrappers/inttypes.h>
+//# include <intifada/os_wrappers/inttypes.h>
+
+# include <inttypes.h>
+# include <stdint.h>
 
 #endif // INTTYPES_H_

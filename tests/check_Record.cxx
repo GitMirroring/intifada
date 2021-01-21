@@ -327,10 +327,15 @@ void create_001_eurocontrol(bool xml=false)
 		extend->insert("QUALITY","uint8_T",2,7,0);//repetitive
 		r->insert("210","sample",extend);
 	}else{
+
 		std::string xml_file=std::string(INTIFADA_TOP_SRCDIR)+"/etc/intifada/asterix.xml";
 		std::string dtd_file=std::string(INTIFADA_TOP_SRCDIR)+"/share/intifada/dtd/asterix.dtd";
 		intifada::Configuration_XML_Reader p(xml_file,dtd_file);
-		p.open();
+		int status = p.open();
+		if (status){
+			std::cerr << "Error opening xml parser" << std::endl;
+			exit(1);
+		}
 
 
 		/* oto */
@@ -341,7 +346,6 @@ void create_001_eurocontrol(bool xml=false)
 
 void check_from_scratch(intifada::Record* cat_001)
 {
-
 	// Track sample
 	// 11110001 10000000 (0xf1,0x80)
 	// 010 020 161 040 090
@@ -404,6 +408,8 @@ void check_from_scratch(intifada::Record* cat_001)
 		std::cerr << "Error Record::get_presence(010)" << std::endl;
 		exit(1);
 	}
+
+
 }
 
 void load_repository(bool xml)
@@ -452,6 +458,7 @@ int main()
 	//clog.insert_mask("Configuration_Reader");
 	//clog.insert_mask("Memory_Allocation");
 	load_repository(xml);
+
 	for(int i=0;i<1000;++i)
 	{
 		bool half=true;

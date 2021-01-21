@@ -19,6 +19,9 @@
 #ifndef BUILD_CONFIGURATION_H_
 # define BUILD_CONFIGURATION_H_
 
-# include <intifada/os_wrappers/build_configuration.h>
+//# include <intifada/os_wrappers/build_configuration.h>
+
+# define INTIFADA_USE_INLINE
+# define INTIFADA_INLINE inline
 
 #endif // BUILD_CONFIGURATION_H_

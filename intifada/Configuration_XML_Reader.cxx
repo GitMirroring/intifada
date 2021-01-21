@@ -87,7 +87,6 @@ int intifada::Configuration_XML_Reader::parse(Record_Repository*rep)
 		parsed=process_node(rec,root_node);
 
 	}
-
 	this->end_configuration();
 	return parsed;
 }
@@ -242,7 +241,7 @@ int intifada::Configuration_XML_Reader::process_node(intifada::Record*&r,xmlNode
 				int size=to_integer<uint8_t>(si);
 				int status=this->handle_parts(name,type,byte,start,size);
 				if(status==-1){
-					std::cerr << reference_ << ":"<< type << std::endl;
+					std::cerr << "cannot handle part name=" << reference_ << " type="<< type << std::endl;
 					exit(EXIT_FAILURE);
 				}
 			}else if(type==XML_READER_TYPE_END_ELEMENT){
