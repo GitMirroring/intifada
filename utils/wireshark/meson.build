@@ -15,10 +15,10 @@ asterix_plugin_sources = [
 ]
 
 # build asterix module for wireshark
-asterix_plugin = shared_module ('asterix',asterix_plugin_sources
+asterix_plugin = shared_module ('wasterix',asterix_plugin_sources
 	,include_directories : include_base
 	,link_with: [libintifada,libxmlintifada,libcheck_datas_utils]
 	,dependencies: [wireshark_deps,libxml2_dep]
-	
+	,install: true
+	,install_dir : wireshark_deps.get_pkgconfig_variable('plugindir')
 )
-

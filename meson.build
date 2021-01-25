@@ -27,16 +27,28 @@ wireshark_deps = dependency ('wireshark',required : true)
 
 include_base = include_directories ('.')
 
-pkg = import('pkgconfig')
-pkg.generate (
-	description : 'ASTERIX encoding/decoding library'
-	,name : 'intifada'
-	,filebase : 'intifada'
-	,version : '1.2.0'
-	,requires : ['libxml-2.0','threads']
-	,libraries : []
-)
-
 subdir('intifada')
 subdir('tests')
 subdir('utils')
+subdir('etc/intifada')
+subdir('share/intifada/dtd')
+
+pkg = import('pkgconfig')
+pkg.generate (
+	libintifada
+	,description : 'ASTERIX encoding/decoding library'
+	,name : 'intifada'
+	,filebase : 'intifada'
+	,version : meson.project_version ()
+	,requires : []
+)
+
+pkg.generate (
+	libxmlintifada
+	,description : 'ASTERIX encoding/decoding library (with xml description)'
+	,name : 'xmlintifada'
+	,filebase : 'xmlintifada'
+	,version : meson.project_version ()
+	,requires : [libxml2_dep,libintifada]
+)
+

@@ -24,5 +24,5 @@ executable ('imc',imc_sources
 	,cpp_args: imc_cpp_args
 	,link_with: [libxmlintifada,libintifada]
 	,dependencies: [libxml2_dep,pcap_dep]
-	,install: false
+	,install: true
 )
