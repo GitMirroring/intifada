@@ -56,5 +56,9 @@
 	+ due to memory leak,remove automatic Unit Conversion for octal type. Required to put conversion type in xml file
 	+ correct some typo errors in xml file
 	+ add exception handling for Data_Field::set_presence and Data_Field::get_presence
-	
+1.1.1->1.2.0
+	+ suppression des adhérences à wireshark
+1.2.0->1.3.0
+	+ intégration des modifications ARTAL
+
 	

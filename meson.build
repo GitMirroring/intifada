@@ -2,7 +2,7 @@ project (
 	'intifada',
 	['cpp','c'],
 	default_options : ['cpp_std=c++11','default_library=both']
-	,version : '1.2.0'
+	,version : '1.3.0'
 )
 
 cxx = meson.get_compiler ('cpp')
