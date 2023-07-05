@@ -35,30 +35,30 @@ namespace intifada
 
     /// Lecture du flux binaire
     /**
-     * cette m�thode a en charge la r�cup�ration du
-     * flux binaire repr�sentant la partie du message
-     * asterix � d�coder
-     * \param s pointeur sur la partie du message � d�coder
+     * cette méthode a en charge la récupération du
+     * flux binaire représentant la partie du message
+     * asterix à décoder
+     * \param s pointeur sur la partie du message à décoder
      * \param m taille maximum lisible
      * \return le nombre total d'octets lus
      * \throw Parsing_Input_Length_Exception si le nombre d'octets
-     * � lire d�passe m
+     * à lire dépasse m
      *
-     * Elle red�finit la m�thode Data_Base::get_stream car cette derni�re
+     * Elle redéfinit la méthode Data_Base::get_stream car cette dernière
      * ne sait travailler que sur une taille de blocs fixe
      */
     virtual Stream::size_type set_stream(const uint8_t *s, Stream::size_type m);
 
     /// Ecriture du flux binaire
     /**
-     * cette m�thode a en charge l'�criture de la partie
-     * Asterix stock�e dans this vers le flux binaire
+     * cette méthode a en charge l'écriture de la partie
+     * Asterix stockée dans this vers le flux binaire
      *
      * \param s pointeur sur le flux destination
-     * \param m taille maximum �crivable
-     * \return le nombre total d'octets �crits
+     * \param m taille maximum écrivable
+     * \return le nombre total d'octets écrits
      * \throw Parsing_Output_Length_Exception si le nombre d'octets
-     * � �crire d�passe m
+     * à écrire dépasse m
      */
     virtual Stream::size_type get_stream(uint8_t *s, Stream::size_type m)const;
 

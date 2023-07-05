@@ -22,8 +22,8 @@ dtddir = join_paths(get_option('prefix'), get_option ('datadir'),'intifada','dtd
 sysconfdir = join_paths(get_option('prefix'), get_option ('sysconfdir'),'intifada')
 
 pcap_dep = dependency('pcap', version : '>=0.8',required: false)
-libxml2_dep = dependency ('libxml-2.0',required : false)
-wireshark_deps = dependency ('wireshark',required : true)
+libxml2_dep = dependency ('libxml-2.0',required : true)
+#wireshark_deps = dependency ('wireshark',required : true)
 
 include_base = include_directories ('.')
 

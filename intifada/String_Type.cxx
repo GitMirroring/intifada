@@ -268,6 +268,13 @@ intifada::String_Type::set_property(const std::string& prop,const std::string& v
 			code_=ASCII;
 		}
 	}
+	else if(prop=="stream_character_size")
+	{
+		std::istringstream is(val);
+		Stream::size_type new_size;
+		is >> new_size;
+		stream_character_size_ = new_size;
+	}
 }
 std::string intifada::String_Type::trim_trailing_spaces(const std::string& v)const
 {

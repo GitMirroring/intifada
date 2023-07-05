@@ -5,13 +5,15 @@
 #  include <wireshark/config.h>
 # endif
 
-#include <inttypes.h>
+# include <inttypes.h>
+# include <epan/value_string.h>
+# include <epan/proto.h>
 
 # ifdef __cplusplus
 extern "C" {
 # endif
-# include <epan/value_string.h>
-# include <epan/proto.h>
+
+
 
 #define SIZE_ERROR -1
 #define UNKNOW_ERROR -2

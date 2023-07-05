@@ -20,6 +20,9 @@
 #include <intifada/Logger.hxx>
 #include <sstream>
 
+// Pour ne pas exécuter du code supprimé par la MOE Outils-DPS
+#define DISABLE_REMOVED_CODE_MOE_OUTILS_DPS
+
 intifada::Extended_Length_Data_Field::Update_Stream_Functor::Update_Stream_Functor(
 		Stream& byte_stream
 		,const Property_Uint8& primary
@@ -442,6 +445,9 @@ intifada::Extended_Length_Data_Field::update()const
 		return;
 	}
 	uint8_t last_part = this->get_part(last_byte);
+	
+	// Début partie supprimée dans le code MOE DPS-Outils : conservé au cas où
+#ifdef DISABLE_REMOVED_CODE_MOE_OUTILS_DPS
 	int16_t idx=last_part;
 	do{
 		// Removing all null parts
@@ -461,6 +467,8 @@ intifada::Extended_Length_Data_Field::update()const
 		}
 		--idx;
 	}while(idx>=0);
+#endif // DISABLE_REMOVED_CODE_MOE_OUTILS_DPS
+	// Fin partie supprimée dans le code MOE DPS-Outils : conservé au cas où
 
 	// last_part is pointing on the last non null part.
 	// lsb must be set to 0
