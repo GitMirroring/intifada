@@ -23,4 +23,3 @@ executable ('icchecker','icchecker.c'
 )
 
 subdir('imc')
-# subdir('wireshark')
